@@ -1,5 +1,12 @@
 <div align="center">
 
+<!-- logo-family -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-dark.svg">
+  <img src="docs/assets/brand/logo.svg" alt="CatchBench" width="350">
+</picture>
+
+
 # CatchBench
 
 **When can an agent failure be caught?**
