@@ -1,0 +1,2 @@
+# The library version the board is computed with; every CI install of CatchBench passes this file with -c.
+auditable==0.3.0

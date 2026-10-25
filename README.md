@@ -17,7 +17,7 @@ run, a growing prefix while it runs, and the finished trace after it ends.
 [![arXiv](https://img.shields.io/badge/status-arXiv%202608.22808-blue.svg)](https://arxiv.org/abs/2608.22808)
 [![Code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-946-brightgreen.svg)](tests/expected_tests.txt)
+[![Tests](https://img.shields.io/badge/tests-1065-brightgreen.svg)](tests/expected_tests.txt)
 [![Boards](https://img.shields.io/badge/boards-PRE%20%7C%20LIVE%20%7C%20POST-orange.svg)](#the-boards)
 
 [Quickstart](#quickstart) · [The Boards](#the-boards) · [Task List](#the-full-task-list) · [Add a Method](#how-a-method-plugs-in) · [Full Install](#the-full-board)
@@ -117,8 +117,9 @@ task-specific structures and paired with labels. The borrowed POST labels are hu
 from Who&When and run-level outcomes from SWE-Gym and tau-bench. Gold and PRE use constructed labels
 whose processes and
 limitations are stated on their boards. New methods plug into a fixed `Task` and are scored through
-the same interface. The library [`auditable`](https://github.com/yzhao062/auditable) provides one
-method implementation; this repository provides the benchmark tasks and comparisons.
+the same interface. Most baselines on the boards are computed through the method library
+[`auditable`](https://github.com/yzhao062/auditable); this repository provides the benchmark
+tasks, their data and labels, the protocols, and the comparisons.
 
 ## Why PRE / LIVE / POST
 
@@ -633,9 +634,9 @@ python -m pip install -e ".[full]"
 catchbench
 ```
 
-The runner reuses GRADE's verified Who&When and SWE-Gym / tau-bench loaders and evaluations for
-the reference methods, and computes the `auditable` baseline through `auditable`'s own public
-kernel (`SessionGraph` plus `downstream_reach`). SWE-Gym and tau-bench download from the Hugging
+The runner reuses GRADE's verified Who&When and SWE-Gym / tau-bench loaders and evaluations, and
+computes the migrated baselines, `auditable`'s own among them, through the library's method entry
+points (`catchbench.via_auditable`). SWE-Gym and tau-bench download from the Hugging
 Face Hub on first run. GRADE is not on PyPI, and its experiment modules are not included in its
 wheel, so keep its checkout next to this repository as shown above. Alternatively, set `GRADE_DIR`
 to its checkout.
@@ -738,8 +739,9 @@ the runner verifies that each dataset head still equals its recorded commit, for
 through that full revision, and verifies the observed fetch or Who&When snapshot metadata. The printed
 board header records all three commits. Direct execution of GRADE outside this runner is not covered by
 the CatchBench-side pin. The documented setup and both workflows pin the GRADE commit, but the runner
-does not verify the sibling checkout's revision at run time, the `auditable` revision is not pinned at
-all, and the remaining Python dependencies are not locked.
+does not verify the sibling checkout's revision at run time, the runner checks only that `auditable`
+meets its declared minimum while CI pins its exact version in `.github/ci-constraints.txt`, and the
+remaining Python dependencies are not locked.
 
 </details>
 
@@ -822,9 +824,21 @@ Because the benchmark shares a name with one entrant, the relationship is stated
   human-verified attribution; detection scores against SWE-Gym and tau-bench outcome labels. Gold
   injection-site labels and PRE labels are constructed within this benchmark and carry the
   limitations stated below.
-- **`auditable` is one baseline, not the referee.** It sits on the board next to a random floor,
-  a size-and-counts baseline, PyOD on flattened features, a supervised reference, and a full-feature
-  reference. Its scores use the same interface as the other entries, and it is not required to lead.
+- **`auditable` computes most entries, and CatchBench grades them.** The board computes 79 of its
+  entries through `auditable`'s method entry points. The 20 single-step LLM-judge entries replay
+  the decisions recorded in this repository's caches through the library's protocol drivers, so the
+  board still makes no API call. The data, labels, splits, evaluation protocols, and metrics stay in
+  this repository. Before the switch, every library method was compared with its original CatchBench
+  implementation sample by sample, by a harness that is public in the `auditable` repository
+  (`benchmarks/catchbench_parity`), and the board did not change.
+- **The board is checked to read the library.** `tools/board_consumption.py` reruns the board with
+  the original scoring code replaced by functions that raise, and again with the library's outputs
+  perturbed: the first board completes unchanged, and in the second every migrated entry changes and
+  nothing else does.
+- **`auditable` is one baseline, not the referee.** Its own methods sit on the board next to a random
+  floor, a size-and-counts baseline, PyOD on flattened features, a supervised reference, and a
+  full-feature reference. Their scores use the same interface as the other entries, and they are not
+  required to lead.
 
 </details>
 

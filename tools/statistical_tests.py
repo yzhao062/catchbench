@@ -937,6 +937,9 @@ def _pre_prediction_maps(task) -> dict[str, dict[str, set[str]]]:
     }
     predictions: dict[str, dict[str, set[str]]] = {}
     for method in methods:
+        # The board scores the migrated PRE rows through auditable (catchbench.via_auditable); their
+        # flagged sets are recomputed here from the retained originals, which match it sample by sample.
+        method = getattr(method, "original", method)
         if isinstance(method, FlagAllMethod):
             flagged = {instance_id: set(names) for instance_id, names in declared.items()}
         elif isinstance(method, FlagNoneMethod):

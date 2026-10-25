@@ -41,8 +41,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+      # -c holds auditable at the version the board is computed with, so a library release cannot
+      # move a board row without a commit here. tests/test_workflow_pins.py holds every CatchBench
+      # install step in both workflows to it.
       - name: Install package and test runner
-        run: python -m pip install -e ".[dev]" pytest
+        run: python -m pip install -c .github/ci-constraints.txt -e ".[dev]" pytest
       # The named-value contract tests import catchbench.namedvalue, which needs GRADE's
       # experiment/ modules. Those are not in GRADE's wheel, so the checkout bridge is the only
       # way to get them. Importing costs no download: the corpus fetch lives inside a function.
@@ -109,7 +112,9 @@ jobs:
   # The PyGOD truncation regression is invisible from the board: the detector scored the first node
   # of each chunk and left the rest at zero, and the board read that as a detector ranking nothing.
   # Its test needs torch, which the matrix above does not carry, so this job carries it instead.
-  # Without this job the test would skip in every CI run and lock nothing.
+  # tests/test_via_auditable_graph_ad.py holds the same contract for the auditable implementation
+  # the board now calls, and it needs torch and the GRADE bridge. Without this job both files would
+  # skip in every CI run and lock nothing.
   graph-ad:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -130,11 +135,22 @@ jobs:
       # it. Floating torch would leave this job green until the next torch release and red after.
       - name: Install the graph-AD stack (CPU wheels, pinned to a torch pyg-lib publishes for)
         env:
+          # The same pin is in auditable's .github/workflows/ci.yml; the two must move together.
           TORCH_VERSION: "2.12.1"
         run: |
           python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install pyg_lib -f "https://data.pyg.org/whl/torch-${TORCH_VERSION}+cpu.html"
-          python -m pip install -e ".[graph-ad,dev]"
+          python -m pip install -c .github/ci-constraints.txt -e ".[graph-ad,dev]"
+      # The via-auditable tests call the GRADE-bridged modules (catchbench._reuse needs GRADE's
+      # experiment/ modules, which are not in its wheel), so this job carries the same pinned
+      # checkout the tests job does. GRADE's [experiments] extra has no torch, so this cannot move
+      # the build pinned above, and the step runs before the stack report below for that reason.
+      # tests/test_workflow_pins.py holds the commit equal to the tests job's.
+      - name: Install GRADE (pinned, for the via-auditable tests)
+        run: |
+          git clone --filter=blob:none https://github.com/yzhao062/grade.git ../grade
+          git -C ../grade checkout --quiet 3839a57ac165d58a807fce0a3ff38346732ee936
+          python -m pip install -e "../grade[experiments]"
       # A stack that half-installed would surface as an ImportError inside a test rather than as a
       # setup failure, so the versions are printed and the backend import is asserted here.
       - name: Report the resolved stack
@@ -144,22 +160,33 @@ jobs:
       # --runxfail is what makes this job an enforcement rather than a formality. Without it an
       # xfail marker on these tests passes both dependency sets and enforces nothing: in the matrix
       # job above the stack is missing, so skipif wins and the result is a declared skip, while
-      # here the stack is present and the four results arrive as XPASS, which a SKIPPED-only grep
+      # here the stack is present and the results arrive as XPASS, which a SKIPPED-only grep
       # never sees. With --runxfail every assertion runs and reports its real outcome, so a broken
-      # graph contract fails here even if someone marks the file xfail somewhere else.
+      # graph contract fails here even if someone marks a file xfail somewhere else.
       #
-      # --require-pass is the other half: the four node ids the manifest declares for this file
+      # --require-pass is the other half: every node id the manifest declares for the two files
       # must each report `passed` here. That is stricter than the grep it replaces, which read the
-      # terminal and so could be blinded by --no-summary while the file skipped in full.
+      # terminal and so could be blinded by --no-summary while a file skipped in full. Both files
+      # run in this one pytest call, so the four-run lock in tests/test_ci_report_check.py holds,
+      # and --only is repeated once per file: each name must be declared in the manifest, so a
+      # misspelt name fails the check rather than shrinking it to the other file.
+      #
+      # The hash seed is pinned at 0, as in the board workflow, so a hash-ordered set cannot make
+      # this job's scores differ from the board's.
       - name: Run the graph-AD contract
         shell: bash
+        env:
+          PYTHONHASHSEED: "0"
+          GRADE_DIR: ${{ github.workspace }}/../grade
         run: |
           rm -f graph_ad.xml
           status=0
-          pytest tests/test_graph_ad_scores_every_node.py -q -ra --runxfail --color=no \
-            --junit-xml=graph_ad.xml -o junit_family=xunit1 -o addopts= || status=$?
+          pytest tests/test_graph_ad_scores_every_node.py tests/test_via_auditable_graph_ad.py \
+            -q -ra --runxfail --color=no --junit-xml=graph_ad.xml -o junit_family=xunit1 \
+            -o addopts= || status=$?
           python tools/check_test_report.py --report graph_ad.xml \
-            --only tests/test_graph_ad_scores_every_node.py --require-pass
+            --only tests/test_graph_ad_scores_every_node.py --only tests/test_via_auditable_graph_ad.py \
+            --require-pass
           exit "$status"
 
   smoke:
@@ -172,7 +199,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install package
-        run: python -m pip install -e .
+        run: python -m pip install -c .github/ci-constraints.txt -e .
       - name: Run offline smoke check
         run: python tools/ci_smoke.py
       # ci_smoke.py builds the PRE task directly and asserts the corpus counts and the two floors.

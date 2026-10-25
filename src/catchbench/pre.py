@@ -213,8 +213,9 @@ class FlagNoneMethod:
 
 def pre_methods() -> list:
     from .pre_baselines import pre_baseline_methods
+    from .via_auditable import route
 
-    return [FlagAllMethod(), FlagNoneMethod()] + pre_baseline_methods()
+    return route("pre_methods", [FlagAllMethod(), FlagNoneMethod()] + pre_baseline_methods())
 
 
 # Logical source -> the label process that produced its excess_set, so the breakdown can flag that

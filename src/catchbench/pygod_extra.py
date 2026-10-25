@@ -179,4 +179,6 @@ class GAANDetection(_PyGODExtraDetection):
 
 def pygod_extra_methods() -> list:
     """Return the three extra PyGOD graph-AD baseline instances."""
-    return [CONADDetection(), AnomalyDAEDetection(), GAANDetection()]
+    from .via_auditable import route
+
+    return route("pygod_extra_methods", [CONADDetection(), AnomalyDAEDetection(), GAANDetection()])

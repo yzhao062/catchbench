@@ -104,10 +104,12 @@ class HBOSDetection:
 
 def pyod_extra_methods() -> list:
     """All five extra PyOD tabular baselines, in display order."""
-    return [
+    from .via_auditable import route
+
+    return route("pyod_extra_methods", [
         IForestDetection(),
         KNNDetection(),
         LOFDetection(),
         COPODDetection(),
         HBOSDetection(),
-    ]
+    ])

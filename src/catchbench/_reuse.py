@@ -106,8 +106,8 @@ def _resolve_auditable() -> str:
                 return source
 
     raise ImportError(
-        "CatchBench requires auditable>=0.2.0. Install it with "
-        "`python -m pip install \"auditable>=0.2.0\"`, or set AUDITABLE_DIR to a source "
+        "CatchBench requires auditable>=0.3.0. Install it with "
+        "`python -m pip install \"auditable>=0.3.0\"`, or set AUDITABLE_DIR to a source "
         "checkout containing src/auditable."
     )
 

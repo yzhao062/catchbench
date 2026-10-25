@@ -7,8 +7,15 @@ archive, then install it in a new virtual environment and run its console comman
 repository.
 
 Set ``CATCHBENCH_TEST_WHEEL`` to an already-built wheel in a release job. Ordinary test runs build
-from a temporary copy with build isolation and dependency resolution disabled, so the gate makes no
-network request and does not dirty the checkout.
+from a temporary copy, which keeps the checkout clean, and install the wheel without its
+dependencies.
+
+The test needs a package index. Build isolation downloads the build backend, hatchling, and the
+fresh environment gets ``auditable`` from the index under ``.github/ci-constraints.txt``, the same
+pin every CI install of CatchBench uses, because the PRE board imports the library. Set
+``CATCHBENCH_AUDITABLE_WHEEL`` to a local ``auditable`` wheel to install that wheel instead, which
+tests a candidate release before it is uploaded. Neither install brings the library's own
+dependencies, because PRE needs only the library's core.
 """
 from __future__ import annotations
 
@@ -23,6 +30,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CONSTRAINTS = ROOT / ".github" / "ci-constraints.txt"
 EXPECTED_METHODS = {
     "flag_all",
     "flag_none",
@@ -46,6 +54,23 @@ def _run(command: list[str], *, cwd: Path,
         f"stdout:\n{done.stdout}\nstderr:\n{done.stderr}"
     )
     return done
+
+
+def _auditable_pip_arguments() -> list[str]:
+    """What to give ``pip install --no-deps`` to put the library in the fresh environment.
+
+    A wheel named by ``CATCHBENCH_AUDITABLE_WHEEL`` is used as it is. Otherwise the library comes
+    from the index under the constraint file CI passes to every install of CatchBench, so the
+    environment gets the version the board is computed with and not whatever is newest.
+    """
+    supplied = os.environ.get("CATCHBENCH_AUDITABLE_WHEEL")
+    if supplied:
+        wheel = Path(supplied).resolve()
+        assert wheel.is_file() and wheel.suffix == ".whl", (
+            "CATCHBENCH_AUDITABLE_WHEEL must name an existing .whl file"
+        )
+        return [str(wheel)]
+    return ["-c", str(CONSTRAINTS), "auditable"]
 
 
 @pytest.fixture(scope="session")
@@ -169,6 +194,12 @@ def test_a_fresh_wheel_install_scores_all_pre_rows(catchbench_wheel: Path, tmp_p
     python = scripts / ("python.exe" if os.name == "nt" else "python")
     _run(
         [str(python), "-m", "pip", "install", "--no-deps", str(catchbench_wheel)],
+        cwd=tmp_path,
+        env=environment,
+    )
+    # PRE imports the library, and --no-deps above left it out, so it goes in on its own.
+    _run(
+        [str(python), "-m", "pip", "install", "--no-deps", *_auditable_pip_arguments()],
         cwd=tmp_path,
         env=environment,
     )

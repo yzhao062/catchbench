@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "catchbench"
-version = "0.1.2"
+version = "0.1.3"
 description = "CatchBench: a benchmark for auditing agent failures across the full lifecycle."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
-    "auditable>=0.2.0",
+    "auditable>=0.3.0",
     "numpy",
     "scikit-learn",
     "networkx",
@@ -19,11 +19,14 @@ dependencies = [
 [project.optional-dependencies]
 # The PyOD / PyGOD baselines need the AD stack; PyGOD also needs torch + a pyg-lib / torch-sparse
 # backend matched to the torch build (install from the PyG wheel index).
-graph-ad = ["pyod", "pygod", "torch", "torch-geometric"]
+# The board reaches PyOD and PyGOD through auditable's extra; the bare entries serve the retained
+# original implementations, which tools still import.
+graph-ad = ["auditable[graph-ad]>=0.3.0", "pyod", "pygod", "torch", "torch-geometric"]
 # run.py reaches GRADE's experiment loaders, which pull corpora from the Hub. These mirror GRADE's
 # own [experiments] extra; prefer `pip install -e <grade-checkout>[experiments]` so versions track.
 dev-seed = ["huggingface_hub", "pyarrow", "datasets"]
 full = [
+    "auditable[graph-ad]>=0.3.0",
     "pyod",
     "pygod",
     "torch",

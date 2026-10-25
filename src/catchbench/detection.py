@@ -458,7 +458,9 @@ def post_detection_methods() -> list:
     blocks and move the entrant inventory from 72 to 73, and a control belongs beside the rows it
     interprets rather than competing with them. ``tools/emit_detection_audit.py`` scores it.
     """
-    return [
+    from .via_auditable import route
+
+    return route("post_detection_methods", [
         RandomDetection(),
         _LayerAUC("size (flat)", "flat"),
         PyODFlatten(),
@@ -467,7 +469,7 @@ def post_detection_methods() -> list:
         _LayerAUC("auditable (size+deps)", "flatdep"),
         _LayerAUC("full", "full"),
         GSafeguardDetection(),
-    ]
+    ])
 
 
 # --- the controlled audit: matched arms that interpret the board, and stay off it ---------------

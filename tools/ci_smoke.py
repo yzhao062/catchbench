@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import importlib
-import pkgutil
 import sys
 from collections import Counter
 from pathlib import Path
@@ -13,15 +12,16 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+# auditable is a declared dependency and installs with the package, so only GRADE is a bridge here.
 SKIPPED = {
-    "catchbench._reuse": "requires local GRADE and auditable checkout bridges",
+    "catchbench._reuse": "requires the GRADE checkout bridge",
     "catchbench.detection": "requires the GRADE checkout bridge",
-    "catchbench.gold": "requires the GRADE and auditable checkout bridges",
+    "catchbench.gold": "requires the GRADE checkout bridge",
     "catchbench.live": "requires the GRADE checkout bridge",
     "catchbench.live_size_audit": "requires the GRADE checkout bridge",
     "catchbench.llm_judge": "requires the GRADE checkout bridge",
     "catchbench.namedvalue": "requires the GRADE checkout bridge",
-    "catchbench.post": "requires the GRADE and auditable checkout bridges",
+    "catchbench.post": "requires the GRADE checkout bridge",
     "catchbench.post_generalization_audit": "requires the GRADE checkout bridge",
 }
 
@@ -35,9 +35,30 @@ EXPECTED_COUNTS = {
 }
 
 
+def module_names(directory: Path, prefix: str) -> list[str]:
+    """Every module under ``directory``, descending into subpackages, as dotted names.
+
+    A subpackage is listed under its own name, which is its ``__init__``, followed by its modules.
+    A directory without an ``__init__.py`` is not entered, as ``pkgutil.iter_modules`` skips it;
+    ``tests/test_ci_smoke.py`` fails if such a directory holds a module the static screen sees. The
+    directory is read rather than walked with
+    ``pkgutil.walk_packages``, which imports each package it descends into and so would run a
+    subpackage's ``__init__`` before this check has decided whether that is safe offline.
+    """
+    names = []
+    for entry in sorted(directory.iterdir()):
+        if entry.is_file() and entry.suffix == ".py" and entry.stem != "__init__":
+            names.append(f"{prefix}.{entry.stem}")
+        elif entry.is_dir() and (entry / "__init__.py").is_file():
+            names.append(f"{prefix}.{entry.name}")
+            names.extend(module_names(entry, f"{prefix}.{entry.name}"))
+    return sorted(names)
+
+
 def check_imports() -> None:
     package = importlib.import_module("catchbench")
-    names = sorted(m.name for m in pkgutil.iter_modules(package.__path__, package.__name__ + "."))
+    names = sorted({name for root in package.__path__
+                    for name in module_names(Path(root), package.__name__)})
     unknown_skips = set(SKIPPED) - set(names)
     assert not unknown_skips, f"skip list names missing from package: {sorted(unknown_skips)}"
 

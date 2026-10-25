@@ -1,10 +1,11 @@
 r"""The offline smoke check must know which modules it cannot import offline.
 
-``tools/ci_smoke.py`` walks every module in the package and imports it, skipping the ones named in
-its ``SKIPPED`` registry because they reach into a GRADE or auditable checkout that CI does not
-have. The registry is hand-maintained, and nothing on a development machine notices when it falls
-behind: GRADE is checked out here, so a module missing from the registry imports cleanly and the
-walk passes. It fails only on CI, after a push, which is exactly how two modules shipped.
+``tools/ci_smoke.py`` walks every module in the package, subpackages included, and imports it,
+skipping the ones named in its ``SKIPPED`` registry because they reach into a GRADE checkout that
+CI does not have. (auditable is a declared dependency and installs with the package, so it is not a
+bridge.) The registry is hand-maintained, and nothing on a development machine notices when it
+falls behind: GRADE is checked out here, so a module missing from the registry imports cleanly and
+the walk passes. It fails only on CI, after a push, which is exactly how two modules shipped.
 
 So the check here is static. It reads the source of every module in the package and asks which ones
 import the bridge, rather than importing anything, which means it gives the same answer with or
@@ -14,7 +15,6 @@ the registry has disappeared from the package.
 from __future__ import annotations
 
 import ast
-import pkgutil
 import subprocess
 import os
 import sys
@@ -28,23 +28,45 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import ci_smoke  # noqa: E402
 
-# The module whose import as a side effect puts the GRADE and auditable checkouts on sys.path. A
-# module that pulls this in cannot be imported where those checkouts are absent, which is CI.
+# The module whose import as a side effect puts the GRADE checkout on sys.path. A module that pulls
+# this in cannot be imported where that checkout is absent, which is CI.
 BRIDGE = "catchbench._reuse"
 
 
-def _imports_the_bridge(source: Path) -> bool:
+def _absolute_module(node: ast.ImportFrom, package: str) -> str | None:
+    """The dotted module a ``from`` import names, resolved against the importing package.
+
+    ``package`` is the package that holds the importing file: ``catchbench`` for a top-level
+    module, ``catchbench.sub`` for a module of the subpackage ``sub``, and the subpackage itself for
+    its ``__init__``. Returns None when the dots climb out of the package, which cannot be the
+    bridge.
+    """
+    if not node.level:
+        return node.module
+    parts = package.split(".")
+    if node.level > len(parts):
+        return None
+    return ".".join(parts[:len(parts) - node.level + 1] + ([node.module] if node.module else []))
+
+
+def _imports_the_bridge(source: Path, package: str = "catchbench") -> bool:
     """True when this module imports the checkout bridge, read from the syntax tree.
 
     Matching text would count the string inside this file's own docstring, and a comment mentioning
     ``_reuse`` in any module would become a false positive. The tree carries only real imports.
+
+    Relative imports are resolved against ``package`` before they are compared. ``from .. import
+    _reuse`` in ``catchbench/sub/x.py`` and ``from . import _reuse`` in ``catchbench/x.py`` both
+    name the bridge, while ``from . import _reuse`` in ``catchbench/sub/x.py`` names a module of
+    ``sub`` that would have to exist on its own. ``pre_baselines`` already imports relatively.
     """
     tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
     for node in _import_time_nodes(tree):
         if isinstance(node, ast.ImportFrom):
-            if node.module == "catchbench" and any(a.name == "_reuse" for a in node.names):
+            module = _absolute_module(node, package)
+            if module == "catchbench" and any(a.name == "_reuse" for a in node.names):
                 return True
-            if node.module == BRIDGE:
+            if module == BRIDGE:
                 return True
         elif isinstance(node, ast.Import):
             if any(a.name == BRIDGE for a in node.names):
@@ -86,7 +108,51 @@ def _import_time_nodes(tree: ast.AST):
 
 
 def _package_modules() -> list[Path]:
-    return sorted(p for p in PACKAGE.glob("*.py") if p.name != "__init__.py")
+    """Every module file under the package, subpackage ``__init__`` files included.
+
+    The package's own ``__init__`` is left out, because every walk imports it first. A subpackage's
+    ``__init__`` is kept: it runs on import like any other module and can reach the bridge.
+    """
+    return sorted(p for p in PACKAGE.rglob("*.py")
+                  if p != PACKAGE / "__init__.py" and "__pycache__" not in p.parts)
+
+
+def _dotted(source: Path) -> str:
+    """The module name of a file.
+
+    ``a/b.py`` is ``catchbench.a.b`` and ``a/__init__.py`` is ``catchbench.a``.
+    """
+    parts = list(source.relative_to(PACKAGE).with_suffix("").parts)
+    if parts[-1] == "__init__":
+        parts.pop()
+    return ".".join(["catchbench", *parts])
+
+
+def _package_of(source: Path) -> str:
+    """The package that holds a file, which is what its relative imports start from."""
+    name = _dotted(source)
+    return name if source.name == "__init__.py" else name.rpartition(".")[0]
+
+
+def _source_of(name: str) -> Path | None:
+    """The file behind a dotted name: ``a.b`` is ``a/b.py``, or ``a/b/__init__.py`` for a package.
+
+    A name built as ``a.b`` plus ``.py`` would be ``a.b.py``, which matches no file and so makes a
+    stale-registry check pass without looking.
+    """
+    relative = Path(*name.split(".")[1:])
+    for candidate in (PACKAGE / relative.with_suffix(".py"), PACKAGE / relative / "__init__.py"):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _module_id(source: Path) -> str:
+    """A test id that stays unique across subpackages, where ``__init__`` and ``utils`` repeat.
+
+    The suffix is dropped, so a top-level module keeps the id it had when ids were file stems.
+    """
+    return source.relative_to(PACKAGE).with_suffix("").as_posix()
 
 
 def test_the_package_is_where_this_test_thinks_it_is():
@@ -96,11 +162,39 @@ def test_the_package_is_where_this_test_thinks_it_is():
     assert (PACKAGE / "detection.py") in modules
 
 
-@pytest.mark.parametrize("source", _package_modules(), ids=lambda p: p.stem)
+def test_the_static_screen_and_the_ci_walk_see_the_same_modules():
+    """Two discoveries, one by globbing files and one by recursing directories, must agree.
+
+    The screen below reads ``_package_modules`` and CI imports ``ci_smoke.module_names``. A module
+    in only the first is read and never imported, and a module in only the second is imported
+    without ever being screened, so either gap is a way for a bridge import to reach CI unnoticed.
+    """
+    screened = {_dotted(p) for p in _package_modules()}
+    walked = set(ci_smoke.module_names(PACKAGE, "catchbench"))
+    assert screened == walked, (
+        f"only screened: {sorted(screened - walked)}; only walked: {sorted(walked - screened)}")
+
+
+def test_the_walk_descends_into_subpackages_and_names_their_init(tmp_path):
+    """``pkgutil.iter_modules`` lists a subpackage but none of its modules; this walk lists both."""
+    package = tmp_path / "pkg"
+    for relative in ("a.py", "_b.py", "sub/__init__.py", "sub/c.py", "sub/deep/__init__.py",
+                     "sub/deep/d.py", "data/e.py", "__pycache__/f.py"):
+        target = package / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("", encoding="utf-8")
+    (package / "__init__.py").write_text("", encoding="utf-8")
+
+    # data/ and __pycache__/ have no __init__.py, so they are not packages and are not entered.
+    assert ci_smoke.module_names(package, "pkg") == [
+        "pkg._b", "pkg.a", "pkg.sub", "pkg.sub.c", "pkg.sub.deep", "pkg.sub.deep.d"]
+
+
+@pytest.mark.parametrize("source", _package_modules(), ids=_module_id)
 def test_every_module_needing_the_grade_bridge_is_skipped_by_the_smoke_check(source):
     """A module that reaches into the GRADE checkout must be registered as unimportable offline."""
-    name = f"catchbench.{source.stem}"
-    if not _imports_the_bridge(source):
+    name = _dotted(source)
+    if not _imports_the_bridge(source, _package_of(source)):
         return
     assert name in ci_smoke.SKIPPED, (
         f"{name} imports {BRIDGE}, so tools/ci_smoke.py cannot import it where GRADE is absent. "
@@ -116,8 +210,9 @@ def test_the_registry_names_no_module_that_does_not_need_the_bridge():
     """
     stale = []
     for name in sorted(ci_smoke.SKIPPED):
-        source = PACKAGE / (name.split(".", 1)[1] + ".py")
-        if source.is_file() and not _imports_the_bridge(source) and source.stem != "_reuse":
+        source = _source_of(name)
+        if (source is not None and name != BRIDGE
+                and not _imports_the_bridge(source, _package_of(source))):
             stale.append(name)
     assert not stale, (
         f"{stale} no longer import {BRIDGE}, so the smoke check is skipping modules it could now "
@@ -144,6 +239,34 @@ def test_the_detector_reads_imports_rather_than_text(tmp_path):
         assert _imports_the_bridge(real), f"missed a real import: {body!r}"
 
 
+@pytest.mark.parametrize("body,package,expected", [
+    ("from . import _reuse", "catchbench", True),
+    ("from ._reuse import anything", "catchbench", True),
+    ("from .. import _reuse", "catchbench.sub", True),
+    ("from .. import _reuse as bridge, other", "catchbench.sub", True),
+    ("from .._reuse import anything", "catchbench.sub", True),
+    ("from ... import _reuse", "catchbench.sub.deep", True),
+    ("from . import _reuse", "catchbench.sub", False),
+    ("from .. import _reuse", "catchbench.sub.deep", False),
+    ("from .. import _reuse", "catchbench", False),
+    ("from . import core", "catchbench", False),
+    ("def f():\n    from .. import _reuse", "catchbench.sub", False),
+], ids=["top-level-dot", "top-level-dot-module", "sub-dotdot", "sub-dotdot-alias",
+        "sub-dotdot-module", "deep-dotdotdot", "sub-dot-is-its-own", "deep-dotdot-is-sub",
+        "leaves-the-package", "other-module", "inside-a-function"])
+def test_relative_imports_of_the_bridge_are_resolved_against_the_package(body, package, expected,
+                                                                         tmp_path):
+    """The screen read absolute imports only, so a subpackage's ``from .. import _reuse`` passed it.
+
+    A relative import names a different module depending on where the file sits. A subpackage's
+    ``from . import _reuse`` names a sibling of its own, so it is not the bridge, and the climbing
+    forms are, up to the package root.
+    """
+    source = tmp_path / "probe.py"
+    source.write_text(body + "\n", encoding="utf-8")
+    assert _imports_the_bridge(source, package) is expected
+
+
 def test_the_smoke_check_runs_offline(tmp_path):
     """End to end: the walk must survive with no GRADE checkout reachable.
 
@@ -153,7 +276,7 @@ def test_the_smoke_check_runs_offline(tmp_path):
     module outside the registry needs the bridge. The parametrized test above is the per-module
     form; this one fails the same way the CI job did, in one line.
     """
-    needed = {f"catchbench.{p.stem}" for p in _package_modules() if _imports_the_bridge(p)}
+    needed = {_dotted(p) for p in _package_modules() if _imports_the_bridge(p, _package_of(p))}
     unregistered = sorted(needed - set(ci_smoke.SKIPPED))
     assert not unregistered, (
         f"tools/ci_smoke.py would try to import {unregistered} on a runner with no GRADE checkout "
@@ -257,8 +380,8 @@ def test_every_registered_module_really_imports_offline(tmp_path):
     The walk must run before the bridge proof. Proving the bridge imports ``catchbench.corpora`` on
     the way, and a cached module is never executed twice.
 
-    The inventory must match the one CI walks. ``pkgutil`` sees a subpackage and a top-level glob
-    does not, and a subpackage reaching the bridge broke CI while passing here.
+    The inventory must match the one CI walks, subpackages included. A subpackage reaching the
+    bridge broke CI while passing here, back when this side globbed only the top level.
 
     The bytecode must be fresh. ``__file__`` names the source even when a stale ``.pyc`` beside it
     was loaded instead, so a source edit that holds size and mtime second constant would never run.
@@ -267,7 +390,7 @@ def test_every_registered_module_really_imports_offline(tmp_path):
     offline = [name for name in discovered if name not in ci_smoke.SKIPPED]
     assert "catchbench.cli" in offline, "the CLI must stay in the offline import walk"
 
-    screened = {f"catchbench.{p.stem}" for p in _package_modules()}
+    screened = {_dotted(p) for p in _package_modules()}
     assert screened <= set(discovered), (
         "the runtime walk must never cover less than the static screen; missing: "
         f"{sorted(screened - set(discovered))}")
@@ -290,12 +413,11 @@ def test_every_registered_module_really_imports_offline(tmp_path):
 def _ci_module_names() -> tuple[str, ...]:
     """Every module CI walks, discovered the way CI discovers them.
 
-    ``_package_modules`` globs top-level ``*.py`` and cannot see a package directory.
-    ``tools/ci_smoke.py`` uses ``pkgutil.iter_modules``, which yields both. A subpackage that
-    reached the bridge on import was therefore invisible here and still broke CI. Reading the source
-    directory rather than an imported package keeps this usable before anything is imported.
+    ``tools/ci_smoke.py`` recurses through the package directories and lists each subpackage and
+    its modules. Reading the source directory rather than an imported package keeps this usable
+    before anything is imported.
     """
-    return tuple(sorted(m.name for m in pkgutil.iter_modules([str(PACKAGE)], "catchbench.")))
+    return tuple(sorted(ci_smoke.module_names(PACKAGE, "catchbench")))
 
 
 def _reuse_grade_names() -> tuple[str, ...]:

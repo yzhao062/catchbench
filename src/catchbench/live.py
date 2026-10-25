@@ -217,14 +217,16 @@ def live_streaming_methods() -> list:
     """The LIVE streaming board: a random floor; the supervised feature layers (size, structure, full)
     scored by cross-validation; and two unsupervised online baselines (off-the-shelf ECOD on the
     prefix, and a raw per-run dependency-span signal a running detector could compute without labels)."""
-    return [
+    from .via_auditable import route
+
+    return route("live_streaming_methods", [
         RandomLive(),
         _PrefixLayerAUC("size (flat)", "flat"),
         _PrefixLayerAUC("auditable (size+deps)", "flatdep"),
         _PrefixLayerAUC("full", "full"),
         _PrefixECOD(),
         _OnlineScore("dep-span (online)", _mean_span),
-    ]
+    ])
 
 
 def live_breakdown(task: LiveStreaming, methods: list) -> str:
@@ -374,12 +376,14 @@ class RandomOnline:
 def live_stale_methods() -> list:
     """Online stale-state detectors: a random floor, the raw-span baseline (run-length confounded),
     and the causal span z-score (per-run normalized, the signal auditable surfaces over the stream)."""
-    return [
+    from .via_auditable import route
+
+    return route("live_stale_methods", [
         RandomOnline(),
         _OnlineDetector("dep-count (control)", lambda s: _online_z(_count_series(s))),
         _OnlineDetector("raw-span", _span_series),
         _OnlineDetector("auditable (span z-score)", lambda s: _online_z(_span_series(s))),
-    ]
+    ])
 
 
 def live_stale_breakdown(task: LiveStaleState, methods: list) -> str:

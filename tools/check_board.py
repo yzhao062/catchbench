@@ -1437,6 +1437,9 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
                          "Supported Python versions displayed by the badge."),
     ProseNumberAllowance("test-badge", "badge/tests-", _declared_test_count(),
                          "Contract-test count displayed by the badge, read from the manifest."),
+    ProseNumberAllowance("migrated-entries", "The board computes 79 of its", ("79", "20"),
+                         "Counts of board entries computed through auditable and of the single-step "
+                         "LLM-judge entries among them that replay recorded decisions."),
     ProseNumberAllowance("release-current", "Release 0.1.1", ("0.1.1",),
                          "Package release version."),
     ProseNumberAllowance("release-previous", "0.1.0 wheel", ("0.1.0",),

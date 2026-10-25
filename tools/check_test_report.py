@@ -33,8 +33,14 @@ Usage:
 
     python tools/check_test_report.py --report seed0.xml
     python tools/check_test_report.py --report graph_ad.xml \
-        --only tests/test_graph_ad_scores_every_node.py --require-pass
+        --only tests/test_graph_ad_scores_every_node.py \
+        --only tests/test_via_auditable_graph_ad.py --require-pass
     python tools/check_test_report.py --report local.xml --update
+
+``--only`` scopes the check to the files one pytest call covered, and it repeats when that call
+covered several. Each name is checked against the manifest on its own, so a misspelt name fails
+instead of leaving the other file to carry the check, and ``--require-pass`` covers every named
+file. The README badge compares the whole manifest, so it is skipped for any scoped run.
 """
 from __future__ import annotations
 
@@ -241,16 +247,25 @@ def source_functions(tests_dir: Path, root: Path) -> tuple[set[str], list[tuple[
     return found, problems
 
 
-def check(outcomes: dict[str, str], declared: dict[str, str], only: str | None,
+def check(outcomes: dict[str, str], declared: dict[str, str], only: list[str] | None,
           require_pass: bool) -> list[tuple[str, str]]:
-    """Compare one run against the manifest: outcomes first, then membership both ways."""
+    """Compare one run against the manifest: outcomes first, then membership both ways.
+
+    ``only`` lists the files the run covered. Every name must be a file the manifest declares, and
+    the expected set is the union of their declared tests.
+    """
     problems: list[tuple[str, str]] = []
     expected = declared
+    if isinstance(only, str):
+        # A bare string would iterate as characters and scope the check to nothing.
+        only = [only]
     if only:
+        files = {node.split("::")[0] for node in declared}
+        for name in dict.fromkeys(only):
+            if name not in files:
+                problems.append(("--only names a file the manifest does not declare", name))
         expected = {node: marker for node, marker in declared.items()
-                    if node.split("::")[0] == only}
-        if not expected:
-            problems.append(("--only names a file the manifest does not declare", only))
+                    if node.split("::")[0] in only}
 
     for node, outcome in sorted(outcomes.items()):
         if outcome in NEVER_OK:
@@ -348,8 +363,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--report", required=True, type=Path,
                         help="the junit-xml file pytest wrote for this run")
-    parser.add_argument("--only", metavar="TESTS/FILE.PY",
-                        help="the run covered one file; check that file's declared tests only")
+    parser.add_argument("--only", metavar="TESTS/FILE.PY", action="append",
+                        help="the run covered this file; check its declared tests only. Repeat "
+                             "once per file when one run covered several")
     parser.add_argument("--require-pass", action="store_true",
                         help="every test in scope must pass; no skip is tolerated")
     parser.add_argument("--update", action="store_true",
@@ -387,12 +403,13 @@ def main(argv: list[str] | None = None) -> int:
         for node in dropped[:MAX_LISTED]:
             print(f"  removed {previous[node]:<12} {node}")
 
+    only = args.only or []
     declared, manifest_problems = read_manifest(args.manifest)
     problems += manifest_problems
     if declared:
-        problems += check(outcomes, declared, args.only, args.require_pass)
+        problems += check(outcomes, declared, only, args.require_pass)
         problems += check_sources(declared, args.tests_dir, args.tests_dir.parent)
-        if not args.only and not args.no_badge:
+        if not only and not args.no_badge:
             problems += check_badge(declared, args.readme)
     if not outcomes and not problems:
         problems.append(("the report names no test, so this check proved nothing",
@@ -409,11 +426,11 @@ def main(argv: list[str] | None = None) -> int:
     # The allowance is printed every run. A test moves out of `always` by a one-line edit to the
     # manifest, and this line is where that shows up in a log rather than only in a diff.
     in_scope = {node: marker for node, marker in declared.items()
-                if not args.only or node.split("::")[0] == args.only}
+                if not only or node.split("::")[0] in only}
     allowed = sum(1 for marker in in_scope.values() if marker != "always")
     allowance = ("no test in scope may skip" if args.require_pass
                  else f"{allowed} of {len(in_scope)} declared as allowed to skip")
-    scope = args.only or "tests"
+    scope = ", ".join(dict.fromkeys(only)) if only else "tests"
     print(f"{scope}: {len(outcomes)} test(s) reported, matching {args.manifest.name} exactly ("
           + ", ".join(f"{count} {name}" for name, count in counted.items()) + f"); {allowance}")
     return 0

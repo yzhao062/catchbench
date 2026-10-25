@@ -270,10 +270,14 @@ def _binary_search(run: dict, complete: Callable[[str], str]):
     return {"top": lo, "ranking": [lo]}, "\n".join(log)
 
 
+# The board's replays (catchbench.via_auditable.llm) and regenerate_cache run the library's protocol
+# drivers. Their source text equals the copies above, which stay because tools hash them by name.
+from auditable.llm import who_when as _library_who_when  # noqa: E402
+
 _PROTOCOLS: Mapping[str, Callable] = {
-    "all_at_once": _all_at_once,
-    "step_by_step": _step_by_step,
-    "binary_search": _binary_search,
+    "all_at_once": _library_who_when._all_at_once,
+    "step_by_step": _library_who_when._step_by_step,
+    "binary_search": _library_who_when._binary_search,
 }
 
 # step-by-step and binary-search name ONE step, so the board credits Top-1 == Top-3 == MRR for them
@@ -283,10 +287,12 @@ _SINGLE_STEP_PROTOCOLS = frozenset({"step_by_step", "binary_search"})
 
 def _protocol_prompt_sha(method: str) -> str:
     """Provenance tag that changes when the protocol driver or its prompt wording changes, so a
-    regenerated cache's metadata tracks the code that produced it rather than only the method name."""
-    fns = {"all_at_once": (_all_at_once, all_at_once_prompt),
-           "step_by_step": (_step_by_step, _step_prompt),
-           "binary_search": (_binary_search, _interval_prompt)}.get(method, ())
+    regenerated cache's metadata tracks the code that produced it rather than only the method name.
+    It hashes the library's function objects themselves (a wrapper would change the hashed text)."""
+    lib = _library_who_when
+    fns = {"all_at_once": (lib._all_at_once, lib.all_at_once_prompt),
+           "step_by_step": (lib._step_by_step, lib._step_prompt),
+           "binary_search": (lib._binary_search, lib._interval_prompt)}.get(method, ())
     src = "".join(inspect.getsource(fn) for fn in fns) or method
     return hashlib.md5(src.encode("utf-8")).hexdigest()[:12]
 
@@ -434,6 +440,8 @@ def discovered_llm_judge_methods() -> list:
     """Every LLM-judge model with a complete cache, discovered from the cache directory, so the board
     shows the full panel without hardcoding model names. Ordered by method then model for a stable
     leaderboard. A partial cache is skipped by ``available``."""
+    from .via_auditable import route
+
     out = []
     for path in sorted(glob.glob(os.path.join(_CACHE_DIR, "whoandwhen__*__*.json"))):
         parts = os.path.basename(path)[:-len(".json")].split("__")
@@ -445,7 +453,7 @@ def discovered_llm_judge_methods() -> list:
         candidate = LLMJudgeLocalization(method, model)
         if candidate.available():
             out.append(candidate)
-    return out
+    return route("discovered_llm_judge_methods", out)
 
 
 # --- generation (opt-in, never on the scoring path) -------------------------------

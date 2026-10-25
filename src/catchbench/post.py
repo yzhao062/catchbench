@@ -16,9 +16,10 @@ Methods on the board:
   - exec-rank (sup.)     : GRADE's supervised execution-feature ranker (agent activity and
                           handoff centrality), the published reference.
 
-This reuses GRADE's verified Who&When loader and localization eval for the reference methods,
-and adds the ``auditable`` baseline through ``auditable``'s public kernel, all behind the
-``Task`` / ``Method`` interfaces in ``core.py``.
+This reuses GRADE's verified Who&When loader and localization eval, behind the ``Task`` /
+``Method`` interfaces in ``core.py``. Since 0.1.3 ``post_localization_methods`` routes every row
+through the ``auditable`` method library (``catchbench.via_auditable``); the method classes below
+are the original implementations, kept because tools refer to them by name.
 """
 from __future__ import annotations
 
@@ -188,10 +189,12 @@ class PyGODLocalization:
 
 def post_localization_methods() -> list:
     """The seed board's baseline set, in display order."""
-    return [
+    from .via_auditable import route
+
+    return route("post_localization_methods", [
         _SeedModel("random", "random"),
         AuditableBlast(),
         _SeedModel("position", "position"),
         PyGODLocalization(),
         _SeedModel("exec-rank (sup.)", "structure"),
-    ]
+    ])

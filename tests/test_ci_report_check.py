@@ -24,6 +24,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "tools" / "check_test_report.py"
@@ -60,6 +62,14 @@ always       tests/test_contract.py::test_scores_every_node_it_was_given
 needs-torch  tests/test_optional.py::test_needs_the_stack
 """
 TRIVIA = "def test_first():\n    assert True\n\n\ndef test_second():\n    assert True\n"
+# A second declared file, for the runs that cover two files the way the graph-AD job does.
+SECOND_FILE = "def test_the_second_file_runs():\n    assert True\n"
+SECOND_FILE_FAILS = "def test_the_second_file_runs():\n    assert False\n"
+SECOND_FILE_NODE = "always       tests/test_second.py::test_the_second_file_runs\n"
+TWO_FILES = ("tests/test_contract.py", "tests/test_second.py")
+# The two files the workflow's graph-AD job runs in one pytest call and checks with two --only flags.
+GRAPH_AD_FILES = ("tests/test_graph_ad_scores_every_node.py",
+                  "tests/test_via_auditable_graph_ad.py")
 
 # Payloads, quoted from the adversarial report. Five of its eight bypasses needed only a conftest.
 REWRITE_EXIT_STATUS = '''def pytest_sessionfinish(session, exitstatus):
@@ -150,12 +160,25 @@ def _repo(tmp_path: Path, *, detector: str = "sound", contract: str | None = Non
     return tmp_path
 
 
-def _pytest(repo: Path, environment: dict[str, str] | None = None) -> tuple[int, str]:
+def _two_file_repo(tmp_path: Path, *, second: str = SECOND_FILE, **kwargs) -> Path:
+    """The miniature repository plus a second declared file.
+
+    The README badge still says three while the manifest declares four, so only a scoped check,
+    which skips the badge, can pass on this repository.
+    """
+    repo = _repo(tmp_path, extra_tests={"test_second.py": second}, **kwargs)
+    manifest = repo / "expected_tests.txt"
+    manifest.write_text(manifest.read_text(encoding="utf-8") + SECOND_FILE_NODE, encoding="utf-8")
+    return repo
+
+
+def _pytest(repo: Path, environment: dict[str, str] | None = None,
+            targets: tuple[str, ...] = ("tests",)) -> tuple[int, str]:
     """Run pytest over the miniature repository with the flags the workflow uses."""
     child = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
     child.update(environment or {})
     done = subprocess.run(
-        [sys.executable, "-m", "pytest", "tests", "-q", "-ra", "--junit-xml=report.xml",
+        [sys.executable, "-m", "pytest", *targets, "-q", "-ra", "--junit-xml=report.xml",
          "-o", "junit_family=xunit1", "-o", "addopts=", "-p", "no:cacheprovider"],
         cwd=repo, env=child, capture_output=True, text=True)
     return done.returncode, done.stdout + done.stderr
@@ -397,6 +420,98 @@ def test_a_swapped_callable_is_caught_when_it_moves_out_of_the_module(tmp_path):
     assert "absent from the run, so a contract did not run" in out
 
 
+def test_only_repeats_to_cover_two_files(tmp_path):
+    """One pytest call over two files is checked against both files' declared tests at once."""
+    repo = _two_file_repo(tmp_path)
+    code, out = _pytest(repo, targets=TWO_FILES)
+    assert code == 0, out
+
+    assert _check(repo, "--only", TWO_FILES[0], "--only", TWO_FILES[1], "--require-pass") == (
+        0, "tests/test_contract.py, tests/test_second.py: 3 test(s) reported, matching "
+           "expected_tests.txt exactly (3 passed); no test in scope may skip\n")
+
+
+def test_a_run_covering_two_files_needs_both_named(tmp_path):
+    """Naming one of the two files leaves the other's tests undeclared in scope, and that fails."""
+    repo = _two_file_repo(tmp_path)
+    code, out = _pytest(repo, targets=TWO_FILES)
+    assert code == 0, out
+
+    code, out = _check(repo, "--only", TWO_FILES[0])
+
+    assert code == 1
+    assert ("ran and is not declared in the manifest; regenerate it with --update so the change "
+            "is reviewable: tests/test_second.py::test_the_second_file_runs") in out
+
+
+def test_each_only_name_is_checked_against_the_manifest_on_its_own():
+    """A misspelt name fails even when the other name keeps the expected set non-empty.
+
+    The check used to fail only when the whole expected set came out empty, which holds for one
+    misspelt name and not for a misspelt name next to a real one. The outcomes here are exactly the
+    real file's declared tests, so the misspelling is the only thing left to report.
+    """
+    module = _checker_module()
+    declared = {"tests/test_contract.py::test_scores_every_node": "always"}
+    outcomes = {"tests/test_contract.py::test_scores_every_node": "passed"}
+    undeclared = ("--only names a file the manifest does not declare", "tests/test_secnod.py")
+
+    assert module.check(outcomes, declared, ["tests/test_contract.py"], True) == []
+    assert module.check(outcomes, declared, ["tests/test_secnod.py"], True)[0] == undeclared
+    assert module.check(outcomes, declared, ["tests/test_contract.py", "tests/test_secnod.py"],
+                        True) == [undeclared]
+    assert module.check(outcomes, declared, ["tests/test_secnod.py", "tests/test_contract.py"],
+                        True) == [undeclared]
+
+
+def test_a_misspelt_only_name_fails_the_command(tmp_path):
+    """The same through the command line, next to a real name."""
+    repo = _two_file_repo(tmp_path)
+    code, out = _pytest(repo, targets=TWO_FILES)
+    assert code == 0, out
+
+    code, out = _check(repo, "--only", TWO_FILES[0], "--only", "tests/test_secnod.py",
+                       "--require-pass")
+
+    assert code == 1
+    assert "--only names a file the manifest does not declare: tests/test_secnod.py" in out
+
+
+@pytest.mark.parametrize("names", [
+    ("tests/test_contract.py", "tests/test_optional.py"),
+    ("tests/test_optional.py", "tests/test_contract.py"),
+], ids=["skipping-file-second", "skipping-file-first"])
+def test_require_pass_covers_every_file_named_by_only(tmp_path, names):
+    """A skip tolerated for needs-torch stops being tolerated in whichever file carries it."""
+    repo = _repo(tmp_path)
+    code, out = _pytest(repo, targets=("tests/test_contract.py", "tests/test_optional.py"))
+    assert code == 0, out
+    scoped = ["--only", names[0], "--only", names[1]]
+
+    assert _check(repo, *scoped)[0] == 0, "a needs-torch skip is allowed without --require-pass"
+    code, out = _check(repo, *scoped, "--require-pass")
+
+    assert code == 1
+    assert ("skipped in a run where every test must pass, and it is marked needs-torch: "
+            "tests/test_optional.py::test_needs_the_stack") in out
+
+
+@pytest.mark.parametrize("broken", ["first", "second"])
+def test_a_failure_in_either_only_file_fails_the_check(tmp_path, broken):
+    """Both named files are in scope, so neither can hide a failing contract behind the other."""
+    repo = (_two_file_repo(tmp_path, detector="truncated") if broken == "first"
+            else _two_file_repo(tmp_path, second=SECOND_FILE_FAILS))
+    code, out = _pytest(repo, targets=TWO_FILES)
+    assert code == 1, out
+
+    code, out = _check(repo, "--only", TWO_FILES[0], "--only", TWO_FILES[1], "--require-pass")
+
+    assert code == 1
+    failed = ("tests/test_contract.py::test_scores_every_node" if broken == "first"
+              else "tests/test_second.py::test_the_second_file_runs")
+    assert f"a test reported failed: {failed}" in out
+
+
 def test_the_workflow_checks_every_pytest_run_it_makes():
     """An orphaned checker would leave every test above green and CI enforcing nothing."""
     # Continuation lines first, so one command is one line whether or not it was wrapped.
@@ -409,8 +524,17 @@ def test_the_workflow_checks_every_pytest_run_it_makes():
     assert len(checks) == 4, "every run is checked, or the check is decoration"
     for run in runs:
         assert "--junit-xml=" in run and "-o junit_family=xunit1" in run and "-o addopts=" in run
-    assert sum("--only tests/test_graph_ad_scores_every_node.py --require-pass" in check
-               for check in checks) == 1
+
+    # The graph-AD job runs both torch files in one pytest call, so the four-run lock holds, and
+    # its check names each file with its own --only. Whitespace is collapsed because the workflow
+    # wraps the command and the join leaves the indentation behind.
+    graph_ad_runs = [" ".join(run.split()) for run in runs if "--runxfail" in run]
+    assert len(graph_ad_runs) == 1, "one graph-AD pytest call, which covers both torch files"
+    assert all(name in graph_ad_runs[0].split() for name in GRAPH_AD_FILES)
+    graph_ad_checks = [" ".join(check.split()) for check in checks if "--only" in check]
+    assert len(graph_ad_checks) == 1
+    assert ("--only tests/test_graph_ad_scores_every_node.py "
+            "--only tests/test_via_auditable_graph_ad.py --require-pass") in graph_ad_checks[0]
 
     # The canary is the one check that does not need the report to be honest to be useful, so its
     # shape is pinned here rather than left to a reader to notice going missing. A suite made to

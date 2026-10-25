@@ -279,7 +279,9 @@ class GoldPyGOD:
 def gold_localization_methods() -> list:
     """The Gold board: random floor, two leak-ablation baselines, two keyed controls, the
     dependency-aware detector, and a general graph-AD detector."""
-    return [
+    from .via_auditable import route
+
+    return route("gold_localization_methods", [
         GoldRandom(),
         _ScoreMethod("position", lambda t: [1.0 - X[:, 0] for X, _ in t.graphs]),
         _ScoreMethod("degree", _degrees),
@@ -287,7 +289,7 @@ def gold_localization_methods() -> list:
         _ScoreMethod("max-span (control)", lambda t: [X[:, 3] for X, _ in t.graphs]),
         _ScoreMethod("auditable (dep-anomaly)", lambda t: [_zmax(X[:, 2], X[:, 3]) for X, _ in t.graphs]),
         GoldPyGOD(),
-    ]
+    ])
 
 
 def _ranks(task: GoldLocalization, per_graph: List[np.ndarray], pools: dict | None = None) -> dict:
@@ -456,10 +458,12 @@ def gold_report(task: GoldLocalization) -> str:
     dependency edge by construction. Both shifts are reported rather than hidden."""
     task.setup()
 
+    from auditable.featurize import step_graph
+
     def stats(step_lists):
         edges, spans = [], []
         for s in step_lists:
-            X, e = _step_graph(s)
+            X, e = step_graph(s)
             edges.append(int(e.shape[1]))
             spans.append(float(X[:, 3].max()) if len(X) else 0.0)
         return np.array(edges, dtype=float), np.array(spans, dtype=float)
@@ -604,11 +608,13 @@ def gold_attribution_methods() -> list:
     stale-state read lengthens the run's max dependency span; dropped grounding removes one edge. Each
     feature is keyed to one fault (the same caveat as the localization detectors), so they read the two
     faults as opposite, separable structural traces rather than detect one in the wild."""
-    return [
+    from .via_auditable import route
+
+    return route("gold_attribution_methods", [
         _AttribRandom(),
         _AttribScore("max-span (higher=stale)", _run_maxspan),
         _AttribScore("edge-count (higher=stale)", _run_edges),
-    ]
+    ])
 
 
 def gold_attribution_robustness(methods: list, seeds=(0, 1, 2, 3, 4)) -> str:

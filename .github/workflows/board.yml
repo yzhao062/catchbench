@@ -38,6 +38,7 @@ on:
       - "data/**"
       - "run.py"
       - "pyproject.toml"
+      - ".github/ci-constraints.txt"
       - "tests/golden/**"
       - ".github/workflows/board.yml"
   schedule:
@@ -59,7 +60,7 @@ jobs:
   board:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -74,13 +75,18 @@ jobs:
       # after. The pin is duplicated in verify.yml and tests/test_workflow_pins.py holds the two
       # equal, because a board scored against a different torch build than the contract tests use is
       # a difference nobody would look for.
+      #
+      # -c holds auditable at the version the board is computed with, so a library release cannot
+      # move a board row without a commit here, and the file is in the paths filter above so that
+      # commit runs this workflow.
       - name: Install the board stack (CPU wheels, pinned to a torch pyg-lib publishes for)
         env:
+          # The same pin is in auditable's .github/workflows/ci.yml; the two must move together.
           TORCH_VERSION: "2.12.1"
         run: |
           python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install pyg_lib -f "https://data.pyg.org/whl/torch-${TORCH_VERSION}+cpu.html"
-          python -m pip install -e ".[full,dev]"
+          python -m pip install -c .github/ci-constraints.txt -e ".[full,dev]"
 
       # Assert the backend before spending the run, so a wrong wheel index fails in seconds with a
       # message naming the build rather than as an ImportError deep inside a board.
@@ -100,16 +106,36 @@ jobs:
       # The board is computed once and then compared, rather than computed by the comparison and
       # computed again by the failure handler. The first version did the latter, and a drift turned a
       # 28-minute step into 47 minutes of runner time for an artifact the first run already had.
-      - name: Score the board
+      #
+      # It is scored with every original scoring core that a library-backed entry replaced swapped for
+      # a function that raises (tools/board_consumption.py), so a board that completes and matches the
+      # golden never fell back to an original implementation. The output is the same board run.py
+      # prints.
+      - name: Score the board (original scoring cores replaced by raising sentinels)
         env:
           GRADE_DIR: ${{ github.workspace }}/../grade-board
           PYTHONHASHSEED: "0"
-        run: python run.py > board-produced.txt
+        run: python tools/board_consumption.py board --out board-produced.txt
 
       # README tables, prose numbers, and claims run in verify.yml on every push and pull request.
       # Keep this tens-of-minutes workflow responsible only for the scoring board.
       - name: Compare the board against the golden
         run: python tools/check_board.py --produced board-produced.txt --board-only
+
+      # Numerical equality cannot show that the board reads auditable, since the retained original
+      # implementations give the same numbers. A second board with the library's outputs perturbed
+      # must change every library-backed entry in every table it appears in, and nothing else.
+      - name: Score the board again with the library outputs perturbed
+        env:
+          GRADE_DIR: ${{ github.workspace }}/../grade-board
+          PYTHONHASHSEED: "0"
+        run: python tools/board_consumption.py board --perturbed --out board-perturbed.txt
+
+      - name: Check that the library-backed entries, and only they, read the library
+        env:
+          GRADE_DIR: ${{ github.workspace }}/../grade-board
+          PYTHONHASHSEED: "0"
+        run: python tools/board_consumption.py check board-produced.txt board-perturbed.txt --report board-consumption.json
 
       # The board prints the corpus revisions it scored, so keeping it means a mismatch can be read
       # without re-running anything.
@@ -124,5 +150,9 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: board-produced
-          path: board-produced.txt
+          path: |
+            board-produced.txt
+            board-perturbed.txt
+            board-consumption.json
+          if-no-files-found: warn
           retention-days: 14
