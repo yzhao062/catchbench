@@ -3,7 +3,7 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
-## 0.1.3 (2026-10-24)
+## 0.1.3 (2026-10-25)
 
 No board number changes. The board is byte for byte the board of 0.1.2.
 

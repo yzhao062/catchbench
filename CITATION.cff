@@ -4,7 +4,7 @@ title: "CatchBench"
 abstract: "A benchmark for auditing agent failures across the full lifecycle."
 type: software
 version: "0.1.3"
-date-released: "2026-10-24"
+date-released: "2026-10-25"
 authors:
   - family-names: "Zhao"
     given-names: "Yue"
