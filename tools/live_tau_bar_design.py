@@ -39,7 +39,7 @@ manuscript file is touched.
 Typical use from the repository root::
 
     python tools/live_tau_bar_design.py --output tools/live_tau_bar_design_results.json \
-        --declaration ../agent-startup-thesis/research/catchbench-live-size-control-declaration-2026-09-10.md
+        --declaration path/to/catchbench-live-size-control-declaration-2026-09-10.md
 """
 from __future__ import annotations
 
