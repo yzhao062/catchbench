@@ -222,7 +222,8 @@ def test_check_rejects_damage_in_each_block(tmp_path, blocks, monkeypatch, capsy
 
 
 @pytest.mark.parametrize("content", (None, "", "No PRE tables here.",
-                                     "\n".join((emit.BOARD_START, emit.MAIN_START, emit.BOARD_END))))
+                                     "\n".join((emit.BOARD_START, emit.MAIN_START, emit.BOARD_END))),
+                         ids=("missing-file", "empty-file", "no-tables", "markers-only"))
 def test_check_rejects_directory_without_tables(tmp_path, blocks, content, capsys):
     if content is not None:
         (tmp_path / emit.APPENDIX).write_bytes(content.encode())

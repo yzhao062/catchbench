@@ -505,10 +505,10 @@ always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_bl
 always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[missing_end-tab:pre-source]
 always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[reversed-tab:pre-main]
 always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[reversed-tab:pre-source]
-always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[No PRE tables here.]
-always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[None]
-always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[\\label{app:board-values}\n\\subsection{Additional PRE Board Values}\n\\subsection{Additional LIVE Prefix Results}]
-always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[]
+always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[empty-file]
+always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[markers-only]
+always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[missing-file]
+always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[no-tables]
 always       tests/test_emit_pre_tables.py::test_check_rejects_hidden_misplaced_and_crlf_blocks
 always       tests/test_emit_pre_tables.py::test_cli_missing_paper_argument_exits_nonzero
 always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[llm_judge_needed(llama-3.3-70b)-overall-recall]
