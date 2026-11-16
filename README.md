@@ -863,7 +863,7 @@ If you use CatchBench, please cite the paper:
 ```bibtex
 @misc{zhao2026catchbench,
   title  = {{CatchBench}: When Can an Agent Failure Be Caught?},
-  author = {Yue Zhao},
+  author = {Zhao, Yue and Li, Mengyuan and Li, Ruolin and Wang, Prince Zizhuang and Jiang, Shuli and Pang, Linsey and Xiao, Xiongye and Hu, Xiyang},
   year   = {2026},
   eprint = {2608.22808},
   archivePrefix = {arXiv}
