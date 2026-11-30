@@ -1,6 +1,6 @@
 """Guard the frozen BIN construction and both directions of the paper checker.
 
-The shipped scalars must recover the original 30 printed rates. Corrupted
+The shipped scalars must recover the original 33 printed rates. Corrupted
 records must fail before rendering, and CLI checks use temporary paper trees
 so no sibling manuscript checkout is needed or changed.
 """
@@ -47,11 +47,12 @@ def test_all_30_counts_reproduce_the_original_printed_rates(record):
     printed = (
         "0.452 0.397 0.421 0.421 0.389 0.357 0.413 0.381 0.365 "
         "0.405 0.317 0.405 0.357 0.341 0.357 0.349 0.254 0.127 "
+        "0.333 0.302 0.302 "
         "0.333 0.222 0.222 0.206 0.230 0.159 0.135 0.190 0.214 "
         "0.127 0.167 0.167"
     ).split()
     cells = ept.cells(record)
-    assert len(cells) == len(printed) == 30
+    assert len(cells) == len(printed) == 33
     for cell, expected in zip(cells, printed):
         assert cell["n"] == 126
         assert cell["point"] * 126 == pytest.approx(cell["k"], abs=1e-10, rel=0)
@@ -73,7 +74,7 @@ def test_bin_uses_the_frozen_stream_for_every_cell(record):
 
 def test_all_at_once_labels_are_shared_with_localization(record):
     cells = [c for c in ept.cells(record) if c["protocol"] == "all_at_once"]
-    assert len(cells) == 10
+    assert len(cells) == 11
     for cell in cells:
         assert cell["rng_label"] == (
             f"per-arm/bin/whoandwhen/all_at_once/{cell['model']}/top1")
@@ -134,7 +135,7 @@ def test_cli_prints_deterministic_lf_bytes(generated):
     assert first.stderr == second.stderr == b""
     assert first.stdout == second.stdout == (generated + "\n").encode("utf-8")
     assert b"\r" not in first.stdout
-    assert generated.count(r"\shortstack{") == 30
+    assert generated.count(r"\shortstack{") == 33
     assert r"\ref{app:stats}" in generated
     assert "base seed 20260907" in generated
     assert "support no comparison between two cells" in generated

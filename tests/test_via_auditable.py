@@ -222,7 +222,7 @@ def judge_corpus(monkeypatch):
 
 def _judge(method):
     """The first entry of protocol ``method`` that the production factory discovers. The synthetic
-    caches stand in for every committed model, so all 31 committed caches are discovered."""
+    caches stand in for every committed model, so all 33 committed caches are discovered."""
     from catchbench.llm_judge import discovered_llm_judge_methods
 
     return next(e for e in discovered_llm_judge_methods() if e.method == method)
@@ -240,7 +240,7 @@ def test_the_llm_factory_routes_every_discovered_judge_through_the_library(judge
         if len(parts) == 3 and parts[1] in rows.LLM_METHODS:
             expected.append((parts[1], parts[2]))
     entries = lj.discovered_llm_judge_methods()
-    assert len(expected) == 31
+    assert len(expected) == 33
     assert [(e.method, e.model) for e in entries] == expected
     assert [e.method_id for e in entries] == [f"llm-judge {m.replace('_', '-')} ({model})" for m, model in expected]
     assert all(type(e).__name__ == "LLMJudge" and e.library_method == rows.LLM_METHODS[e.method] for e in entries)

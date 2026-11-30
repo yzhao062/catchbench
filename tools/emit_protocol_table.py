@@ -1,6 +1,6 @@
 """Emit tab:protocol from the committed statistical_tests_results.json record.
 
-The record preserves exact marginal Top-1 scalars and n=126 for all ten judges
+The record preserves exact marginal Top-1 scalars and n=126 for all eleven judges
 under three elicitation protocols. Multiplying each scalar by n must recover an
 integer hit count; rounded paper cells and paired difference intervals are never
 inputs. Procedure BIN draws 10,000 Binomial(n, k/n) counts and takes the linear
@@ -54,6 +54,7 @@ MODELS = (
     ("deepseek-r1", "DeepSeek-R1"),
     ("gemini", "Gemini"),
     ("qwen3-32b", "Qwen3-32B"),
+    ("gpt-oss-20b", "GPT-oss-20B"),
     ("llama-3.3-70b", "Llama-3.3-70B"),
     ("gemma-3-12b", "Gemma-3-12B"),
     ("mistral-small", "Mistral-Small"),
@@ -81,7 +82,7 @@ def _count(point: float, selector: str) -> int:
 
 
 def cells(record: dict) -> list[dict]:
-    """Derive all 30 cells, retaining their exact selectors and RNG metadata."""
+    """Derive all 33 cells, retaining their exact selectors and RNG metadata."""
     out = []
     for model, name in MODELS:
         claims = {}
@@ -158,8 +159,7 @@ def table(record: dict) -> str:
         r"Step-by-step reveals growing prefixes (1200 characters per visible step); "
         r"binary-search retains every step index while halving the suspect interval "
         r"(900 characters per step).",
-        r"Structural baselines appear in Table~\ref{tab:loc}. GPT-oss-20B is omitted "
-        r"because Bedrock capacity was unavailable during regeneration of the two alternatives.",
+        r"Structural baselines appear in Table~\ref{tab:loc}.",
         r"Generated offline from the committed marginal scalars by "
         r"\texttt{tools/emit\_protocol\_table.py}; \texttt{-{}-check} detects paper drift.}",
         r"\label{tab:protocol}",
@@ -217,7 +217,7 @@ def check(paper: Path, generated: str) -> int:
         print("\n".join(delta))
         print("Regenerate with: python tools/emit_protocol_table.py")
         return 1
-    print("paper is current: tab:protocol (30 marginal Top-1 intervals, n=126)")
+    print("paper is current: tab:protocol (33 marginal Top-1 intervals, n=126)")
     return 0
 
 

@@ -5497,6 +5497,23 @@
       ]
     },
     {
+      "path": "data/llm_judge/whoandwhen__binary_search__gpt-oss-20b.json",
+      "description": "LLM localization predictions over Who&When traces",
+      "sources": [
+        "whoandwhen"
+      ],
+      "row_count": 126,
+      "declared_license_distribution": {
+        "whoandwhen": {
+          "UNRESOLVED": 126
+        }
+      },
+      "source_prose_survives": true,
+      "upstream_identifier_sets": [
+        "whoandwhen"
+      ]
+    },
+    {
       "path": "data/llm_judge/whoandwhen__binary_search__llama-3.3-70b.json",
       "description": "LLM localization predictions over Who&When traces",
       "sources": [
@@ -5651,6 +5668,23 @@
     },
     {
       "path": "data/llm_judge/whoandwhen__step_by_step__gpt-5.5.json",
+      "description": "LLM localization predictions over Who&When traces",
+      "sources": [
+        "whoandwhen"
+      ],
+      "row_count": 126,
+      "declared_license_distribution": {
+        "whoandwhen": {
+          "UNRESOLVED": 126
+        }
+      },
+      "source_prose_survives": true,
+      "upstream_identifier_sets": [
+        "whoandwhen"
+      ]
+    },
+    {
+      "path": "data/llm_judge/whoandwhen__step_by_step__gpt-oss-20b.json",
       "description": "LLM localization predictions over Who&When traces",
       "sources": [
         "whoandwhen"

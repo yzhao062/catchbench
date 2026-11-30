@@ -2289,10 +2289,10 @@
       "label": "qwen3-32b: all-at-once vs binary-search",
       "matches_stated_claim": true,
       "metric": "top1",
-      "one_line_verdict": "qwen3-32b: all-at-once vs binary-search: separates as stated (Holm p=0.000167292).",
+      "one_line_verdict": "qwen3-32b: all-at-once vs binary-search: separates as stated (Holm p=0.000184021).",
       "test": {
         "name": "exact conditional McNemar on majority-vote binary outcomes",
-        "p_adjusted_holm": 0.00016729169146856293,
+        "p_adjusted_holm": 0.00018402086061541922,
         "p_raw": 8.364584573428147e-06,
         "statistic": {
           "b01": 6,
@@ -2308,6 +2308,90 @@
         }
       },
       "verdict": "separates_as_stated"
+    },
+    {
+      "direction": 1,
+      "estimate": {
+        "a": 0.3333333333333333,
+        "a_name": "gpt-oss-20b",
+        "b": 0.30158730158730157,
+        "b_name": "gpt-oss-20b:step_by_step",
+        "difference_a_minus_b": 0.031746031746031744
+      },
+      "expected_verdict": "does_not_separate",
+      "family": "localization_protocol_top1",
+      "id": "loc.protocol.gpt-oss-20b.all.vs.step_by_step",
+      "interval": {
+        "axis": "run-level sampling",
+        "high": 0.11904761904761904,
+        "level": 0.95,
+        "low": -0.05555555555555555,
+        "method": "paired percentile bootstrap"
+      },
+      "label": "gpt-oss-20b: all-at-once vs step-by-step",
+      "matches_stated_claim": true,
+      "metric": "top1",
+      "one_line_verdict": "gpt-oss-20b: all-at-once vs step-by-step: does not separate (Holm p=1).",
+      "test": {
+        "name": "exact conditional McNemar on majority-vote binary outcomes",
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.6075913612730801,
+        "statistic": {
+          "b01": 15,
+          "b10": 19,
+          "discordant": 34
+        }
+      },
+      "variance_axes": {
+        "run_sampling": {
+          "axis": "paired runs",
+          "n": 126,
+          "statistic": "mean seed-averaged per-run metric difference"
+        }
+      },
+      "verdict": "does_not_separate"
+    },
+    {
+      "direction": 1,
+      "estimate": {
+        "a": 0.3333333333333333,
+        "a_name": "gpt-oss-20b",
+        "b": 0.30158730158730157,
+        "b_name": "gpt-oss-20b:binary_search",
+        "difference_a_minus_b": 0.031746031746031744
+      },
+      "expected_verdict": "does_not_separate",
+      "family": "localization_protocol_top1",
+      "id": "loc.protocol.gpt-oss-20b.all.vs.binary_search",
+      "interval": {
+        "axis": "run-level sampling",
+        "high": 0.11904761904761904,
+        "level": 0.95,
+        "low": -0.05555555555555555,
+        "method": "paired percentile bootstrap"
+      },
+      "label": "gpt-oss-20b: all-at-once vs binary-search",
+      "matches_stated_claim": true,
+      "metric": "top1",
+      "one_line_verdict": "gpt-oss-20b: all-at-once vs binary-search: does not separate (Holm p=1).",
+      "test": {
+        "name": "exact conditional McNemar on majority-vote binary outcomes",
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.5846647117286922,
+        "statistic": {
+          "b01": 13,
+          "b10": 17,
+          "discordant": 30
+        }
+      },
+      "variance_axes": {
+        "run_sampling": {
+          "axis": "paired runs",
+          "n": 126,
+          "statistic": "mean seed-averaged per-run metric difference"
+        }
+      },
+      "verdict": "does_not_separate"
     },
     {
       "direction": 1,
@@ -2331,10 +2415,10 @@
       "label": "llama-3.3-70b: all-at-once vs step-by-step",
       "matches_stated_claim": true,
       "metric": "top1",
-      "one_line_verdict": "llama-3.3-70b: all-at-once vs step-by-step: does not separate (Holm p=0.381171).",
+      "one_line_verdict": "llama-3.3-70b: all-at-once vs step-by-step: does not separate (Holm p=0.421294).",
       "test": {
         "name": "exact conditional McNemar on majority-vote binary outcomes",
-        "p_adjusted_holm": 0.38117053313180804,
+        "p_adjusted_holm": 0.4212937471456826,
         "p_raw": 0.020061607006937265,
         "statistic": {
           "b01": 9,
@@ -2373,10 +2457,10 @@
       "label": "llama-3.3-70b: all-at-once vs binary-search",
       "matches_stated_claim": true,
       "metric": "top1",
-      "one_line_verdict": "llama-3.3-70b: all-at-once vs binary-search: does not separate (Holm p=0.518701).",
+      "one_line_verdict": "llama-3.3-70b: all-at-once vs binary-search: does not separate (Holm p=0.576334).",
       "test": {
         "name": "exact conditional McNemar on majority-vote binary outcomes",
-        "p_adjusted_holm": 0.5187009538058193,
+        "p_adjusted_holm": 0.576334393117577,
         "p_raw": 0.028816719655878845,
         "statistic": {
           "b01": 11,
@@ -9623,6 +9707,8 @@
         "loc.protocol.gemini.all.vs.binary_search",
         "loc.protocol.qwen3-32b.all.vs.step_by_step",
         "loc.protocol.qwen3-32b.all.vs.binary_search",
+        "loc.protocol.gpt-oss-20b.all.vs.step_by_step",
+        "loc.protocol.gpt-oss-20b.all.vs.binary_search",
         "loc.protocol.llama-3.3-70b.all.vs.step_by_step",
         "loc.protocol.llama-3.3-70b.all.vs.binary_search",
         "loc.protocol.gemma-3-12b.all.vs.step_by_step",
@@ -9633,9 +9719,9 @@
         "loc.protocol.nova-micro.all.vs.binary_search"
       ],
       "correction": "Holm step-down with monotonicity enforcement",
-      "description": "All-at-once against two alternatives for ten cached judges.",
+      "description": "All-at-once against two alternatives for eleven cached judges.",
       "id": "localization_protocol_top1",
-      "size": 20
+      "size": 22
     },
     {
       "claim_ids": [

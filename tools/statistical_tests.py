@@ -15,8 +15,8 @@ it is represented by one of these families.
     Exec-rank (sup.) against position on Top-1, Top-3, and reciprocal rank.
 ``localization_small_position_top1`` (2 tests)
     Position against Mistral-Small and Nova-Micro on Top-1.
-``localization_protocol_top1`` (20 tests)
-    For each of the ten judges having all three committed caches, all-at-once against step-by-step
+``localization_protocol_top1`` (22 tests)
+    For each of the eleven judges having all three committed caches, all-at-once against step-by-step
     and all-at-once against binary-search on Top-1.
 ``post_detection_auc`` (7 tests)
     The seven POST ROC-AUC contrasts stated together in the detection discussion: dependency over
@@ -1629,8 +1629,7 @@ def _localization_claims(args: argparse.Namespace) -> tuple[list[dict], list[dic
             "does_not_separate",
         )
 
-    protocol_models = [model for model in judge_models if model != "gpt-oss-20b"]
-    for model in protocol_models:
+    for model in judge_models:
         for protocol in ("step_by_step", "binary_search"):
             protocol_key = f"{model}:{protocol}"
             entries[protocol_key] = judge_metrics(model, protocol)[None, :, :]
@@ -2189,7 +2188,7 @@ FAMILY_DESCRIPTIONS = {
     "localization_gpt55_no_llm_top1": "GPT-5.5 against the five registered no-LLM entrants.",
     "localization_exec_position": "Exec-rank against position on Top-1, Top-3, and MRR.",
     "localization_small_position_top1": "Position against Mistral-Small and Nova-Micro.",
-    "localization_protocol_top1": "All-at-once against two alternatives for ten cached judges.",
+    "localization_protocol_top1": "All-at-once against two alternatives for eleven cached judges.",
     "post_detection_auc": "Seven prespecified POST detection AUC contrasts.",
     "live_swegym_25_auc": "Four prespecified contrasts at the first SWE-Gym prefix.",
     "live_swegym_auditable_ecod_later_auc": (
@@ -2216,7 +2215,7 @@ EXPECTED_FAMILY_SIZES = {
     "localization_gpt55_no_llm_top1": 5,
     "localization_exec_position": 3,
     "localization_small_position_top1": 2,
-    "localization_protocol_top1": 20,
+    "localization_protocol_top1": 22,
     "post_detection_auc": 7,
     "live_swegym_25_auc": 4,
     "live_swegym_auditable_ecod_later_auc": 3,
