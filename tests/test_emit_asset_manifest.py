@@ -38,7 +38,8 @@ def test_every_data_artifact_has_exactly_one_manifest_row():
     generated = eam.build_manifest(ROOT)
     paths = [row["path"] for row in generated["artifacts"]]
     expected = sorted(path.relative_to(ROOT).as_posix()
-                      for path in (ROOT / "data").rglob("*") if path.is_file())
+                      for path in (ROOT / "data").rglob("*")
+                      if path.is_file() and not path.relative_to(ROOT).as_posix().startswith(eam.EXCLUDED_PREFIXES))
     assert paths == expected
     assert len(paths) == len(set(paths))
 

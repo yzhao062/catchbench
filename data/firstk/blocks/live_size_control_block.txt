@@ -1,0 +1,66 @@
+% BEGIN GENERATED tab:live-size-control -- regenerate with: python tools/emit_firstk_blocks.py
+% Source: data/firstk/firstk_values.json (tools/firstk_values.py). First-k folds: one fixed assignment, so seed_averaged_oof and mean_fold are the same number, the within-fold ROC-AUC.
+% Question: At each LIVE prefix, how much of the dependency increment survives once the size reference is allowed to bend: the within-fold ROC-AUC of the matched structural arm minus that of the fixed flexible size arm.
+% Estimand: within-fold ROC-AUC on the first-k folds of the matched structural arm minus that of the fixed flexible size arm
+% Corpus swegym: swegym: 376 runs (>=4 steps; 188 failed, 188 resolved), streaming prefixes [25%, 50%, 75%, 100%], run-level outcome labels.
+% Corpus tau: tau: 660 runs (>=4 steps; 363 failed, 297 resolved), streaming prefixes [25%, 50%, 75%, 100%], run-level outcome labels.
+% Spline: degree=3; n_knots=5; knots=quantile; include_bias=False; extrapolation=constant.
+% Every interval below: 95% percentile of 10000 paired cluster-bootstrap draws on the first-k folds; conditional on the saved fits.
+% swegym.25: role=primary; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% swegym.25: arm size (flat): seed_averaged_oof=0.625424448217; mean_fold=0.625424448217
+% swegym.25: arm auditable (size+deps): seed_averaged_oof=0.744765138653; mean_fold=0.744765138653
+% swegym.25: arm size (spline): seed_averaged_oof=0.810271646859; mean_fold=0.810271646859
+% swegym.25: arm size-spline + linear-deps: seed_averaged_oof=0.798670062252; mean_fold=0.798670062252
+% swegym.25: D=-0.011601584607; interval=[-0.037423680500, 0.010320394926]; method=paired cluster bootstrap on the first-k folds; axis=run-level sampling
+% swegym.25: mean_fold_difference=-0.011601584607; interval=None
+% swegym.50: role=declared cell; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% swegym.50: arm size (flat): seed_averaged_oof=0.656621392190; mean_fold=0.656621392190
+% swegym.50: arm auditable (size+deps): seed_averaged_oof=0.772566496887; mean_fold=0.772566496887
+% swegym.50: arm size (spline): seed_averaged_oof=0.809776457272; mean_fold=0.809776457272
+% swegym.50: arm size-spline + linear-deps: seed_averaged_oof=0.807300509338; mean_fold=0.807300509338
+% swegym.50: D=-0.002475947934; interval=[-0.016742814396, 0.011595834285]; method=paired cluster bootstrap on the first-k folds; axis=run-level sampling
+% swegym.50: mean_fold_difference=-0.002475947934; interval=None
+% swegym.75: role=declared cell; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% swegym.75: arm size (flat): seed_averaged_oof=0.668435200905; mean_fold=0.668435200905
+% swegym.75: arm auditable (size+deps): seed_averaged_oof=0.803551216752; mean_fold=0.803551216752
+% swegym.75: arm size (spline): seed_averaged_oof=0.811757215620; mean_fold=0.811757215620
+% swegym.75: arm size-spline + linear-deps: seed_averaged_oof=0.816143180532; mean_fold=0.816143180532
+% swegym.75: D=0.004385964912; interval=[-0.012105756144, 0.021376638567]; method=paired cluster bootstrap on the first-k folds; axis=run-level sampling
+% swegym.75: mean_fold_difference=0.004385964912; interval=None
+% swegym.100: role=reproduction control; labelled_as=first-k recomputation; independent_new_evidence=False; rng_label=cbi.board_draws; base_seed=20261128
+% swegym.100: arm size (flat): seed_averaged_oof=0.653438030560; mean_fold=0.653438030560
+% swegym.100: arm auditable (size+deps): seed_averaged_oof=0.806027164686; mean_fold=0.806027164686
+% swegym.100: arm size (spline): seed_averaged_oof=0.813242784380; mean_fold=0.813242784380
+% swegym.100: arm size-spline + linear-deps: seed_averaged_oof=0.816355404641; mean_fold=0.816355404641
+% swegym.100: D=0.003112620260; interval=[-0.018950492974, 0.025538681546]; method=paired cluster bootstrap on the first-k folds; axis=run-level sampling
+% swegym.100: mean_fold_difference=0.003112620260; interval=None
+% tau.25: role=declared cell; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% tau.25: arm size (flat): seed_averaged_oof=0.621525669174; mean_fold=0.621525669174
+% tau.25: arm auditable (size+deps): seed_averaged_oof=0.621619096557; mean_fold=0.621619096557
+% tau.25: arm size (spline): seed_averaged_oof=0.610197598916; mean_fold=0.610197598916
+% tau.25: arm size-spline + linear-deps: seed_averaged_oof=0.610127528379; mean_fold=0.610127528379
+% tau.25: D=-0.000070070538; interval=[-0.000946770237, 0.000852592479]; method=paired cluster bootstrap on the first-k folds; axis=task-cluster resampling
+% tau.25: mean_fold_difference=-0.000070070538; interval=None
+% tau.50: role=declared cell; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% tau.50: arm size (flat): seed_averaged_oof=0.610314383146; mean_fold=0.610314383146
+% tau.50: arm auditable (size+deps): seed_averaged_oof=0.611318727519; mean_fold=0.611318727519
+% tau.50: arm size (spline): seed_averaged_oof=0.592750035035; mean_fold=0.592750035035
+% tau.50: arm size-spline + linear-deps: seed_averaged_oof=0.591792404354; mean_fold=0.591792404354
+% tau.50: D=-0.000957630682; interval=[-0.012980387929, 0.010398910032]; method=paired cluster bootstrap on the first-k folds; axis=task-cluster resampling
+% tau.50: mean_fold_difference=-0.000957630682; interval=None
+% tau.75: role=declared cell; labelled_as=first-k recomputation; independent_new_evidence=True; rng_label=cbi.board_draws; base_seed=20261128
+% tau.75: arm size (flat): seed_averaged_oof=0.618092212828; mean_fold=0.618092212828
+% tau.75: arm auditable (size+deps): seed_averaged_oof=0.630985191760; mean_fold=0.630985191760
+% tau.75: arm size (spline): seed_averaged_oof=0.614541972252; mean_fold=0.614541972252
+% tau.75: arm size-spline + linear-deps: seed_averaged_oof=0.625169337133; mean_fold=0.625169337133
+% tau.75: D=0.010627364881; interval=[-0.015749794579, 0.037065733952]; method=paired cluster bootstrap on the first-k folds; axis=task-cluster resampling
+% tau.75: mean_fold_difference=0.010627364881; interval=None
+% tau.100: role=reproduction control; labelled_as=first-k recomputation; independent_new_evidence=False; rng_label=cbi.board_draws; base_seed=20261128
+% tau.100: arm size (flat): seed_averaged_oof=0.620147615266; mean_fold=0.620147615266
+% tau.100: arm auditable (size+deps): seed_averaged_oof=0.649110104172; mean_fold=0.649110104172
+% tau.100: arm size (spline): seed_averaged_oof=0.619213341430; mean_fold=0.619213341430
+% tau.100: arm size-spline + linear-deps: seed_averaged_oof=0.652216564675; mean_fold=0.652216564675
+% tau.100: D=0.033003223245; interval=[-0.009858438033, 0.076599226195]; method=paired cluster bootstrap on the first-k folds; axis=task-cluster resampling
+% tau.100: mean_fold_difference=0.033003223245; interval=None
+% temporal: T = D(swegym, 0.25) - D(swegym, 1.00); point=-0.014714204867; interval=[-0.045991047915, 0.014345200618]; method=paired cluster bootstrap on the first-k folds
+% END GENERATED tab:live-size-control

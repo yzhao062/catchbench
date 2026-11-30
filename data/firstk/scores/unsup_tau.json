@@ -1,0 +1,89 @@
+{
+ "corpus": "tau",
+ "n": 660,
+ "n_failed": 363,
+ "entrants": {
+  "random": {
+   "rows": 5,
+   "pooled_auc": 0.49781,
+   "seconds": 0.0
+  },
+  "pyod-flatten (ECOD)": {
+   "rows": 1,
+   "pooled_auc": 0.55543,
+   "seconds": 0.4
+  },
+  "pygod (graph AD)": {
+   "rows": 1,
+   "pooled_auc": 0.549828,
+   "seconds": 17.2
+  },
+  "guardian (recon-AE)": {
+   "rows": 1,
+   "pooled_auc": 0.541972,
+   "seconds": 5.4
+  },
+  "pyod-iforest": {
+   "rows": 1,
+   "pooled_auc": 0.560792,
+   "seconds": 0.1
+  },
+  "pyod-knn": {
+   "rows": 1,
+   "pooled_auc": 0.574445,
+   "seconds": 0.0
+  },
+  "pyod-lof": {
+   "rows": 1,
+   "pooled_auc": 0.503557,
+   "seconds": 0.0
+  },
+  "pyod-copod": {
+   "rows": 1,
+   "pooled_auc": 0.592569,
+   "seconds": 0.0
+  },
+  "pyod-hbos": {
+   "rows": 1,
+   "pooled_auc": 0.562239,
+   "seconds": 1.3
+  },
+  "pygod-conad": {
+   "rows": 1,
+   "pooled_auc": 0.551525,
+   "seconds": 28.6
+  },
+  "pygod-anomalydae": {
+   "rows": 1,
+   "pooled_auc": 0.529032,
+   "seconds": 22.1
+  },
+  "pygod-gaan": {
+   "rows": 1,
+   "pooled_auc": 0.516886,
+   "seconds": 351.4
+  }
+ },
+ "live": {
+  "25": {
+   "ecod_pooled": 0.546382,
+   "depspan_pooled": 0.502755,
+   "random_pooled": 0.49781
+  },
+  "50": {
+   "ecod_pooled": 0.55326,
+   "depspan_pooled": 0.530108,
+   "random_pooled": 0.49781
+  },
+  "75": {
+   "ecod_pooled": 0.561854,
+   "depspan_pooled": 0.564896,
+   "random_pooled": 0.49781
+  },
+  "100": {
+   "ecod_pooled": 0.55543,
+   "depspan_pooled": 0.567994,
+   "random_pooled": 0.49781
+  }
+ }
+}

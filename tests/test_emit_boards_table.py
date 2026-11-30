@@ -23,6 +23,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import emit_boards_table as ebt  # noqa: E402
+import emit_firstk_blocks as firstk_blocks  # noqa: E402
 
 
 BOARD_TEXT = "\n".join([
@@ -300,8 +301,9 @@ def test_shipped_board_matches_configured_paper():
     configured = os.environ.get("CATCHBENCH_PAPER_DIR")
     if not configured:
         pytest.skip("set CATCHBENCH_PAPER_DIR to run the cross-repository integration check")
-    preamble, blocks = ebt.load()
-    assert ebt.check(Path(configured), ebt.rows_latex(preamble, blocks)) == 0
+    # The manuscript scores the Detection and LIVE rows on the first-k folds, so its table is the one
+    # ``--firstk`` prints: six content rows, the LIVE rows on the E1 definition.
+    assert firstk_blocks.check(Path(configured), ["table2"]) == 0
 
 
 def test_the_papers_figure_board_is_the_golden_board():
@@ -322,12 +324,14 @@ def test_the_papers_figure_board_is_the_golden_board():
         pytest.skip("set CATCHBENCH_PAPER_DIR to run the cross-repository integration check")
     copy = Path(configured) / "figure" / "board.txt"
     assert copy.is_file(), f"the paper's figure pipeline reads {copy}, which is absent"
-    golden = Path(__file__).resolve().parents[1] / "tests" / "golden" / "board.txt"
-    want = golden.read_text(encoding="utf-8").replace("\r\n", "\n")
+    # The manuscript's figures read the first-k board: the golden board with the first-k values in the
+    # detection and LIVE blocks, which ``tools/emit_firstk_blocks.py`` prints.
+    want = firstk_blocks.board_text().replace("\r\n", "\n")
     got = copy.read_text(encoding="utf-8").replace("\r\n", "\n")
     assert got == want, (
-        f"{copy} differs from {golden}; the manuscript's figures would be drawn from a stale board. "
-        "Copy the golden over it and redraw the figures.")
+        f"{copy} differs from the first-k board of tools/emit_firstk_blocks.py; the manuscript's figures "
+        "would be drawn from a stale board. Copy `python tools/emit_firstk_blocks.py --print board` over it "
+        "and redraw the figures.")
 
 
 def _named_number_rows(value, found=None):
@@ -351,7 +355,7 @@ def _named_number_rows(value, found=None):
     return found
 
 
-def test_the_two_figure_pipelines_read_the_board_identically():
+def test_the_two_figure_pipelines_read_the_board_identically(tmp_path):
     """Two copies of the board parser exist, so hold them equal where it matters: the numbers.
 
     ``figure-src/board_data.py`` here draws the README figures and ``<paper>/figure/board_data.py``
@@ -387,8 +391,12 @@ def test_the_two_figure_pipelines_read_the_board_identically():
     mine = load(here, "_figure_board_data_benchmark")
     theirs = load(there, "_figure_board_data_paper")
 
-    board = (Path(__file__).resolve().parents[1] / "tests" / "golden" / "board.txt").read_text(
-        encoding="utf-8")
+    board = firstk_blocks.board_text()
+    # The accessors read a board file of their own (the README figures' golden board here, the manuscript's
+    # first-k copy there), so point both at the one board compared.
+    first_k = tmp_path / "board.txt"
+    first_k.write_text(board, encoding="utf-8")
+    theirs.SECTIONS = theirs._sections(board)
     assert mine._sections(board) == theirs._sections(board), (
         "the two copies split the board into different sections")
 
@@ -403,7 +411,7 @@ def test_the_two_figure_pipelines_read_the_board_identically():
     for name, args in accessors:
         label = f"{name}({', '.join(args)})" if args else f"{name}()"
         want = _named_number_rows(getattr(theirs, name)(*args))
-        got = _named_number_rows(getattr(mine, name)(*args))
+        got = _named_number_rows(getattr(mine, name)(*args, board_path=first_k))
         assert want, f"the manuscript copy's {label} exposed no numeric rows to compare"
         for row in sorted(set(want) | set(got)):
             if want.get(row) != got.get(row):

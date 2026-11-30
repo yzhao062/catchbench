@@ -53,6 +53,12 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path,
                         default=ROOT / "tools" / "pygod_seed_stability_results.json")
     parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--firstk", action="store_true",
+                        help="write the twenty-seed detection record on the first-k folds from the saved score "
+                             "vectors (data/firstk/scores/pygod_seed_<corpus>.npz, written by tools/firstk_scores.py) "
+                             "instead of fitting; with --check, compare it with the manuscript's copy")
+    parser.add_argument("--check", action="store_true", help="with --firstk, compare with the manuscript's record")
+    parser.add_argument("--paper", default=None, help="paper source directory, for --firstk --check")
     return parser.parse_args()
 
 
@@ -497,8 +503,29 @@ def _print_summary(result: dict, seeds: Sequence[int]) -> None:
           f"over {len(expensive_seconds)} seed jobs ({len(seeds)} seeds requested).")
 
 
+def _firstk(args: argparse.Namespace) -> int:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import os
+
+    import emit_firstk_blocks as firstk_blocks
+
+    if args.check:
+        paper = args.paper or os.environ.get("CATCHBENCH_PAPER_DIR")
+        if not paper:
+            raise SystemExit("--firstk --check needs --paper <dir> or CATCHBENCH_PAPER_DIR")
+        return firstk_blocks.check(Path(paper), ["pygod_seeds"])
+    target = args.output if args.output != ROOT / "tools" / "pygod_seed_stability_results.json" else \
+        ROOT / "data" / "firstk" / "blocks" / "pygod_seed_stability_results_20seeds.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(firstk_blocks.seeds_text(), encoding="utf-8", newline="\n")
+    print(f"Wrote {target}")
+    return 0
+
+
 def main() -> int:
     args = _parse_args()
+    if args.firstk:
+        return _firstk(args)
     seeds = tuple(args.seeds)
     if len(seeds) < 1 or len(set(seeds)) != len(seeds):
         raise ValueError("seeds must be a nonempty list of distinct integers")

@@ -326,7 +326,8 @@ def test_shipped_results_match_configured_paper():
     configured = os.environ.get("CATCHBENCH_PAPER_DIR")
     if not configured:
         pytest.skip("set CATCHBENCH_PAPER_DIR to run the cross-repository integration check")
-    done = _run("--check", "--paper", configured, env=dict(os.environ))
+    # The manuscript prints the 41 rows it relies on, on the first-k folds: ``--firstk`` generates them.
+    done = _run("--firstk", "--check", "--paper", configured, env=dict(os.environ))
     assert done.returncode == 0, done.stdout
 
 

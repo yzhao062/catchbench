@@ -396,16 +396,24 @@ def test_the_published_judge_count_matches_the_cache_directory():
 
 
 def test_the_arena_counts_match_the_paper():
-    """72 entrants and 138 recorded comparisons are claims about the manuscript, not about us."""
+    """The caption counts the recorded comparisons, and the manuscript has to count them the same way.
+
+    The manuscript once printed an entrant total (72) and no longer does: its appendix counts the
+    comparisons ("the rest of the 138 recorded comparisons") and its tables name the entrants they
+    score, so there is no entrant total left to bind. What can still disagree with the caption is a
+    recorded-comparison count, or an entrant total that has crept back in with another number, and
+    those are what this checks.
+    """
     paper_dir = os.environ.get("CATCHBENCH_PAPER_DIR")
     if not paper_dir:
         pytest.skip("no CATCHBENCH_PAPER_DIR")
     sources = " ".join(p.read_text(encoding="utf-8")
                        for p in sorted(Path(paper_dir).glob("*.tex")))
-    assert f"{eat.ARENA_ENTRANTS} entrants" in sources, (
-        f"caption says {eat.ARENA_ENTRANTS} entrants; the paper does not")
-    assert str(eat.RECORDED_COMPARISONS) in sources, (
+    assert f"{eat.RECORDED_COMPARISONS} recorded comparisons" in " ".join(sources.split()), (
         f"caption says {eat.RECORDED_COMPARISONS} recorded comparisons; the paper does not")
+    totals = {int(n) for n in re.findall(r"\b(\d+) (?:scored )?entrants\b", sources)}
+    assert totals <= {eat.ARENA_ENTRANTS}, (
+        f"the paper states an entrant total of {sorted(totals)}; the caption says {eat.ARENA_ENTRANTS}")
 
 
 def test_the_null_top_floor_is_the_one_the_caches_actually_carry():

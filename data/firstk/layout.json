@@ -1,0 +1,61 @@
+{
+ "description": "Prose of the paper's hand-filtered 41-row table that the first-k emitter prints: the comment line, the caption, and the group header lines, as the manuscript prints them.",
+ "all_contrasts": {
+  "comment": "% Hand-filtered to 41 of the 138 rows; the emitter must print the same subset.",
+  "caption": "\\caption{\\textbf{The text relies on 41 recorded comparisons, and each carries a marginal 95\\% interval, uncorrected across groups.} $A$ and $B$ are the two entrants named in the contrast, in that order. Each group header gives the comparison family's name, what it compares, the metric, and the interval construction with its sampling axis.}\\label{tab:all-contrasts}\\\\",
+  "headers": {
+   "localization_band_top1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{localization\\_band\\_top1} $\\cdot$ GPT-5.5 against the next three judges of the eight-judge all-at-once Top-1 band (28 pairs in the full record). $\\cdot$ top1 $\\cdot$ paired percentile bootstrap, run-level sampling}\\\\",
+   "localization_gpt55_no_llm_top1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{localization\\_gpt55\\_no\\_llm\\_top1} $\\cdot$ GPT-5.5 against the five registered no-LLM entrants. $\\cdot$ top1 $\\cdot$ paired percentile bootstrap, run-level sampling}\\\\",
+   "localization_exec_position": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{localization\\_exec\\_position} $\\cdot$ Exec-rank against position on Top-1, Top-3, and MRR. $\\cdot$ metric on each row $\\cdot$ paired percentile bootstrap, run-level sampling}\\\\",
+   "post_detection_auc": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{post\\_detection\\_auc} $\\cdot$ Seven prespecified POST detection AUC contrasts. $\\cdot$ roc\\_auc $\\cdot$ paired cluster bootstrap, run-level sampling on SWE-Gym and task-cluster resampling on tau-bench}\\\\",
+   "live_swegym_25_auc": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{live\\_swegym\\_25\\_auc} $\\cdot$ Four prespecified contrasts at the 25\\% retrospective SWE-Gym prefix. $\\cdot$ roc\\_auc $\\cdot$ paired cluster bootstrap, run-level sampling}\\\\",
+   "gold_localization_top1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{gold\\_localization\\_top1} $\\cdot$ Three primary Gold localization Top-1 claims. $\\cdot$ top1 $\\cdot$ paired run bootstrap, run-level sampling}\\\\",
+   "gold_attribution_auc": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{gold\\_attribution\\_auc} $\\cdot$ Two Gold attribution features against chance. $\\cdot$ roc\\_auc $\\cdot$ pair-cluster percentile bootstrap, run-level sampling}\\\\",
+   "pre_rules_flag_all_f1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{pre\\_rules\\_flag\\_all\\_f1} $\\cdot$ Seven pooled rule-based PRE methods against flagging everything. $\\cdot$ micro\\_f1 $\\cdot$ paired configuration-cluster percentile bootstrap of a ratio of sums, configuration-cluster sampling}\\\\",
+   "pre_combined_judge_f1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{pre\\_combined\\_judge\\_f1} $\\cdot$ Pooled combined PRE scanner against the held-out judge. $\\cdot$ micro\\_f1 $\\cdot$ paired configuration-cluster percentile bootstrap of a ratio of sums, configuration-cluster sampling}\\\\",
+   "pre_source_best_flag_all_f1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{pre\\_source\\_best\\_flag\\_all\\_f1} $\\cdot$ Selection-aware best non-oracle PRE candidate against flagging everything in six sources. $\\cdot$ micro\\_f1 $\\cdot$ configuration-cluster percentile bootstrap with candidate reselection, configuration-cluster sampling}\\\\"
+  }
+ },
+ "families": [
+  [
+   "localization_band_top1",
+   3
+  ],
+  [
+   "localization_gpt55_no_llm_top1",
+   5
+  ],
+  [
+   "localization_exec_position",
+   3
+  ],
+  [
+   "post_detection_auc",
+   7
+  ],
+  [
+   "live_swegym_25_auc",
+   4
+  ],
+  [
+   "gold_localization_top1",
+   3
+  ],
+  [
+   "gold_attribution_auc",
+   2
+  ],
+  [
+   "pre_rules_flag_all_f1",
+   7
+  ],
+  [
+   "pre_combined_judge_f1",
+   1
+  ],
+  [
+   "pre_source_best_flag_all_f1",
+   6
+  ]
+ ]
+}

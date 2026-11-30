@@ -17,7 +17,7 @@ run, a growing prefix while it runs, and the finished trace after it ends.
 [![arXiv](https://img.shields.io/badge/status-arXiv%202608.22808-blue.svg)](https://arxiv.org/abs/2608.22808)
 [![Code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-1065-brightgreen.svg)](tests/expected_tests.txt)
+[![Tests](https://img.shields.io/badge/tests-1105-brightgreen.svg)](tests/expected_tests.txt)
 [![Boards](https://img.shields.io/badge/boards-PRE%20%7C%20LIVE%20%7C%20POST-orange.svg)](#the-boards)
 
 [Quickstart](#quickstart) · [The Boards](#the-boards) · [Task List](#the-full-task-list) · [Add a Method](#how-a-method-plugs-in) · [Full Install](#the-full-board)
@@ -731,6 +731,16 @@ coverage, and the paper's own source table lists it: the Who&When Pro trace coun
 task count come from those papers and carry their citations in place. All
 of it runs locally rather than in CI, for the reason given under
 [The Full Board](#the-full-board).
+
+The manuscript scores every SWE-Gym and tau-bench detection and early-warning reader on one fixed set of
+five folds (the first-k protocol), not on the board's five seeds of row-level folds. One command
+regenerates every block it includes on those numbers, with no model call:
+`python tools/emit_firstk_blocks.py --recompute` (it needs `GRADE_DIR`, the cached corpora, and
+the `auditable` the package declares). `python tools/emit_firstk_blocks.py --check --paper <dir>` compares the
+blocks with a manuscript checkout, and each emitter above prints its own block with `--firstk`.
+[`data/firstk/README.md`](data/firstk/README.md) lists the fold file, the saved score vectors, and
+how to rebuild them. The board this README tables prints is unchanged: it still scores on the board's
+own folds, and `CATCHBENCH_FOLDS=data/firstk/folds.json` switches a board run to the first-k folds.
 
 `run.py` computes the boards from the inputs available to a checkout. A repository commit fixes the
 benchmark code, committed PRE artifacts, and cached LLM-judge predictions. It also records immutable

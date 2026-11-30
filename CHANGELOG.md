@@ -3,6 +3,32 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
+## Unreleased
+
+No board number changes. The board still scores on its own folds unless a fold file is installed.
+
+### Added
+
+- **The first-k protocol.** `catchbench.fold_injection` replaces the board's five seeds of row-level
+  folds, and the pooled AUC of every reader that never sees a label, with one fixed assignment of five
+  folds and the within-fold AUC (`CATCHBENCH_FOLDS=data/firstk/folds.json`, or `install(path)`).
+  `catchbench.firstk` and `catchbench.firstk_metrics` compute every SWE-Gym and tau-bench value on those
+  folds, with one set of 10,000 paired cluster-bootstrap draws; `data/firstk/` ships the fold file, the saved
+  score vectors of the readers that never see a label, and the values record.
+- **`tools/emit_firstk_blocks.py`** regenerates every manuscript block that rests on those numbers
+  (Table 2, the 41-row contrast table, the core contrasts, the LIVE tables, the detection table, the
+  Figure 2 data, the board copy the figure scripts read, and the twenty-seed PyGOD record), and
+  `--check --paper <dir>` compares them with a manuscript. Each existing emitter takes `--firstk`.
+  `tools/firstk_values.py`, `tools/firstk_scores.py`, and `tools/firstk_e1_live.py` write the record, the
+  score vectors, and the E1 record.
+
+### Changed
+
+- `tests/test_emit_addendum_table.py::test_the_arena_counts_match_the_paper` checks the recorded-comparison
+  count the manuscript now prints, and no longer expects an entrant total it dropped. The cross-repository
+  checks of Table 2, the board copy, the contrast table, and the LIVE tables compare against the first-k
+  blocks.
+
 ## 0.1.3 (2026-10-25)
 
 No board number changes. The board is byte for byte the board of 0.1.2.

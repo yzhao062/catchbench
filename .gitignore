@@ -27,6 +27,9 @@ data/*
 # move; that separation is about the glob, not about whether they are released.
 !data/llm_judge_addendum/
 !data/pre/
+# The first-k protocol's fold file, saved score vectors, values record, and printed blocks. They hold run
+# identifiers, labels, step counts, and scores, no trace text.
+!data/firstk/
 *.parquet
 *.jsonl
 

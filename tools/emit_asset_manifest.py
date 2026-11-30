@@ -28,6 +28,12 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "ASSET_MANIFEST.json"
+
+# Directories under data/ that hold derived scores rather than records of an upstream corpus, so they have
+# no source set, no licence distribution, and no retained source prose to declare. data/firstk/ keeps the
+# fold assignment (run identifiers, labels, step counts) and score vectors of the first-k protocol; it has
+# its own README and tests/test_firstk.py. Anything else a person adds under data/ still fails here.
+EXCLUDED_PREFIXES = ("data/firstk/",)
 PRE_SOURCES = ("crewai", "injecagent", "mcp", "n8n", "sweagent", "synthetic")
 WHO_AND_WHEN = "whoandwhen"
 
@@ -332,7 +338,8 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     source_sets[WHO_AND_WHEN] = _whoandwhen_source_set(root)
 
     data_paths = sorted(
-        (path for path in (root / "data").rglob("*") if path.is_file()),
+        (path for path in (root / "data").rglob("*")
+         if path.is_file() and not path.relative_to(root).as_posix().startswith(EXCLUDED_PREFIXES)),
         key=lambda path: path.relative_to(root).as_posix(),
     )
     if not data_paths:
@@ -417,7 +424,7 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "generated_by": "tools/emit_asset_manifest.py",
-        "scope": "every artifact under data/",
+        "scope": "every artifact under data/ except the derived scores of data/firstk/",
         "license_field_note": (
             "Declared distributions reproduce artifact provenance metadata. UNRESOLVED, "
             "unverified, NOASSERTION, and Other are not licence grants. An artifact row counts "

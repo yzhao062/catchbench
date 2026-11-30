@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "tools/emit_asset_manifest.py",
-  "scope": "every artifact under data/",
+  "scope": "every artifact under data/ except the derived scores of data/firstk/",
   "license_field_note": "Declared distributions reproduce artifact provenance metadata. UNRESOLVED, unverified, NOASSERTION, and Other are not licence grants. An artifact row counts the declarations of the records it actually contains, so a subset artifact does not inherit the whole source-set distribution. Its identifier list is the one named by upstream_identifier_sets.",
   "identifier_field_note": "identifier_kind separates what an upstream reference proves. immutable_revision is a git commit or a Hugging Face dataset revision, which addresses fixed bytes. mutable_identifier is an n8n template ID or a SWE-bench submission label, which names a location whose content can change; artifact_base_url records where those artifacts were fetched. not_applicable marks first-party authored records.",
   "source_prose_field_note": "True means a raw model-output field can quote or restate upstream task or trace prose. False permits normalized identifiers and capabilities but no retained prose field.",

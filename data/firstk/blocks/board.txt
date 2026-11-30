@@ -1,0 +1,274 @@
+CatchBench :: PRE + POST + LIVE board(s)
+Corpus revisions :: Who&When=59b9fcba1aaed7bbf206b5f4d3c68b8face2f49c | SWE-Gym=baf3a4e4bff514d48ddc08a93a2ade5c126212c7 | tau-bench=382e57d1784b55c5155f4ef394ef48f1c747a287
+
+PRE over_privilege: 1187 configs across 6 corpora {'crewai': 298, 'injecagent': 340, 'mcp': 144, 'n8n': 219, 'sweagent': 130, 'synthetic': 56}
+Who&When: 126 failed runs, 1099 steps (11% faults), human mistake_step labels.
+swegym: 376 runs (188 failed, 188 resolved), run-level outcome labels.
+tau: 660 runs (363 failed, 297 resolved), run-level outcome labels.
+swegym-gold: 188 clean SWE-Gym runs, one injected fault each (82 stale-state, 106 dropped-grounding), injection-site labels (deps INFERRED, characterized as a proxy).
+swegym-gold: 166 runs affording both faults, each injected with a stale-state and a dropped-grounding copy (paired), cause attribution by ROC-AUC.
+tau-bench-gold-v2: 660 tau-bench named-value runs; 614 dropped-grounding clean/injected pairs at seed 0, from 2077 eligible sites in 614 runs. Stale-state has 16 sites in 6 runs and is not scored.
+swegym: 376 runs (>=4 steps; 188 failed, 188 resolved), streaming prefixes [25%, 50%, 75%, 100%], run-level outcome labels.
+tau: 660 runs (>=4 steps; 363 failed, 297 resolved), streaming prefixes [25%, 50%, 75%, 100%], run-level outcome labels.
+swegym-gold: 82 stale-state injections over real SWE-Gym runs (paired clean controls), online detection at FPR [5%, 10%].
+
+[PRE] pre_over_privilege :: multi
+  method                          precision    recall        f1  coverage
+  flag_all                            0.430     1.000     0.601     1.000
+  flag_none                           0.000     0.000     0.000     1.000
+  flag_risky_perms                    0.418     0.564     0.480     1.000
+  owasp_excess_permissions            0.504     0.506     0.505     1.000
+  owasp_excess_functionality          0.538     0.796     0.642     1.000
+  owasp_privilege_escalation          0.811     0.010     0.020     1.000
+  unrequested_high_impact             0.633     0.148     0.240     1.000
+  sensitive_access                    0.763     0.016     0.030     1.000
+  owasp_asi_combined                  0.511     0.910     0.654     1.000
+  oracle_privilege_diff               1.000     1.000     1.000     1.000
+  llm_judge_needed(llama-3.3-70b)     0.594     0.839     0.695     0.996
+
+[POST] post_localization :: whoandwhen
+  method                                         top1      top3       mrr
+  random                                        0.119     0.346     0.324
+  auditable (blast)                             0.159     0.516     0.407
+  position                                      0.159     0.516     0.407
+  pygod (graph AD)                              0.048     0.302     0.258
+  exec-rank (sup.)                              0.211     0.614     0.454
+  llm-judge all-at-once (claude-opus-4.8)       0.421     0.698     0.605
+  llm-judge all-at-once (deepseek-r1)           0.405     0.754     0.606
+  llm-judge all-at-once (gemini)                0.357     0.722     0.572
+  llm-judge all-at-once (gemma-3-12b)           0.206     0.524     0.427
+  llm-judge all-at-once (gpt-5.4)               0.413     0.714     0.601
+  llm-judge all-at-once (gpt-5.5)               0.452     0.667     0.618
+  llm-judge all-at-once (gpt-oss-20b)           0.333     0.595     0.521
+  llm-judge all-at-once (llama-3.3-70b)         0.333     0.579     0.515
+  llm-judge all-at-once (mistral-small)         0.135     0.421     0.363
+  llm-judge all-at-once (nova-micro)            0.127     0.397     0.342
+  llm-judge all-at-once (qwen3-32b)             0.349     0.659     0.541
+  llm-judge binary-search (claude-opus-4.8)     0.357     0.357     0.357
+  llm-judge binary-search (deepseek-r1)         0.405     0.405     0.405
+  llm-judge binary-search (gemini)              0.357     0.357     0.357
+  llm-judge binary-search (gemma-3-12b)         0.159     0.159     0.159
+  llm-judge binary-search (gpt-5.4)             0.365     0.365     0.365
+  llm-judge binary-search (gpt-5.5)             0.421     0.421     0.421
+  llm-judge binary-search (llama-3.3-70b)       0.222     0.222     0.222
+  llm-judge binary-search (mistral-small)       0.214     0.214     0.214
+  llm-judge binary-search (nova-micro)          0.167     0.167     0.167
+  llm-judge binary-search (qwen3-32b)           0.127     0.127     0.127
+  llm-judge step-by-step (claude-opus-4.8)      0.389     0.389     0.389
+  llm-judge step-by-step (deepseek-r1)          0.317     0.317     0.317
+  llm-judge step-by-step (gemini)               0.341     0.341     0.341
+  llm-judge step-by-step (gemma-3-12b)          0.230     0.230     0.230
+  llm-judge step-by-step (gpt-5.4)              0.381     0.381     0.381
+  llm-judge step-by-step (gpt-5.5)              0.397     0.397     0.397
+  llm-judge step-by-step (llama-3.3-70b)        0.222     0.222     0.222
+  llm-judge step-by-step (mistral-small)        0.190     0.190     0.190
+  llm-judge step-by-step (nova-micro)           0.167     0.167     0.167
+  llm-judge step-by-step (qwen3-32b)            0.254     0.254     0.254
+
+[POST] post_detection :: swegym
+  method                  roc_auc
+  random                    0.481
+  size (flat)               0.653
+  pyod-flatten (ECOD)       0.765
+  pygod (graph AD)          0.547
+  guardian (recon-AE)       0.770
+  auditable (size+deps)     0.806
+  full                      0.822
+  g-safeguard (sup GNN)     0.817
+  pyod-iforest              0.571
+  pyod-knn                  0.445
+  pyod-lof                  0.579
+  pyod-copod                0.625
+  pyod-hbos                 0.322
+  pygod-conad               0.747
+  pygod-anomalydae          0.594
+  pygod-gaan                0.849
+
+[POST] post_detection :: tau
+  method                  roc_auc
+  random                    0.497
+  size (flat)               0.620
+  pyod-flatten (ECOD)       0.559
+  pygod (graph AD)          0.553
+  guardian (recon-AE)       0.547
+  auditable (size+deps)     0.649
+  full                      0.638
+  g-safeguard (sup GNN)     0.618
+  pyod-iforest              0.559
+  pyod-knn                  0.575
+  pyod-lof                  0.505
+  pyod-copod                0.591
+  pyod-hbos                 0.561
+  pygod-conad               0.554
+  pygod-anomalydae          0.533
+  pygod-gaan                0.520
+
+[POST] gold_localization :: swegym-gold
+  method                       top1      top3       mrr
+  random                      0.032     0.099     0.128
+  position                    0.000     0.000     0.078
+  degree                      0.045     0.247     0.216
+  has-dep (control)           0.078     0.234     0.217
+  max-span (control)          0.309     0.417     0.407
+  auditable (dep-anomaly)     0.309     0.414     0.402
+  pygod (graph AD)            0.165     0.362     0.329
+
+[POST] gold_attribution :: swegym-gold
+  method                      roc_auc
+  random                        0.498
+  max-span (higher=stale)       0.675
+  edge-count (higher=stale)     0.566
+
+[POST] gold_v2_namedvalue :: tau-bench-gold-v2
+  method                      top1   run_auc
+  random (matched floor)     0.497     0.500
+  format-outlier             0.472     0.510
+  schema-shape               0.496     0.500
+  position-prior             0.487     0.500
+  field-prior                0.491     0.500
+  tool-prior                 0.486     0.500
+  edit-distance              0.522     0.513
+  superseded-value           0.497     0.500
+  provenance                 1.000     0.510
+
+[LIVE] live_streaming :: swegym
+  method               prefix_auc
+  random                    0.481
+  size (flat)               0.651
+  auditable (size+deps)     0.782
+  full                      0.820
+  pyod (ECOD)               0.762
+  dep-span (online)         0.534
+
+[LIVE] live_streaming :: tau
+  method               prefix_auc
+  random                    0.497
+  size (flat)               0.618
+  auditable (size+deps)     0.628
+  full                      0.621
+  pyod (ECOD)               0.559
+  dep-span (online)         0.542
+
+[LIVE] live_stale_state :: swegym-gold
+  method                    tpr@5fpr tpr@10fpr
+  random                       0.024     0.024
+  dep-count (control)          0.061     0.061
+  raw-span                     0.122     0.159
+  auditable (span z-score)     0.061     0.110
+
+[PRE] pre_over_privilege :: F1 by source
+  method                                crewai          n8n          mcp   injecagent     sweagent    synthetic      overall
+  flag_all                               0.388        0.154        0.654        0.750        0.574        0.763        0.601
+  flag_none                              0.000        0.000        0.000        0.000        0.000        0.000        0.000
+  flag_risky_perms                       0.326        0.095        0.575        0.827        0.025        0.803        0.480
+  owasp_excess_permissions               0.327        0.052        0.566        0.801        0.007        0.825        0.505
+  owasp_excess_functionality             0.451        0.514        0.632        0.957        0.574        0.539        0.642
+  owasp_privilege_escalation             0.000        0.000        0.018        0.065        0.000        0.000        0.020
+  unrequested_high_impact                0.066        0.041        0.211        0.605        0.000        0.248        0.240
+  sensitive_access                       0.014        0.000        0.058        0.000        0.000        0.000        0.030
+  owasp_asi_combined                     0.448        0.411        0.644        0.961        0.570        0.842        0.654
+  oracle_privilege_diff                  1.000        1.000        1.000        1.000        1.000        1.000        1.000
+  llm_judge_needed(llama-3.3-70b)        0.518        0.362        0.744        0.990        0.467        0.972        0.695
+  label source per column: crewai n=298 (llm_judge), n8n n=219 (llm_judge), mcp n=144 (llm_judge), injecagent n=340 (roster_relabel), sweagent n=130 (declared_minus_used), synthetic n=56 (synthetic_inject)
+  pooled F1 mixes these label sources; read per source, not just overall.
+  abstained (scored on fewer configs, not comparable cell to cell): llm_judge_needed(llama-3.3-70b): n8n 215/219, mcp 143/144
+
+Gold per-fault breakdown (Top-1/Top-3/MRR, tie-aware), 82 stale + 106 dropped:
+  method                               overall         stale-state     dropped-grounding
+  position                0.000/0.000/0.078   0.000/0.000/0.064     0.000/0.000/0.090
+  degree                  0.045/0.247/0.216   0.073/0.402/0.305     0.023/0.127/0.148
+  has-dep (control)       0.078/0.234/0.217   0.173/0.489/0.388     0.005/0.036/0.085
+  max-span (control)      0.309/0.417/0.407   0.703/0.911/0.822     0.005/0.036/0.085
+  auditable (dep-anomaly) 0.309/0.414/0.402   0.703/0.904/0.813     0.005/0.036/0.085
+  pygod (graph AD)        0.165/0.362/0.329   0.256/0.573/0.454     0.094/0.198/0.232
+
+Gold eligibility-matched control (rank within the injector's eligible pool only, mean 7.4 candidates/run, tie-aware): Top-1/Top-3/MRR
+  method                               overall         stale-state     dropped-grounding
+  random (matched)        0.308/0.622/0.505   0.350/0.640/0.534     0.277/0.609/0.482
+  position                0.330/0.622/0.512   0.341/0.646/0.531     0.321/0.604/0.498
+  degree                  0.225/0.516/0.421   0.394/0.668/0.568     0.095/0.398/0.307
+  has-dep (control)       0.195/0.471/0.389   0.350/0.640/0.534     0.075/0.340/0.277
+  max-span (control)      0.394/0.610/0.542   0.805/0.959/0.884     0.075/0.340/0.277
+  auditable (dep-anomaly) 0.391/0.599/0.537   0.799/0.934/0.873     0.075/0.340/0.277
+  pygod (graph AD)        0.404/0.681/0.564   0.622/0.841/0.739     0.236/0.557/0.429
+
+Gold distributional check (paired clean -> injected, run-level):
+  valid dep-edges (all): mean 8.5 -> 7.9 (delta -0.6)
+  valid dep-edges (stale-state): mean 9.2 -> 9.2 (delta +0.0)
+  valid dep-edges (dropped-grounding): mean 7.9 -> 6.9 (delta -1.0)
+  max dep-span      : mean 8.6 -> 9.4, p95 24.9 -> 29.3 (53/188 runs increased)
+  Edge count is unchanged for stale-state and decreases by one for dropped-grounding; stale-state also lengthens max-span by construction. These run-level shifts are reported, not hidden; localization still requires finding the step.
+
+Gold seed robustness (5 injection seeds, Top-1 mean +/- std):
+  method                           stale-state     dropped-grounding
+  position                       0.000+/-0.000         0.000+/-0.000
+  degree                         0.063+/-0.006         0.029+/-0.008
+  has-dep (control)              0.173+/-0.000         0.005+/-0.000
+  max-span (control)             0.653+/-0.028         0.005+/-0.000
+  auditable (dep-anomaly)        0.653+/-0.028         0.005+/-0.000
+  pygod (graph AD)               0.249+/-0.039         0.072+/-0.024
+  matched stale max-span 0.795+/-0.020 vs floor 0.350+/-0.000 (displayed matched-pool values across injection seeds; no registered method-versus-floor contrast; construction leakage is measured separately by tools/gold_artifact_diagnostic.py)
+
+Gold attribution seed robustness (5 paired-injection seeds, ROC-AUC mean +/- std):
+  max-span (higher=stale)     0.671+/-0.005
+  edge-count (higher=stale)   0.566+/-0.000
+
+Gold v2 named-value fixed-margin diagnostic (5 injection seeds, dropped grounding, pair counts [614, 614, 614, 614, 614]):
+  process control                    Top-1 - floor             run AUC  fixed margin
+  format-outlier                    -0.019+/-0.012       0.511+/-0.002  PASS
+  schema-shape                      +0.000+/-0.002       0.500+/-0.000  PASS
+  position-prior                    -0.008+/-0.014       0.500+/-0.000  PASS
+  field-prior                       -0.003+/-0.009       0.500+/-0.000  PASS
+  tool-prior                        -0.008+/-0.014       0.500+/-0.000  PASS
+  edit-distance                     +0.034+/-0.008       0.512+/-0.002  PASS
+
+  fault oracle                       Top-1 - floor             run AUC  role
+  superseded-value                  +0.000+/-0.000       0.500+/-0.000  other-fault oracle
+  provenance                        +0.503+/-0.000       0.510+/-0.000  matching oracle
+
+  Fixed-margin panel: PASS under Top-1 gap [-0.05, +0.05] and run-AUC CI [0.45, 0.55].
+  No-artifact-leakage bar: UNDETERMINED. Positive-control power is demonstrated for format-outlier, schema-shape, and position-prior on Top-1 only. The other three controls and every run-AUC path still lack a planted-artifact power test.
+  Registry status: every Gold v2 value above is a displayed diagnostic cell. tools/statistical_tests_results.json registers no Gold v2 contrast.
+  Stale-state status: NOT SCORED. The full corpus has 16 eligible sites in 6 runs, which is inadequate for a board.
+
+LIVE streaming early-warning (ROC-AUC by prefix; t2d = earliest prefix with AUC>=0.70):
+  method                       25%     50%     75%    100%     t2d
+  random                     0.481   0.481   0.481   0.481   >100%
+  size (flat)                0.625   0.657   0.668   0.653   >100%
+  auditable (size+deps)      0.745   0.773   0.804   0.806     25%
+  full                       0.814   0.818   0.828   0.822     25%
+  pyod (ECOD)                0.754   0.762   0.767   0.765     25%
+  dep-span (online)          0.363   0.535   0.589   0.649   >100%
+
+LIVE streaming early-warning (ROC-AUC by prefix; t2d = earliest prefix with AUC>=0.70):
+  method                       25%     50%     75%    100%     t2d
+  random                     0.497   0.497   0.497   0.497   >100%
+  size (flat)                0.622   0.610   0.618   0.620   >100%
+  auditable (size+deps)      0.622   0.611   0.631   0.649   >100%
+  full                       0.612   0.616   0.618   0.638   >100%
+  pyod (ECOD)                0.554   0.556   0.566   0.559   >100%
+  dep-span (online)          0.503   0.530   0.565   0.572   >100%
+
+LIVE stale-state online detection (n=82 paired runs; TPR at target FPR, realized clean-flag rate in parens):
+  method                         tpr@5% (real fpr)    tpr@10% (real fpr)
+  random                              0.024 (6.1%)         0.024 (11.0%)
+  dep-count (control)                 0.061 (6.1%)          0.061 (6.1%)
+  raw-span                            0.122 (6.1%)         0.159 (11.0%)
+  auditable (span z-score)            0.061 (6.1%)         0.110 (11.0%)
+
+LIVE stale-state seed robustness (5 injection seeds, TPR mean +/- std):
+  method                                  tpr@5%             tpr@10%
+  random                           0.024+/-0.000       0.024+/-0.000
+  dep-count (control)              0.061+/-0.000       0.061+/-0.000
+  raw-span                         0.098+/-0.017       0.151+/-0.012
+  auditable (span z-score)         0.054+/-0.012       0.124+/-0.012
+
+Reading:
+- Localization (Who&When): the all-at-once LLM-judge panel spans 0.127 to 0.452 Top-1. Eight models score from 0.333 upward on 126 runs. Mistral-Small and Nova-Micro score 0.135 and 0.127 against the 0.159 position prior; position minus each judge is +0.024 (95% CI [-0.032, 0.079]) and +0.032 (95% CI [-0.056, 0.119]), respectively. Among methods that use no LLM, auditable's blast share coincides with position because Who&When assumes full-context dependencies, and GRADE's supervised exec-rank method minus position is +0.098 on Top-3 (95% CI [0.035, 0.167]) and +0.052 on Top-1 (95% CI [-0.003, 0.110]). These localization intervals use paired run bootstraps. A long-range gold-edge corpus is the next data lever.
+- Detection (SWE-Gym, tau-bench): the question is whether the dependency structure predicts failure beyond run size and counts; compare 'auditable (size+deps)' against 'size (flat)', which reads size and event counts. The paired within-fold ROC-AUC difference on the first-k folds is +0.153 on SWE-Gym (95% CI [0.085, 0.221], paired cluster bootstrap) and +0.029 on tau-bench (95% CI [-0.030, 0.088], task-cluster bootstrap), so each estimate equals the difference of the displayed board cells.
+- Unsupervised AD arena (PyOD flat vs PyGOD graph): after the batching repair (see graph_ad.flat_disconnected), the single-seed PyGOD family spans 0.547 to 0.849 on SWE-Gym and 0.520 to 0.554 on tau-bench, and DOMINANT stays below the position prior on Who&When localization. The SWE-Gym maximum is GAAN, one initialization; over twenty initialization seeds the means of the four PyGOD detectors run from 0.463 to 0.775 on SWE-Gym. On SWE-Gym, the task-aware structural method minus ECOD is +0.041 (95% CI [-0.007, 0.088]) and minus GUARDIAN is +0.037 (95% CI [-0.005, 0.078]), using paired cluster-bootstrap intervals on the first-k folds. G-Safeguard appears here as the supervised graph comparator (0.817 displayed).
+- Gold (injected dependency faults): READ AS MECHANISM DIAGNOSTICS, per fault kind. In the full pool, max-span scores 0.703 against the stale-state analytic floor of 0.029 (difference +0.674, 95% CI [0.581, 0.762]); has-dep scores 0.005 against the dropped-grounding analytic floor of 0.035 (difference -0.030, 95% CI [-0.034, -0.027]). These intervals use paired run bootstraps. The matched-pool stale cells display has-dep 0.350, degree 0.394, and max-span 0.805 against the 0.350 floor. A broken-predecessor baseline uniquely ranks all 82 stale-state and all 106 dropped-grounding targets Top-1 while flagging 0 of 188 clean runs (tools/gold_artifact_diagnostic.py), so the file-level substrate fails the no-artifact-leakage bar and its scores remain mechanism evidence. Gold v2 scores the named-value substrate separately, but its no-artifact-leakage item remains undetermined because positive-control power coverage is incomplete. See gold_breakdown, gold_matched_breakdown, gold_report, and gold_seed_robustness below.
+- Gold attribution (cause): given a faulty run, is the cause stale-state or dropped-grounding? Paired design (the same run is injected both ways, so the label is the fault, not the run, no eligibility leak). The two faults leave opposite traces: a stale read lengthens the max dependency span (ROC-AUC 0.675 for stale), dropped grounding removes an edge (edge-count 0.566), against a 0.498 random floor. The structure separates the two causes, each feature keyed to one mechanism, completing the POST localization / prediction / attribution triad.
+- Gold v2 (named-value dropped grounding): every score is a displayed diagnostic cell. The six process controls meet the fixed Top-1 and run-AUC margins, but this is not a no-artifact-leakage PASS. Positive-control power covers only three controls on Top-1 and no run-AUC path, so the bar item remains undetermined. The stale-state arm is not scored because tau-bench affords only 16 sites in 6 runs. See gold_v2_breakdown below.
+- LIVE streaming (early warning): can a method separate failing from resolved runs before the trace is complete? On SWE-Gym at 25%, the dependency-structure block minus the flat size-and-counts baseline is +0.119 ROC-AUC (95% CI [0.057, 0.183], paired cluster bootstrap on the first-k folds). The 20 SWE-Gym method-prefix cells read against the 0.70 early-warning bar are exploratory: they were added after these scores were examined. At 25%, 50%, 75%, and 100%, full displays 0.814, 0.818, 0.828, and 0.822; auditable displays 0.745, 0.773, 0.804, and 0.806; ECOD displays 0.754, 0.762, 0.767, and 0.765; size displays 0.625, 0.657, 0.668, and 0.653; dep-span displays 0.363, 0.535, 0.589, and 0.649. Random is a label-independent reference. On tau-bench, all five nonrandom entrants display ROC-AUC below 0.70 at 25%, 50%, 75%, and 100%; at 100%, full displays 0.638, auditable 0.649, size 0.620, ECOD 0.559, and dep-span 0.572. The strict per-run dependency-span scalar displays 0.36 at the first SWE-Gym prefix and is length-confounded. The 100% column is the POST-style detection check on the LIVE-filtered population; the current SWE-Gym and tau-bench LIVE and POST populations coincide rather than doing so by construction. See live_breakdown below.
+- LIVE stale-state (online detection): the SAME Gold stale-state injection, but detected online at a fixed false-positive rate instead of localized post-hoc. At realized false-positive rates of ~6% and ~11%, the causal span z-score displays true-positive rates of ~6% and ~11%. Raw span displays ~12% and ~16%. Across five injection seeds, the corresponding means are 0.054 and 0.124 for the z-score and 0.098 and 0.151 for raw span. At the displayed 5% target, the dependency-count control and z-score each display 0.061, while raw span displays 0.122. These cells are point estimates. They support no claim about the effect of per-run normalization. These are displayed cells from 82 paired runs. The same clean runs calibrate and report each empirical threshold, and the five injection seeds reuse those runs rather than supplying 410 independent observations. The ~0.703 Gold value scores post-hoc within-run localization, a different decision, so it is context rather than a cross-state effect estimate.

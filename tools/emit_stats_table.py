@@ -317,7 +317,19 @@ def main() -> int:
                              "because the paper and the README both invoke it this way)")
     parser.add_argument("--paper", default=os.environ.get("CATCHBENCH_PAPER_DIR"),
                         help="paper source directory (or set CATCHBENCH_PAPER_DIR)")
+    parser.add_argument("--firstk", action="store_true",
+                        help="print or check the block on the first-k folds (data/firstk), the folds the manuscript scores every SWE-Gym and tau-bench reader on; tools/emit_firstk_blocks.py regenerates every such block. Prints the manuscript's 41-row subset of the 138 rows.")
     args = parser.parse_args()
+    if args.firstk:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import emit_firstk_blocks as firstk_blocks
+
+        if args.check:
+            if not args.paper:
+                parser.error("--check needs --paper <dir> or CATCHBENCH_PAPER_DIR")
+            return firstk_blocks.check(Path(args.paper), ["all_contrasts"])
+        sys.stdout.write(firstk_blocks.all_contrasts_block())
+        return 0
     data = load()
     if args.check:
         if not args.paper:

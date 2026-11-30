@@ -14,6 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
+import emit_firstk_blocks as firstk_blocks  # noqa: E402
 import emit_live_prefix_table as elpt  # noqa: E402
 
 
@@ -340,4 +341,5 @@ def test_shipped_records_match_configured_paper():
     configured = os.environ.get("CATCHBENCH_PAPER_DIR")
     if not configured:
         pytest.skip("set CATCHBENCH_PAPER_DIR to run the cross-repository integration check")
-    assert elpt.check(Path(configured), elpt.table(*elpt.load())) == 0
+    # The manuscript prints one two-panel table of first-k cells, which ``--firstk`` generates.
+    assert firstk_blocks.check(Path(configured), ["live_stream"]) == 0
