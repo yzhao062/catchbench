@@ -1,7 +1,7 @@
 {
  "description": "Prose of the paper's hand-filtered 41-row table that the first-k emitter prints: the comment line, the caption, and the group header lines, as the manuscript prints them.",
  "all_contrasts": {
-  "comment": "% Hand-filtered to 41 of the 138 rows; the emitter must print the same subset.",
+  "comment": "% Hand-filtered to 41 of the 140 rows; the emitter must print the same subset.",
   "caption": "\\caption{\\textbf{The text relies on 41 recorded comparisons, and each carries a marginal 95\\% interval, uncorrected across groups.} $A$ and $B$ are the two entrants named in the contrast, in that order. Each group header gives the comparison family's name, what it compares, the metric, and the interval construction with its sampling axis.}\\label{tab:all-contrasts}\\\\",
   "headers": {
    "localization_band_top1": "\\multicolumn{5}{@{}p{13.6cm}@{}}{\\texttt{localization\\_band\\_top1} $\\cdot$ GPT-5.5 against the next three judges of the eight-judge all-at-once Top-1 band (28 pairs in the full record). $\\cdot$ top1 $\\cdot$ paired percentile bootstrap, run-level sampling}\\\\",
