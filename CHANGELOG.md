@@ -11,7 +11,7 @@ No board number changes. The board still scores on its own folds unless a fold f
 
 - **The first-k protocol.** `catchbench.fold_injection` replaces the board's five seeds of row-level
   folds, and the pooled AUC of every reader that never sees a label, with one fixed assignment of five
-  folds and the within-fold AUC (`CATCHBENCH_FOLDS=data/firstk/folds.json`, or `install(path)`).
+  folds and the within-fold AUC (`install(path)`, or the file named by `CATCHBENCH_FOLDS`).
   `catchbench.firstk` and `catchbench.firstk_metrics` compute every SWE-Gym and tau-bench value on those
   folds, with one set of 10,000 paired cluster-bootstrap draws; `data/firstk/` ships the fold file, the saved
   score vectors of the readers that never see a label, and the values record.

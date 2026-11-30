@@ -740,7 +740,8 @@ the `auditable` the package declares). `python tools/emit_firstk_blocks.py --che
 blocks with a manuscript checkout, and each emitter above prints its own block with `--firstk`.
 [`data/firstk/README.md`](data/firstk/README.md) lists the fold file, the saved score vectors, and
 how to rebuild them. The board this README tables prints is unchanged: it still scores on the board's
-own folds, and `CATCHBENCH_FOLDS=data/firstk/folds.json` switches a board run to the first-k folds.
+own folds. `catchbench.fold_injection` reads the fold file that `CATCHBENCH_FOLDS` names; a full board
+run under it is not part of the checks above.
 
 `run.py` computes the boards from the inputs available to a checkout. A repository commit fixes the
 benchmark code, committed PRE artifacts, and cached LLM-judge predictions. It also records immutable

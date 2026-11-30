@@ -534,7 +534,7 @@ def size_control_block(v: dict | None = None) -> str:
             tab = lv[corpus]["fractions"][f]
             g = lv[corpus]["gains"][f]["curve"]
             out.append(f"% {corpus}.{f}: role={role}; labelled_as=first-k recomputation; "
-                       f"independent_new_evidence={role != 'reproduction control'}; rng_label=cbi.board_draws; "
+                       f"independent_new_evidence={role != 'reproduction control'}; rng_label=catchbench.firstk_metrics.board_draws; "
                        f"base_seed={v['meta']['seed']}")
             for arm in ("size (flat)", "auditable (size+deps)", "size (spline)", "size-spline + linear-deps"):
                 x = tab[arm]["auc"]
