@@ -114,8 +114,8 @@ class _PyGODExtraDetection:
     _detector_cls: Type
     _detector_kwargs: dict = {}
 
-    def evaluate(self, task) -> dict:
-        from sklearn.metrics import roc_auc_score
+    def score_matrix(self, task, seed: int = 0) -> np.ndarray:
+        """Run scores (mean node anomaly score per run), shape (1, n_runs), for one initialization seed."""
         from catchbench.graph_ad import nx_to_graph
 
         task.setup()
@@ -126,10 +126,15 @@ class _PyGODExtraDetection:
             hid_dim=32,
             num_layers=2,
             epoch=40,
+            seed=seed,
             **self._detector_kwargs,
         )
-        run_scores = np.array([scores.mean() for scores in per_run])
-        return {"roc_auc": float(roc_auc_score(task.y, run_scores))}
+        return np.array([scores.mean() for scores in per_run])[None, :]
+
+    def evaluate(self, task) -> dict:
+        from catchbench import fold_injection as _fi
+
+        return {"roc_auc": float(np.mean([_fi.run_auc(task.y, row) for row in self.score_matrix(task)]))}
 
 
 class CONADDetection(_PyGODExtraDetection):

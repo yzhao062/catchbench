@@ -41,6 +41,7 @@ import agent_graph_swegym as swegym  # noqa: E402  SWE-Gym step loader (resolved
 import agent_graph_tau_bench as tau  # noqa: E402  tau-bench step loader (db_match outcome)
 from agent_failure_detection import _cv, _layer_matrices  # noqa: E402  shared detection eval
 
+from catchbench import fold_injection as _fi  # noqa: E402  injectable outer folds; inactive unless installed
 from catchbench.gold import _inject, _load_clean_runs  # noqa: E402  reuse the stale-state injection
 
 _PREFIXES = (0.25, 0.5, 0.75, 1.0)
@@ -128,6 +129,11 @@ class _PrefixLayerAUC:
 
     def auc_curve(self, task: LiveStreaming) -> dict:
         task.setup()
+        if _fi.active() is not None:  # one injected fold assignment, within-fold AUC
+            from catchbench.detection import _board_auc, _linear_estimator
+
+            return {p: _board_auc(_linear_estimator, task.layers_at[p][self.layer], task.y)
+                    for p in task.prefixes}
         return {p: float(_cv(task.layers_at[p][self.layer], task.y).mean()) for p in task.prefixes}
 
     def evaluate(self, task: LiveStreaming) -> Mapping[str, float]:
@@ -141,13 +147,11 @@ class RandomLive:
     supports = {"live_streaming"}
 
     def auc_curve(self, task: LiveStreaming) -> dict:
-        from sklearn.metrics import roc_auc_score
-
         task.setup()
         out = {}
         for p in task.prefixes:
             rng = np.random.RandomState(0)
-            out[p] = float(np.mean([roc_auc_score(task.y, rng.rand(len(task.y))) for _ in range(5)]))
+            out[p] = float(np.mean([_fi.run_auc(task.y, rng.rand(len(task.y))) for _ in range(5)]))
         return out
 
     def evaluate(self, task: LiveStreaming) -> Mapping[str, float]:
@@ -163,19 +167,20 @@ class _PrefixECOD:
     method_id = "pyod (ECOD)"
     supports = {"live_streaming"}
 
-    def auc_curve(self, task: LiveStreaming) -> dict:
+    def scores(self, task: LiveStreaming, p: float) -> np.ndarray:
+        """ECOD decision scores over the population of prefixes at fraction ``p`` (higher = more anomalous)."""
         from pyod.models.ecod import ECOD
-        from sklearn.metrics import roc_auc_score
         from sklearn.preprocessing import StandardScaler
 
         task.setup()
-        out = {}
-        for p in task.prefixes:
-            features = StandardScaler().fit_transform(task.layers_at[p]["flat"])
-            detector = ECOD()
-            detector.fit(features)
-            out[p] = float(roc_auc_score(task.y, detector.decision_scores_))
-        return out
+        features = StandardScaler().fit_transform(task.layers_at[p]["flat"])
+        detector = ECOD()
+        detector.fit(features)
+        return np.asarray(detector.decision_scores_, dtype=float)
+
+    def auc_curve(self, task: LiveStreaming) -> dict:
+        task.setup()
+        return {p: float(_fi.run_auc(task.y, self.scores(task, p))) for p in task.prefixes}
 
     def evaluate(self, task: LiveStreaming) -> Mapping[str, float]:
         return {"prefix_auc": float(np.mean(list(self.auc_curve(task).values())))}
@@ -192,15 +197,14 @@ class _OnlineScore:
         self._fn = run_score_fn
         self.supports = {"live_streaming"}
 
-    def auc_curve(self, task: LiveStreaming) -> dict:
-        from sklearn.metrics import roc_auc_score
-
+    def scores(self, task: LiveStreaming, p: float) -> np.ndarray:
+        """Each run's own statistic over its prefix at fraction ``p``."""
         task.setup()
-        out = {}
-        for p in task.prefixes:
-            scores = np.array([self._fn(_prefix_steps(s, p)) for s in task.runs])
-            out[p] = float(roc_auc_score(task.y, scores))
-        return out
+        return np.array([self._fn(_prefix_steps(s, p)) for s in task.runs])
+
+    def auc_curve(self, task: LiveStreaming) -> dict:
+        task.setup()
+        return {p: float(_fi.run_auc(task.y, self.scores(task, p))) for p in task.prefixes}
 
     def evaluate(self, task: LiveStreaming) -> Mapping[str, float]:
         return {"prefix_auc": float(np.mean(list(self.auc_curve(task).values())))}

@@ -13,6 +13,8 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
+from catchbench import fold_injection as _fi
+
 SEEDS = range(5)  # GRADE agent_failure_detection.SEEDS and agent_failure_localization.SEEDS
 
 
@@ -23,19 +25,37 @@ def run_cv_auc(make_detector: Callable[[], Any], X: Any, y: Any, seeds=SEEDS, n_
     classifier through ``decision_function``. ``X`` is a feature matrix or a list of traces;
     either is indexed by the fold's sorted row indices, as ``cross_val_score`` does."""
     from sklearn.metrics import roc_auc_score
-    from sklearn.model_selection import StratifiedKFold
 
     y = np.asarray(y)
     rows = []
     for s in seeds:
-        cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=s)
         fold_aucs = []
-        for train, test in cv.split(np.zeros((len(y), 1)), y):
+        # StratifiedKFold(n_splits, shuffle=True, random_state=s) unless an assignment is injected
+        for train, test in _fi.split_pairs(np.zeros((len(y), 1)), y, s):
             det = make_detector()
             det.fit(_take(X, train), y[train])
             fold_aucs.append(roc_auc_score(y[test], det.decision_function(_take(X, test))))
         rows.append(fold_aucs)
     return np.array(rows)
+
+
+def run_cv_value(make_detector: Callable[[], Any], X: Any, y: Any, seeds=SEEDS, n_splits: int = 5) -> float:
+    """The board value of a supervised reader: the mean of ``run_cv_auc`` by default, and under an
+    injected fold assignment the mean over the seeds of the within-fold AUC of that seed's held-out
+    scores (``catchbench.fold_injection``)."""
+    if _fi.active() is None:
+        return float(run_cv_auc(make_detector, X, y, seeds, n_splits).mean())
+    y = np.asarray(y)
+    fold = _fi.active().fold_ids(y)
+    per_seed = []
+    for s in seeds:
+        oof = np.full(len(y), np.nan)
+        for train, test in _fi.split_pairs(np.zeros((len(y), 1)), y, s):
+            det = make_detector()
+            det.fit(_take(X, train), y[train])
+            oof[test] = det.decision_function(_take(X, test))
+        per_seed.append(_fi.within_fold_auc(y, oof, fold))
+    return float(np.mean(per_seed))
 
 
 def _take(X: Any, idx):
@@ -75,7 +95,6 @@ def gsafeguard_cv_aucs(make_detector: Callable[[int], Any], graphs: Sequence[Any
     board value is ``float(np.mean(aucs))``, or 0.5 when the list is empty (too few runs or
     one class), as in the original."""
     from sklearn.metrics import roc_auc_score
-    from sklearn.model_selection import StratifiedKFold
 
     y = np.asarray(y)
     n_runs = len(graphs)
@@ -83,11 +102,37 @@ def gsafeguard_cv_aucs(make_detector: Callable[[int], Any], graphs: Sequence[Any
         return []
     aucs = []
     for s in range(n_seeds):
-        skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed + s)
-        for tr, te in skf.split(np.zeros(n_runs), y):
+        # StratifiedKFold(n_splits, shuffle=True, random_state=seed + s) unless an assignment is injected
+        for tr, te in _fi.split_pairs(np.zeros(n_runs), y, seed + s):
             if len(set(y[tr].tolist())) < 2 or len(set(y[te].tolist())) < 2:
                 continue  # skip degenerate single-class folds
             det = make_detector(seed + s)
             det.fit([graphs[int(i)] for i in tr], y[tr])
             aucs.append(roc_auc_score(y[te], det.decision_function([graphs[int(i)] for i in te])))
     return aucs
+
+
+def gsafeguard_cv_value(make_detector: Callable[[int], Any], graphs: Sequence[Any], y: Any, *, seed: int = 0,
+                        n_splits: int = 5, n_seeds: int = 3) -> float:
+    """The board value of G-Safeguard: ``float(np.mean(aucs))`` (0.5 when no fold is usable) by
+    default, and under an injected fold assignment the mean over the ``n_seeds`` initializations of
+    the within-fold AUC of that initialization's held-out scores."""
+    if _fi.active() is None:
+        aucs = gsafeguard_cv_aucs(make_detector, graphs, y, seed=seed, n_splits=n_splits, n_seeds=n_seeds)
+        return float(np.mean(aucs)) if aucs else 0.5
+    y = np.asarray(y)
+    n_runs = len(graphs)
+    if n_runs < n_splits or len(set(y.tolist())) < 2:
+        return 0.5
+    fold = _fi.active().fold_ids(y)
+    per_seed = []
+    for s in range(n_seeds):
+        oof = np.full(n_runs, np.nan)
+        for tr, te in _fi.split_pairs(np.zeros(n_runs), y, seed + s):
+            if len(set(y[tr].tolist())) < 2 or len(set(y[te].tolist())) < 2:
+                continue
+            det = make_detector(seed + s)
+            det.fit([graphs[int(i)] for i in tr], y[tr])
+            oof[te] = det.decision_function([graphs[int(i)] for i in te])
+        per_seed.append(_fi.within_fold_auc(y, oof, fold))
+    return float(np.mean(per_seed))

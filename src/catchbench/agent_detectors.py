@@ -120,23 +120,33 @@ def _to_data(graph: Graph, scaler):
     return Data(x=node_x, edge_index=torch.tensor(e, dtype=torch.long))
 
 
-def gsafeguard_cv_auc(graphs: Sequence[Graph], y: np.ndarray, *, seed: int = 0, hid: int = 32,
-                      epochs: int = 60, n_splits: int = 5) -> float:
-    """G-Safeguard's supervised-GNN detector: a graph-classification GCN trained with seed-averaged
-    stratified K-fold cross-validation to predict run failure, returning the mean held-out ROC-AUC.
-    Grouped at the run, since each run is one graph and one label. The feature scaler is fit on each
-    fold's training graphs only, so the held-out fold never informs preprocessing (no train/test leak)."""
+def gsafeguard_oof(graphs: Sequence[Graph], y: np.ndarray, *, seed: int = 0, hid: int = 32,
+                   epochs: int = 60, n_splits: int = 5) -> Tuple[np.ndarray, List[float]]:
+    """G-Safeguard's supervised-GNN detector, with the held-out scores kept.
+
+    A graph-classification GCN trained with stratified K-fold cross-validation, seeded ``seed + s`` for
+    each of three initializations ``s`` (the fold seed and the torch seed are the same number, as before).
+    Returns ``(oof, fold_aucs)``: the held-out failure probability of every run for each initialization,
+    shape (3, n_runs) with NaN where a fold was skipped, and the ROC-AUC of every usable (seed, fold) in
+    loop order. Grouped at the run, since each run is one graph and one label. The feature scaler is fit
+    on each fold's training graphs only, so the held-out fold never informs preprocessing.
+
+    With an injected fold assignment (``catchbench.fold_injection``) the five folds are the injected
+    ones for every initialization, so the initialization seeds still differ in the network and not in
+    the partition.
+    """
     import torch
     from torch_geometric.data import Batch
     from torch_geometric.nn import GCNConv, global_mean_pool
     from sklearn.metrics import roc_auc_score
-    from sklearn.model_selection import StratifiedKFold
     from sklearn.preprocessing import StandardScaler
+
+    from catchbench import fold_injection as _fi
 
     y = np.asarray(y)
     n_runs = len(graphs)
     if n_runs < n_splits or len(set(y.tolist())) < 2:
-        return 0.5
+        return np.full((3, n_runs), np.nan), []
     in_dim = np.asarray(graphs[0][0]).shape[1]
 
     class _GNN(torch.nn.Module):
@@ -151,10 +161,10 @@ def gsafeguard_cv_auc(graphs: Sequence[Graph], y: np.ndarray, *, seed: int = 0, 
             h = torch.relu(self.c2(h, b.edge_index))
             return self.lin(global_mean_pool(h, b.batch)).squeeze(-1)
 
-    aucs = []
+    aucs: List[float] = []
+    oof = np.full((3, n_runs), np.nan)
     for s in range(3):  # seed-average for a stable held-out estimate
-        skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed + s)
-        for tr, te in skf.split(np.zeros(n_runs), y):
+        for tr, te in _fi.split_pairs(np.zeros(n_runs), y, seed + s):
             if len(set(y[tr].tolist())) < 2 or len(set(y[te].tolist())) < 2:
                 continue  # skip degenerate single-class folds
             scaler = StandardScaler().fit(  # train folds only: no held-out stats leak in
@@ -176,5 +186,24 @@ def gsafeguard_cv_auc(graphs: Sequence[Graph], y: np.ndarray, *, seed: int = 0, 
             model.eval()
             with torch.no_grad():
                 prob = torch.sigmoid(model(test_batch)).numpy()
+            oof[s, te] = prob
             aucs.append(roc_auc_score(y[te], prob))
-    return float(np.mean(aucs)) if aucs else 0.5
+    return oof, aucs
+
+
+def gsafeguard_cv_auc(graphs: Sequence[Graph], y: np.ndarray, *, seed: int = 0, hid: int = 32,
+                      epochs: int = 60, n_splits: int = 5) -> float:
+    """G-Safeguard's supervised-GNN detector: a graph-classification GCN trained with seed-averaged
+    stratified K-fold cross-validation to predict run failure, returning the mean held-out ROC-AUC
+    (0.5 when no fold is usable). With an injected fold assignment the value is instead the mean over the
+    three initializations of the within-fold AUC of that initialization's held-out scores."""
+    from catchbench import fold_injection as _fi
+
+    oof, aucs = gsafeguard_oof(graphs, y, seed=seed, hid=hid, epochs=epochs, n_splits=n_splits)
+    if not aucs:
+        return 0.5
+    if _fi.active() is None:
+        return float(np.mean(aucs))
+    y = np.asarray(y)
+    fold = _fi.active().fold_ids(y)
+    return float(np.mean([_fi.within_fold_auc(y, row, fold) for row in oof]))

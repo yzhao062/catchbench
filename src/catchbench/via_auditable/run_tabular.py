@@ -13,7 +13,8 @@ from __future__ import annotations
 import numpy as np
 
 from . import _build, views
-from .protocols import run_cv_auc, step_oof_scores
+from .. import fold_injection as _fi
+from .protocols import run_cv_auc, run_cv_value, step_oof_scores
 
 _LOCALIZATION_METRICS = ("top1", "top3", "mrr")
 
@@ -35,7 +36,7 @@ class DetectionLayer(_build.Entry):
         view = views.detection_view(task)
         make = _make(self.library_method)
         X = make().features(view.graphs)
-        return {"roc_auc": float(run_cv_auc(make, X, view.y).mean())}
+        return {"roc_auc": run_cv_value(make, X, view.y)}
 
 
 class StreamingLayer(_build.Entry):
@@ -45,7 +46,7 @@ class StreamingLayer(_build.Entry):
         out = {}
         for p in view.prefixes:
             X = make().features(_prefix_graphs(view.runs, p))
-            out[p] = float(run_cv_auc(make, X, view.y).mean())
+            out[p] = run_cv_value(make, X, view.y)
         return out
 
     def evaluate(self, task):
@@ -56,11 +57,9 @@ class DetectionRandom(_build.Entry):
     """``RandomDetection``: one RandomState(0), five sequential draws, mean ROC-AUC."""
 
     def evaluate(self, task):
-        from sklearn.metrics import roc_auc_score
-
         view = views.detection_view(task)
         det = _build.method(self.library_method, random_state=np.random.RandomState(0))
-        aucs = [roc_auc_score(view.y, det.fit_score(view.graphs)) for _ in range(5)]
+        aucs = [_fi.run_auc(view.y, det.fit_score(view.graphs)) for _ in range(5)]
         return {"roc_auc": float(np.mean(aucs))}
 
 
@@ -69,24 +68,20 @@ class DetectionPyOD(_build.Entry):
     training-time scores against the failure labels."""
 
     def evaluate(self, task):
-        from sklearn.metrics import roc_auc_score
-
         view = views.detection_view(task)
         scores = _make(self.library_method)().fit_score(view.graphs)
-        return {"roc_auc": float(roc_auc_score(view.y, scores))}
+        return {"roc_auc": _fi.run_auc(view.y, scores)}
 
 
 class StreamingRandom(_build.Entry):
     """``RandomLive``: a fresh RandomState(0) per prefix, five draws, mean ROC-AUC."""
 
     def auc_curve(self, task):
-        from sklearn.metrics import roc_auc_score
-
         view = views.streaming_view(task)
         out = {}
         for p in view.prefixes:
             det = _build.method(self.library_method, random_state=np.random.RandomState(0))
-            out[p] = float(np.mean([roc_auc_score(view.y, det.fit_score(view.runs)) for _ in range(5)]))
+            out[p] = float(np.mean([_fi.run_auc(view.y, det.fit_score(view.runs)) for _ in range(5)]))
         return out
 
     def evaluate(self, task):
@@ -97,13 +92,11 @@ class StreamingPyOD(_build.Entry):
     """``_PrefixECOD``: ECOD fit over the population of prefix graphs at each prefix."""
 
     def auc_curve(self, task):
-        from sklearn.metrics import roc_auc_score
-
         view = views.streaming_view(task)
         out = {}
         for p in view.prefixes:
             scores = _make(self.library_method)().fit_score(_prefix_graphs(view.runs, p))
-            out[p] = float(roc_auc_score(view.y, scores))
+            out[p] = _fi.run_auc(view.y, scores)
         return out
 
     def evaluate(self, task):

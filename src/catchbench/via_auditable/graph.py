@@ -11,7 +11,8 @@ from __future__ import annotations
 import numpy as np
 
 from . import _build, views
-from .protocols import gsafeguard_cv_aucs
+from .. import fold_injection as _fi
+from .protocols import gsafeguard_cv_value
 
 _METRICS = ("top1", "top3", "mrr")
 
@@ -31,11 +32,9 @@ class GraphADDetection(_build.Entry):
     corpus's typed graphs, then ROC-AUC of the run scores against the failure labels."""
 
     def evaluate(self, task):
-        from sklearn.metrics import roc_auc_score
-
         view = views.detection_view(task)
         scores = _build.method(self.library_method).fit_score(view.graphs)
-        return {"roc_auc": float(roc_auc_score(view.y, scores))}
+        return {"roc_auc": _fi.run_auc(view.y, scores)}
 
 
 class GSafeguardDetection(_build.Entry):
@@ -47,9 +46,9 @@ class GSafeguardDetection(_build.Entry):
 
         view = views.detection_view(task)
         graphs = get_method(self.library_method)().features(view.graphs)
-        aucs = gsafeguard_cv_aucs(lambda fold_seed: _build.method(self.library_method, seed=fold_seed),
-                                  graphs, view.y)
-        return {"roc_auc": float(np.mean(aucs)) if aucs else 0.5}
+        value = gsafeguard_cv_value(lambda fold_seed: _build.method(self.library_method, seed=fold_seed),
+                                    graphs, view.y)
+        return {"roc_auc": value}
 
 
 class GoldPyGOD(_build.Entry):

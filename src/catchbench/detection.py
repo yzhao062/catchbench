@@ -50,6 +50,7 @@ from __future__ import annotations
 from typing import Mapping
 
 from catchbench import _reuse  # noqa: F401  side effect: sets sys.path for grade + auditable
+from catchbench import fold_injection as _fi  # injectable outer folds; inactive unless installed
 
 import numpy as np  # noqa: E402
 
@@ -107,6 +108,13 @@ class PostDetection:
                 f"run-level outcome labels.")
 
 
+def _mean_run_auc(y, score_matrix) -> float:
+    """Mean over the rows of ``score_matrix`` of ``fold_injection.run_auc``: the pooled ROC-AUC by default
+    (the earlier rule for a reader that never sees a label), the within-fold AUC under an injected
+    assignment. A row is one score vector over the runs, so a reader with one vector scores once."""
+    return float(np.mean([_fi.run_auc(y, row) for row in np.atleast_2d(score_matrix)]))
+
+
 class _LayerAUC:
     """A detection method scored as the seed-averaged 5-fold stratified-CV ROC-AUC of one layer."""
 
@@ -117,6 +125,8 @@ class _LayerAUC:
 
     def evaluate(self, task: PostDetection) -> Mapping[str, float]:
         task.setup()
+        if _fi.active() is not None:  # one injected fold assignment, within-fold AUC
+            return {"roc_auc": _board_auc(_linear_estimator, task.layers[self.layer], task.y)}
         per_seed_fold = _cv(task.layers[self.layer], task.y)  # (n_seeds, n_folds) ROC-AUC
         return {"roc_auc": float(per_seed_fold.mean())}
 
@@ -240,10 +250,24 @@ def _cv_estimator(factory, X, y):
     """
     rows = []
     for seed in SEEDS:
-        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
+        cv = _fi.split_pairs(X, y, seed)  # StratifiedKFold(5, shuffle, seed) unless folds are injected
         rows.append(cross_val_score(factory(seed), X, y, cv=cv, scoring="roc_auc",
                                     error_score="raise"))
     return np.array(rows)  # shape (n_seeds, n_folds)
+
+
+def _board_auc(factory, X, y) -> float:
+    """The board value of a supervised arm.
+
+    By default the mean of the 25 fold AUCs (five seeds by five folds). With an injected fold assignment
+    (``catchbench.fold_injection``) it is the mean over the seeds of the within-fold AUC of that seed's
+    out-of-fold scores, so a deterministic arm scores once and a seed-dependent arm keeps its own seeds.
+    """
+    if _fi.active() is None:
+        return float(_cv_estimator(factory, X, y).mean())
+    _, oof, _ = _cv_estimator_detail(factory, X, y)
+    fold = _fi.active().fold_ids(y)
+    return float(np.mean([_fi.within_fold_auc(y, row, fold) for row in oof]))
 
 
 def _cv_estimator_detail(factory, X, y, inspect=None):
@@ -269,8 +293,7 @@ def _cv_estimator_detail(factory, X, y, inspect=None):
     oof = np.zeros((len(seeds), len(y)))
     selected = []
     for row, seed in enumerate(seeds):
-        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
-        for fold, (train, test) in enumerate(cv.split(X, y)):
+        for fold, (train, test) in enumerate(_fi.split_pairs(X, y, seed)):
             fitted = factory(seed).fit(X[train], y[train])
             if inspect is not None:
                 inspect(int(seed), int(fold), train, fitted)
@@ -304,8 +327,7 @@ class _EstimatorAUC:
 
     def evaluate(self, task: "PostDetection") -> Mapping[str, float]:
         task.setup()
-        per_seed_fold = _cv_estimator(self.estimator_factory(task), task.layers[self.layer], task.y)
-        return {"roc_auc": float(per_seed_fold.mean())}
+        return {"roc_auc": _board_auc(self.estimator_factory(task), task.layers[self.layer], task.y)}
 
 
 class _MixedSplineAUC:
@@ -354,8 +376,7 @@ class _MixedSplineAUC:
 
     def evaluate(self, task: "PostDetection") -> Mapping[str, float]:
         task.setup()
-        per_seed_fold = _cv_estimator(self.estimator_factory(task), task.layers[self.layer], task.y)
-        return {"roc_auc": float(per_seed_fold.mean())}
+        return {"roc_auc": _board_auc(self.estimator_factory(task), task.layers[self.layer], task.y)}
 
 
 class PyODFlatten:
@@ -364,17 +385,20 @@ class PyODFlatten:
     method_id = "pyod-flatten (ECOD)"
     supports = {"post_detection"}
 
-    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
+    def score_matrix(self, task: PostDetection) -> np.ndarray:
+        """Run scores, shape (1, n_runs): unsupervised, so higher decision score = more anomalous."""
         from pyod.models.ecod import ECOD
-        from sklearn.metrics import roc_auc_score
         from sklearn.preprocessing import StandardScaler
 
         task.setup()
         features = StandardScaler().fit_transform(task.layers["flat"])
         detector = ECOD()
         detector.fit(features)
-        # Unsupervised: higher decision score = more anomalous; score against failed = 1.
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
+        return np.asarray(detector.decision_scores_, dtype=float)[None, :]
+
+    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
+        # Scored against failed = 1; pooled ROC-AUC, or within-fold AUC under an injected assignment.
+        return {"roc_auc": _mean_run_auc(task.y, self.score_matrix(task))}
 
 
 class PyGODDetection:
@@ -385,16 +409,16 @@ class PyGODDetection:
     method_id = "pygod (graph AD)"
     supports = {"post_detection"}
 
-    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
-        from sklearn.metrics import roc_auc_score
-
+    def score_matrix(self, task: PostDetection, seed: int = 0) -> np.ndarray:
         from catchbench.graph_ad import nx_to_graph, pygod_node_scores
 
         task.setup()
         graphs = [nx_to_graph(graph) for graph in task.graphs]
-        per_run = pygod_node_scores(graphs)
-        run_scores = np.array([scores.mean() for scores in per_run])
-        return {"roc_auc": float(roc_auc_score(task.y, run_scores))}
+        per_run = pygod_node_scores(graphs, seed=seed)
+        return np.array([scores.mean() for scores in per_run])[None, :]
+
+    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
+        return {"roc_auc": _mean_run_auc(task.y, self.score_matrix(task))}
 
 
 class GuardianDetection:
@@ -405,15 +429,15 @@ class GuardianDetection:
     method_id = "guardian (recon-AE)"
     supports = {"post_detection"}
 
-    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
-        from sklearn.metrics import roc_auc_score
-
+    def score_matrix(self, task: PostDetection) -> np.ndarray:
         from catchbench.agent_detectors import guardian_run_scores
         from catchbench.graph_ad import nx_to_graph
 
         task.setup()
-        scores = guardian_run_scores([nx_to_graph(graph) for graph in task.graphs])
-        return {"roc_auc": float(roc_auc_score(task.y, scores))}
+        return np.asarray(guardian_run_scores([nx_to_graph(graph) for graph in task.graphs]))[None, :]
+
+    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
+        return {"roc_auc": _mean_run_auc(task.y, self.score_matrix(task))}
 
 
 class GSafeguardDetection:
@@ -432,6 +456,14 @@ class GSafeguardDetection:
         task.setup()
         return {"roc_auc": gsafeguard_cv_auc([nx_to_graph(graph) for graph in task.graphs], task.y)}
 
+    def oof_matrix(self, task: PostDetection) -> np.ndarray:
+        """Out-of-fold failure probabilities of the three initialization seeds, shape (3, n_runs)."""
+        from catchbench.agent_detectors import gsafeguard_oof
+        from catchbench.graph_ad import nx_to_graph
+
+        task.setup()
+        return gsafeguard_oof([nx_to_graph(graph) for graph in task.graphs], task.y)[0]
+
 
 class RandomDetection:
     """The ROC-AUC floor: random run scores (averages to ~0.5)."""
@@ -439,13 +471,14 @@ class RandomDetection:
     method_id = "random"
     supports = {"post_detection"}
 
-    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
-        from sklearn.metrics import roc_auc_score
-
+    def score_matrix(self, task: PostDetection) -> np.ndarray:
+        """Five random score vectors from RandomState(0), shape (5, n_runs)."""
         task.setup()
         rng = np.random.RandomState(0)
-        aucs = [roc_auc_score(task.y, rng.rand(len(task.y))) for _ in range(5)]
-        return {"roc_auc": float(np.mean(aucs))}
+        return np.stack([rng.rand(len(task.y)) for _ in range(5)])
+
+    def evaluate(self, task: PostDetection) -> Mapping[str, float]:
+        return {"roc_auc": _mean_run_auc(task.y, self.score_matrix(task))}
 
 
 def post_detection_methods() -> list:

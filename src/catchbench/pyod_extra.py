@@ -11,95 +11,85 @@ from __future__ import annotations
 
 from typing import Mapping
 
+import numpy as np
 
-class IForestDetection:
+from catchbench import fold_injection as _fi
+
+
+class _PyODExtra:
+    """Shared scoring of the five extra PyOD detectors: fit over every run's standardized flat features
+    (no labels), then the ROC-AUC of the training-time decision scores against failure = 1. Under an
+    injected fold assignment (``catchbench.fold_injection``) the AUC is the within-fold AUC of the same
+    scores, so every entrant of the board is scored alike."""
+
+    supports = {"post_detection"}
+
+    def _detector(self):
+        raise NotImplementedError
+
+    def score_matrix(self, task) -> np.ndarray:
+        """Run scores, shape (1, n_runs), higher = more anomalous."""
+        from sklearn.preprocessing import StandardScaler
+
+        task.setup()
+        features = StandardScaler().fit_transform(task.layers["flat"])
+        detector = self._detector()
+        detector.fit(features)
+        return np.asarray(detector.decision_scores_, dtype=float)[None, :]
+
+    def evaluate(self, task) -> Mapping[str, float]:
+        return {"roc_auc": float(np.mean([_fi.run_auc(task.y, row) for row in self.score_matrix(task)]))}
+
+
+class IForestDetection(_PyODExtra):
     """Isolation Forest (deterministic, random_state=0) on the flat per-run features."""
 
     method_id = "pyod-iforest"
-    supports = {"post_detection"}
 
-    def evaluate(self, task) -> Mapping[str, float]:
+    def _detector(self):
         from pyod.models.iforest import IForest
-        from sklearn.metrics import roc_auc_score
-        from sklearn.preprocessing import StandardScaler
-
-        task.setup()
-        features = StandardScaler().fit_transform(task.layers["flat"])
-        detector = IForest(random_state=0)
-        detector.fit(features)
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
+        return IForest(random_state=0)
 
 
-class KNNDetection:
+class KNNDetection(_PyODExtra):
     """k-Nearest Neighbours (PyOD) on the flat per-run features."""
 
     method_id = "pyod-knn"
-    supports = {"post_detection"}
 
-    def evaluate(self, task) -> Mapping[str, float]:
+    def _detector(self):
         from pyod.models.knn import KNN
-        from sklearn.metrics import roc_auc_score
-        from sklearn.preprocessing import StandardScaler
-
-        task.setup()
-        features = StandardScaler().fit_transform(task.layers["flat"])
-        detector = KNN()
-        detector.fit(features)
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
+        return KNN()
 
 
-class LOFDetection:
+class LOFDetection(_PyODExtra):
     """Local Outlier Factor (PyOD) on the flat per-run features."""
 
     method_id = "pyod-lof"
-    supports = {"post_detection"}
 
-    def evaluate(self, task) -> Mapping[str, float]:
+    def _detector(self):
         from pyod.models.lof import LOF
-        from sklearn.metrics import roc_auc_score
-        from sklearn.preprocessing import StandardScaler
-
-        task.setup()
-        features = StandardScaler().fit_transform(task.layers["flat"])
-        detector = LOF()
-        detector.fit(features)
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
+        return LOF()
 
 
-class COPODDetection:
+class COPODDetection(_PyODExtra):
     """COPOD (Copula-Based Outlier Detection, PyOD) on the flat per-run features."""
 
     method_id = "pyod-copod"
-    supports = {"post_detection"}
 
-    def evaluate(self, task) -> Mapping[str, float]:
+    def _detector(self):
         from pyod.models.copod import COPOD
-        from sklearn.metrics import roc_auc_score
-        from sklearn.preprocessing import StandardScaler
-
-        task.setup()
-        features = StandardScaler().fit_transform(task.layers["flat"])
-        detector = COPOD()
-        detector.fit(features)
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
+        return COPOD()
 
 
-class HBOSDetection:
+class HBOSDetection(_PyODExtra):
     """HBOS (Histogram-Based Outlier Score, PyOD) on the flat per-run features."""
 
     method_id = "pyod-hbos"
-    supports = {"post_detection"}
 
-    def evaluate(self, task) -> Mapping[str, float]:
+    def _detector(self):
         from pyod.models.hbos import HBOS
-        from sklearn.metrics import roc_auc_score
-        from sklearn.preprocessing import StandardScaler
+        return HBOS()
 
-        task.setup()
-        features = StandardScaler().fit_transform(task.layers["flat"])
-        detector = HBOS()
-        detector.fit(features)
-        return {"roc_auc": float(roc_auc_score(task.y, detector.decision_scores_))}
 
 
 def pyod_extra_methods() -> list:

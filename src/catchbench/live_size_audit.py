@@ -53,6 +53,7 @@ from __future__ import annotations
 from typing import Mapping, Sequence
 
 from catchbench import _reuse  # noqa: F401  side effect: sets sys.path for grade + auditable
+from catchbench import fold_injection as _fi  # noqa: E402  injectable outer folds; inactive unless installed
 
 import numpy as np  # noqa: E402
 
@@ -212,9 +213,9 @@ def fold_splits(labels: Sequence[int]) -> dict[int, list[tuple[np.ndarray, np.nd
     labels = np.asarray(labels)
     splits = {}
     for seed in SEEDS:
-        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=seed)
+        # StratifiedKFold(5, shuffle, seed), or the one injected assignment (catchbench.fold_injection)
         splits[int(seed)] = [(train.copy(), test.copy())
-                             for train, test in cv.split(np.zeros(len(labels)), labels)]
+                             for train, test in _fi.split_pairs(np.zeros(len(labels)), labels, seed)]
     return splits
 
 
