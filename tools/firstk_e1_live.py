@@ -3,14 +3,14 @@
 Table 2 prints, for each LIVE corpus, the spread of the entrants' within-fold ROC-AUC averaged over the
 seven prefixes k = 4, 6, 8, 12, 16, 24, and 32 steps (the E1 definition, in which a reader sees only the
 first k steps of a run). The entrants of that spread are the size curve + dependencies, the two
-classifiers that read the full prefix vocabulary, and the five zero-shot judges. The per-prefix values
+classifiers that read the full prefix vocabulary, and the six zero-shot judges. The per-prefix values
 come from the E1 experiments, which this repository does not rerun because they read the judges' answers;
 ``data/firstk/e1_live.json`` keeps the per-prefix cells, the run counts, and the digest of the file they
 were read from, and ``tools/emit_boards_table.py --firstk`` prints the rows from that record alone.
 
     python tools/firstk_e1_live.py <E1 results .json> [--out data/firstk/e1_live.json]
 
-The input is the five-judge results file of the E1 impact experiments
+The input is the six-judge results file of the E1 impact experiments
 (``r3_results_<judges>.json``: per corpus, ``points[k].auc[reader].auc`` and ``points[k].n_runs``).
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIXES = ("4", "6", "8", "12", "16", "24", "32")
 # the readers of the Table 2 spread, in the order the caption names them, and their printed names
 FIELD = {"R-dep": "size curve + dependencies", "R2b": "TF-IDF classifier", "R5": "embedding classifier",
-         "claudeopus55": "judge", "gpt62sol": "judge", "gptoss120b": "judge", "mistral2506": "judge",
+         "claudeopus55": "judge", "gpt62sol": "judge", "gemini4neon": "judge", "gptoss120b": "judge", "mistral2506": "judge",
          "qwen35_27b": "judge"}
 CORPUS = {"swegym": "swegym", "taubench": "tau"}
 

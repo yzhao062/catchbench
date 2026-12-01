@@ -250,7 +250,7 @@ def test_table2_prints_six_rows_with_the_e1_definition_on_the_live_rows():
     for corpus, row in (("swegym", swe), ("tau", tau)):
         means = [sum(a) / len(a) for r, a in rec["corpora"][corpus]["auc"].items() if r in rec["field_readers"]]
         assert row.endswith("%.3f & %.3f--%.3f \\\\" % (rec["floor"], min(means), max(means)))
-    assert len(rec["field_readers"]) == 8 and rec["prefixes_k"] == [4, 6, 8, 12, 16, 24, 32]
+    assert len(rec["field_readers"]) == 9 and rec["prefixes_k"] == [4, 6, 8, 12, 16, 24, 32]
     # the Gold rows are not in Table 2, and the golden board still carries them
     assert "Gold" not in " ".join(rows)
     assert sum(1 for spec in ebt._BOARDS if spec.get("gold")) == 3

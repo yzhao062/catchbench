@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "description": "E1 LIVE early warning: within-fold ROC-AUC of each reader at k first steps, first-k folds. Table 2 averages the seven prefixes of each reader and prints the spread of the field readers.",
- "source_file": "r3_results_gpt62sol_claudeopus55_gptoss120b_mistral2506_qwen35_27b.json",
- "source_sha256": "366783fd28b49751e5178424c89acf73b55ee6b023fbb7592fa527127bdaaefa",
+ "source_file": "r3_results_gpt62sol_claudeopus55_gemini4neon_gptoss120b_mistral2506_qwen35_27b.json",
+ "source_sha256": "18ebb9767a88ae535e96f09bbec1bf86c7b70cdbee25eac0361aff93630df2c2",
  "prefixes_k": [
   4,
   6,
@@ -18,6 +18,7 @@
   "R5": "embedding classifier",
   "claudeopus55": "judge",
   "gpt62sol": "judge",
+  "gemini4neon": "judge",
   "gptoss120b": "judge",
   "mistral2506": "judge",
   "qwen35_27b": "judge"
@@ -81,6 +82,15 @@
      0.672,
      0.7387,
      0.7537
+    ],
+    "gemini4neon": [
+     0.7199,
+     0.7287,
+     0.7024,
+     0.6608,
+     0.6791,
+     0.7322,
+     0.7414
     ],
     "gptoss120b": [
      0.6258,
@@ -168,6 +178,15 @@
      0.6076,
      0.6753,
      0.6875
+    ],
+    "gemini4neon": [
+     0.5258,
+     0.5273,
+     0.5456,
+     0.5795,
+     0.5936,
+     0.7003,
+     0.6682
     ],
     "gptoss120b": [
      0.5461,
