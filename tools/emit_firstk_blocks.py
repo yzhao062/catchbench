@@ -310,6 +310,13 @@ def table2_rows(board: str | None = None) -> list[str]:
             if rws is None:
                 raise SystemExit("board has no block %r" % spec["header"])
             floor, low, high = EB.spread(rws, spec)
+            if "post_localization" in spec["header"]:
+                # The board's sixteen judges include five read from data/llm_judge_addendum
+                # (tools/merge_judge_board.py); widen the spread to the merged board.
+                merged = json.loads((ROOT / "data" / "llm_judge_addendum" / "whoandwhen_board.json")
+                                    .read_text(encoding="utf-8"))
+                top1 = [arm["top1"] for arm in merged["board"]]
+                low, high = min(low, min(top1)), max(high, max(top1))
             name, size, unit = EB.corpus_cells(preamble, spec)
         rows.append("%s & %s & %s & %s & %s & %.3f & %.3f--%.3f \\\\"
                     % (spec["name"], name, size, unit, spec["metric_label"], floor, low, high))

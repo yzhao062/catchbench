@@ -16,10 +16,10 @@ Contrast & $A$ & $B$ & $A-B$ & 95\% CI \\
 \bottomrule
 \endlastfoot
 \addlinespace
-\multicolumn{5}{@{}p{13.6cm}@{}}{\texttt{localization\_band\_top1} $\cdot$ GPT-5.5 against the next three judges of the eight-judge all-at-once Top-1 band (28 pairs in the full record). $\cdot$ top1 $\cdot$ paired percentile bootstrap, run-level sampling}\\
-gpt-5.5 vs claude-opus-4.8 & 0.452 & 0.421 & $+0.032$ & $[-0.040, 0.103]$ \\
-gpt-5.5 vs gpt-5.4 & 0.452 & 0.413 & $+0.040$ & $[-0.032, 0.111]$ \\
-gpt-5.5 vs deepseek-r1 & 0.452 & 0.405 & $+0.048$ & $[-0.056, 0.151]$ \\
+\multicolumn{5}{@{}p{13.6cm}@{}}{\texttt{localization\_band\_top1} $\cdot$ \texttt{gpt-6-astra} against the next three judges of the eight-judge all-at-once Top-1 band of the sixteen-judge board (28 pairs in the full record). $\cdot$ top1 $\cdot$ paired percentile bootstrap, run-level sampling}\\
+gpt-6-astra vs gpt-5.5 & 0.488 & 0.452 & $+0.036$ & $[-0.020, 0.095]$ \\
+gpt-6-astra vs claude-opus-5 & 0.488 & 0.452 & $+0.036$ & $[-0.020, 0.091]$ \\
+gpt-6-astra vs gpt-5.6-sol & 0.488 & 0.429 & $+0.060$ & $[0.004, 0.119]$ \\
 \addlinespace
 \multicolumn{5}{@{}p{13.6cm}@{}}{\texttt{localization\_gpt55\_no\_llm\_top1} $\cdot$ GPT-5.5 against the five registered no-LLM entrants. $\cdot$ top1 $\cdot$ paired percentile bootstrap, run-level sampling}\\
 gpt-5.5 vs random & 0.452 & 0.119 & $+0.333$ & $[0.241, 0.425]$ \\

@@ -6,8 +6,12 @@ running-maximum monotonicity correction. Point-estimate ordering in a table is d
 it is represented by one of these families.
 
 ``localization_band_top1`` (28 tests)
-    Every unordered Top-1 pair among the eight all-at-once judges from GPT-5.5 through
-    Llama-3.3-70B. This tests the claim that the 0.333 to 0.452 band is unresolved.
+    Every unordered Top-1 pair among the top eight all-at-once judges of the sixteen-judge board
+    (the eleven below plus claude-opus-5, gpt-6-astra, gpt-5.6-sol, llama-3-70b and llama-3.1-70b,
+    read from data/llm_judge_addendum). The committed record's family is written by
+    tools/merge_judge_board.py and tools/patch_band_family.py, which reproduce this file's
+    eleven-judge family exactly before computing the merged one; ``_localization_claims`` below
+    still builds the eleven-judge family.
 ``localization_gpt55_no_llm_top1`` (5 tests)
     GPT-5.5 against each no-LLM entrant returned by ``post_localization_methods``: random,
     auditable (blast), position, PyGOD, and exec-rank (sup.).

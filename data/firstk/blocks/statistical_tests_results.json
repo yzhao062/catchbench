@@ -56,6 +56,512 @@
   {
    "direction": 1,
    "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.452380952,
+    "b_name": "gpt-5.5",
+    "difference_a_minus_b": 0.035714286
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.gpt-5.5",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.095238095,
+    "level": 0.95,
+    "low": -0.01984127,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs gpt-5.5",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs gpt-5.5: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.480682373,
+    "statistic": {
+     "negative": 7,
+     "nonzero": 18,
+     "positive": 11
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.047619048,
+     "mean": 0.035714286,
+     "mean_t_interval_95": [
+      -0.115550056,
+      0.186978628
+     ],
+     "min": 0.023809524,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.023809524,
+      0.047619048
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.452380952,
+    "b_name": "claude-opus-5",
+    "difference_a_minus_b": 0.035714286
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.claude-opus-5",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.091369048,
+    "level": 0.95,
+    "low": -0.01984127,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs claude-opus-5",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs claude-opus-5: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.286278725,
+    "statistic": {
+     "negative": 8,
+     "nonzero": 22,
+     "positive": 14
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.047619048,
+     "mean": 0.035714286,
+     "mean_t_interval_95": [
+      -0.115550056,
+      0.186978628
+     ],
+     "min": 0.023809524,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.023809524,
+      0.047619048
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.428571429,
+    "b_name": "gpt-5.6-sol",
+    "difference_a_minus_b": 0.05952381
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.gpt-5.6-sol",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.119047619,
+    "level": 0.95,
+    "low": 0.003968254,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs gpt-5.6-sol",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs gpt-5.6-sol: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.096252441,
+    "statistic": {
+     "negative": 5,
+     "nonzero": 18,
+     "positive": 13
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.071428571,
+     "mean": 0.05952381,
+     "mean_t_interval_95": [
+      -0.091740533,
+      0.210788152
+     ],
+     "min": 0.047619048,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.047619048,
+      0.071428571
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.420634921,
+    "b_name": "claude-opus-4.8",
+    "difference_a_minus_b": 0.067460317
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.claude-opus-4.8",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.134920635,
+    "level": 0.95,
+    "low": 0.0,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs claude-opus-4.8",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs claude-opus-4.8: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.063914657,
+    "statistic": {
+     "negative": 7,
+     "nonzero": 24,
+     "positive": 17
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.079365079,
+     "mean": 0.067460317,
+     "mean_t_interval_95": [
+      -0.083804025,
+      0.21872466
+     ],
+     "min": 0.055555556,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.055555556,
+      0.079365079
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.412698413,
+    "b_name": "gpt-5.4",
+    "difference_a_minus_b": 0.075396825
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.gpt-5.4",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.146825397,
+    "level": 0.95,
+    "low": 0.007936508,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs gpt-5.4",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs gpt-5.4: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.043285251,
+    "statistic": {
+     "negative": 7,
+     "nonzero": 25,
+     "positive": 18
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.087301587,
+     "mean": 0.075396825,
+     "mean_t_interval_95": [
+      -0.075867517,
+      0.226661167
+     ],
+     "min": 0.063492063,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.063492063,
+      0.087301587
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.404761905,
+    "b_name": "deepseek-r1",
+    "difference_a_minus_b": 0.083333333
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.deepseek-r1",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.174603175,
+    "level": 0.95,
+    "low": -0.007936508,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs deepseek-r1",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs deepseek-r1: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.153859944,
+    "statistic": {
+     "negative": 15,
+     "nonzero": 40,
+     "positive": 25
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.095238095,
+     "mean": 0.083333333,
+     "mean_t_interval_95": [
+      -0.067931009,
+      0.234597675
+     ],
+     "min": 0.071428571,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.071428571,
+      0.095238095
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.488095238,
+    "a_name": "gpt-6-astra",
+    "b": 0.357142857,
+    "b_name": "gemini",
+    "difference_a_minus_b": 0.130952381
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-6-astra.vs.gemini",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.21031746,
+    "level": 0.95,
+    "low": 0.051587302,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-6-astra vs gemini",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-6-astra vs gemini: does not separate (Holm p=0.0588672).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 0.058867244,
+    "p_raw": 0.002102402,
+    "statistic": {
+     "negative": 7,
+     "nonzero": 32,
+     "positive": 25
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.142857143,
+     "mean": 0.130952381,
+     "mean_t_interval_95": [
+      -0.020311961,
+      0.282216723
+     ],
+     "min": 0.119047619,
+     "sd_population": 0.011904762,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.119047619,
+      0.142857143
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "gpt-5.5",
+    "b": 0.452380952,
+    "b_name": "claude-opus-5",
+    "difference_a_minus_b": 0.0
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.5.vs.claude-opus-5",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.063492063,
+    "level": 0.95,
+    "low": -0.067460317,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-5.5 vs claude-opus-5",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-5.5 vs claude-opus-5: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 1.0,
+    "statistic": {
+     "negative": 11,
+     "nonzero": 22,
+     "positive": 11
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.0,
+     "mean": 0.0,
+     "mean_t_interval_95": [
+      0.0,
+      0.0
+     ],
+     "min": 0.0,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.0,
+      0.0
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "gpt-5.5",
+    "b": 0.428571429,
+    "b_name": "gpt-5.6-sol",
+    "difference_a_minus_b": 0.023809524
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.5.vs.gpt-5.6-sol",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.063492063,
+    "level": 0.95,
+    "low": -0.015873016,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-5.5 vs gpt-5.6-sol",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-5.5 vs gpt-5.6-sol: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact conditional McNemar on majority-vote binary outcomes",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.453125,
+    "statistic": {
+     "b01": 2,
+     "b10": 5,
+     "discordant": 7
+    }
+   },
+   "variance_axes": {
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
     "a": 0.452380952,
     "a_name": "gpt-5.5",
     "b": 0.420634921,
@@ -201,10 +707,10 @@
    "label": "gpt-5.5 vs gemini",
    "matches_stated_claim": true,
    "metric": "top1",
-   "one_line_verdict": "gpt-5.5 vs gemini: does not separate (Holm p=0.81086).",
+   "one_line_verdict": "gpt-5.5 vs gemini: does not separate (Holm p=0.752941).",
    "test": {
     "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 0.81085968,
+    "p_adjusted_holm": 0.752941132,
     "p_raw": 0.028959274,
     "statistic": {
      "b01": 7,
@@ -225,117 +731,449 @@
    "direction": 1,
    "estimate": {
     "a": 0.452380952,
-    "a_name": "gpt-5.5",
-    "b": 0.349206349,
-    "b_name": "qwen3-32b",
-    "difference_a_minus_b": 0.103174603
+    "a_name": "claude-opus-5",
+    "b": 0.428571429,
+    "b_name": "gpt-5.6-sol",
+    "difference_a_minus_b": 0.023809524
    },
    "expected_verdict": "does_not_separate",
    "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.5.vs.qwen3-32b",
+   "id": "loc.band.claude-opus-5.vs.gpt-5.6-sol",
    "interval": {
     "axis": "run-level sampling",
-    "high": 0.214285714,
+    "high": 0.083333333,
+    "level": 0.95,
+    "low": -0.031746032,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "claude-opus-5 vs gpt-5.6-sol",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "claude-opus-5 vs gpt-5.6-sol: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.814529419,
+    "statistic": {
+     "negative": 8,
+     "nonzero": 18,
+     "positive": 10
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.023809524,
+     "mean": 0.023809524,
+     "mean_t_interval_95": [
+      0.023809524,
+      0.023809524
+     ],
+     "min": 0.023809524,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.023809524,
+      0.023809524
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "claude-opus-5",
+    "b": 0.420634921,
+    "b_name": "claude-opus-4.8",
+    "difference_a_minus_b": 0.031746032
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.claude-opus-5.vs.claude-opus-4.8",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.087301587,
+    "level": 0.95,
+    "low": -0.023809524,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "claude-opus-5 vs claude-opus-4.8",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "claude-opus-5 vs claude-opus-4.8: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.332305908,
+    "statistic": {
+     "negative": 6,
+     "nonzero": 17,
+     "positive": 11
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.031746032,
+     "mean": 0.031746032,
+     "mean_t_interval_95": [
+      0.031746032,
+      0.031746032
+     ],
+     "min": 0.031746032,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.031746032,
+      0.031746032
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "claude-opus-5",
+    "b": 0.412698413,
+    "b_name": "gpt-5.4",
+    "difference_a_minus_b": 0.03968254
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.claude-opus-5.vs.gpt-5.4",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.099206349,
+    "level": 0.95,
+    "low": -0.01984127,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "claude-opus-5 vs gpt-5.4",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "claude-opus-5 vs gpt-5.4: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.263175964,
+    "statistic": {
+     "negative": 7,
+     "nonzero": 20,
+     "positive": 13
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.03968254,
+     "mean": 0.03968254,
+     "mean_t_interval_95": [
+      0.03968254,
+      0.03968254
+     ],
+     "min": 0.03968254,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.03968254,
+      0.03968254
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "claude-opus-5",
+    "b": 0.404761905,
+    "b_name": "deepseek-r1",
+    "difference_a_minus_b": 0.047619048
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.claude-opus-5.vs.deepseek-r1",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.138888889,
+    "level": 0.95,
+    "low": -0.043650794,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "claude-opus-5 vs deepseek-r1",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "claude-opus-5 vs deepseek-r1: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.336783635,
+    "statistic": {
+     "negative": 16,
+     "nonzero": 39,
+     "positive": 23
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.047619048,
+     "mean": 0.047619048,
+     "mean_t_interval_95": [
+      0.047619048,
+      0.047619048
+     ],
+     "min": 0.047619048,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.047619048,
+      0.047619048
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.452380952,
+    "a_name": "claude-opus-5",
+    "b": 0.357142857,
+    "b_name": "gemini",
+    "difference_a_minus_b": 0.095238095
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.claude-opus-5.vs.gemini",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.174603175,
+    "level": 0.95,
+    "low": 0.01984127,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "claude-opus-5 vs gemini",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "claude-opus-5 vs gemini: does not separate (Holm p=0.288194).",
+   "test": {
+    "name": "exact two-sided sign test on per-trace differences of run-averaged Top-1",
+    "p_adjusted_holm": 0.288193694,
+    "p_raw": 0.010673841,
+    "statistic": {
+     "negative": 8,
+     "nonzero": 31,
+     "positive": 23
+    }
+   },
+   "variance_axes": {
+    "cv_or_initialization_seed": {
+     "axis": "repeated judge run",
+     "max": 0.095238095,
+     "mean": 0.095238095,
+     "mean_t_interval_95": [
+      0.095238095,
+      0.095238095
+     ],
+     "min": 0.095238095,
+     "sd_population": 0.0,
+     "statistic": "per-run board-metric difference",
+     "values": [
+      0.095238095,
+      0.095238095
+     ]
+    },
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.428571429,
+    "a_name": "gpt-5.6-sol",
+    "b": 0.420634921,
+    "b_name": "claude-opus-4.8",
+    "difference_a_minus_b": 0.007936508
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.6-sol.vs.claude-opus-4.8",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.071428571,
+    "level": 0.95,
+    "low": -0.063492063,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-5.6-sol vs claude-opus-4.8",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-5.6-sol vs claude-opus-4.8: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact conditional McNemar on majority-vote binary outcomes",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 1.0,
+    "statistic": {
+     "b01": 9,
+     "b10": 10,
+     "discordant": 19
+    }
+   },
+   "variance_axes": {
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.428571429,
+    "a_name": "gpt-5.6-sol",
+    "b": 0.412698413,
+    "b_name": "gpt-5.4",
+    "difference_a_minus_b": 0.015873016
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.6-sol.vs.gpt-5.4",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.079365079,
+    "level": 0.95,
+    "low": -0.047619048,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-5.6-sol vs gpt-5.4",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-5.6-sol vs gpt-5.4: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact conditional McNemar on majority-vote binary outcomes",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.814529419,
+    "statistic": {
+     "b01": 8,
+     "b10": 10,
+     "discordant": 18
+    }
+   },
+   "variance_axes": {
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.428571429,
+    "a_name": "gpt-5.6-sol",
+    "b": 0.404761905,
+    "b_name": "deepseek-r1",
+    "difference_a_minus_b": 0.023809524
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.6-sol.vs.deepseek-r1",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.126984127,
+    "level": 0.95,
+    "low": -0.079365079,
+    "method": "paired percentile bootstrap"
+   },
+   "label": "gpt-5.6-sol vs deepseek-r1",
+   "matches_stated_claim": true,
+   "metric": "top1",
+   "one_line_verdict": "gpt-5.6-sol vs deepseek-r1: does not separate (Holm p=1).",
+   "test": {
+    "name": "exact conditional McNemar on majority-vote binary outcomes",
+    "p_adjusted_holm": 1.0,
+    "p_raw": 0.755228658,
+    "statistic": {
+     "b01": 19,
+     "b10": 22,
+     "discordant": 41
+    }
+   },
+   "variance_axes": {
+    "run_sampling": {
+     "axis": "paired runs",
+     "n": 126,
+     "statistic": "mean seed-averaged per-run metric difference"
+    }
+   },
+   "verdict": "does_not_separate"
+  },
+  {
+   "direction": 1,
+   "estimate": {
+    "a": 0.428571429,
+    "a_name": "gpt-5.6-sol",
+    "b": 0.357142857,
+    "b_name": "gemini",
+    "difference_a_minus_b": 0.071428571
+   },
+   "expected_verdict": "does_not_separate",
+   "family": "localization_band_top1",
+   "id": "loc.band.gpt-5.6-sol.vs.gemini",
+   "interval": {
+    "axis": "run-level sampling",
+    "high": 0.150793651,
     "level": 0.95,
     "low": -0.007936508,
     "method": "paired percentile bootstrap"
    },
-   "label": "gpt-5.5 vs qwen3-32b",
+   "label": "gpt-5.6-sol vs gemini",
    "matches_stated_claim": true,
    "metric": "top1",
-   "one_line_verdict": "gpt-5.5 vs qwen3-32b: does not separate (Holm p=1).",
+   "one_line_verdict": "gpt-5.6-sol vs gemini: does not separate (Holm p=1).",
    "test": {
     "name": "exact conditional McNemar on majority-vote binary outcomes",
     "p_adjusted_holm": 1.0,
-    "p_raw": 0.085433133,
+    "p_raw": 0.107752144,
     "statistic": {
-     "b01": 18,
-     "b10": 31,
-     "discordant": 49
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.452380952,
-    "a_name": "gpt-5.5",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.119047619
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.5.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.222222222,
-    "level": 0.95,
-    "low": 0.015873016,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-5.5 vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-5.5 vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.039986057,
-    "statistic": {
-     "b01": 16,
-     "b10": 31,
-     "discordant": 47
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.452380952,
-    "a_name": "gpt-5.5",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.119047619
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.5.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.23015873,
-    "level": 0.95,
-    "low": 0.007936508,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-5.5 vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-5.5 vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.048873892,
-    "statistic": {
-     "b01": 18,
-     "b10": 33,
-     "discordant": 51
+     "b01": 8,
+     "b10": 17,
+     "discordant": 25
     }
    },
    "variance_axes": {
@@ -476,132 +1314,6 @@
   {
    "direction": 1,
    "estimate": {
-    "a": 0.420634921,
-    "a_name": "claude-opus-4.8",
-    "b": 0.349206349,
-    "b_name": "qwen3-32b",
-    "difference_a_minus_b": 0.071428571
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.claude-opus-4.8.vs.qwen3-32b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.174603175,
-    "level": 0.95,
-    "low": -0.031746032,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "claude-opus-4.8 vs qwen3-32b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "claude-opus-4.8 vs qwen3-32b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.22205282,
-    "statistic": {
-     "b01": 17,
-     "b10": 26,
-     "discordant": 43
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.420634921,
-    "a_name": "claude-opus-4.8",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.087301587
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.claude-opus-4.8.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.182539683,
-    "level": 0.95,
-    "low": -0.007936508,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "claude-opus-4.8 vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "claude-opus-4.8 vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.09887175,
-    "statistic": {
-     "b01": 13,
-     "b10": 24,
-     "discordant": 37
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.420634921,
-    "a_name": "claude-opus-4.8",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.087301587
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.claude-opus-4.8.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.19047619,
-    "level": 0.95,
-    "low": -0.023809524,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "claude-opus-4.8 vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "claude-opus-4.8 vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.143865088,
-    "statistic": {
-     "b01": 18,
-     "b10": 29,
-     "discordant": 47
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
     "a": 0.412698413,
     "a_name": "gpt-5.4",
     "b": 0.404761905,
@@ -686,132 +1398,6 @@
   {
    "direction": 1,
    "estimate": {
-    "a": 0.412698413,
-    "a_name": "gpt-5.4",
-    "b": 0.349206349,
-    "b_name": "qwen3-32b",
-    "difference_a_minus_b": 0.063492063
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.4.vs.qwen3-32b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.166666667,
-    "level": 0.95,
-    "low": -0.031746032,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-5.4 vs qwen3-32b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-5.4 vs qwen3-32b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.268187251,
-    "statistic": {
-     "b01": 16,
-     "b10": 24,
-     "discordant": 40
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.412698413,
-    "a_name": "gpt-5.4",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.079365079
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.4.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.174603175,
-    "level": 0.95,
-    "low": -0.015873016,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-5.4 vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-5.4 vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.143306654,
-    "statistic": {
-     "b01": 14,
-     "b10": 24,
-     "discordant": 38
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.412698413,
-    "a_name": "gpt-5.4",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.079365079
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-5.4.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.182539683,
-    "level": 0.95,
-    "low": -0.023809524,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-5.4 vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-5.4 vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.174171147,
-    "statistic": {
-     "b01": 17,
-     "b10": 27,
-     "discordant": 44
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
     "a": 0.404761905,
     "a_name": "deepseek-r1",
     "b": 0.357142857,
@@ -840,384 +1426,6 @@
      "b01": 17,
      "b10": 23,
      "discordant": 40
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.404761905,
-    "a_name": "deepseek-r1",
-    "b": 0.349206349,
-    "b_name": "qwen3-32b",
-    "difference_a_minus_b": 0.055555556
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.deepseek-r1.vs.qwen3-32b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.150793651,
-    "level": 0.95,
-    "low": -0.03968254,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "deepseek-r1 vs qwen3-32b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "deepseek-r1 vs qwen3-32b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.3240086,
-    "statistic": {
-     "b01": 15,
-     "b10": 22,
-     "discordant": 37
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.404761905,
-    "a_name": "deepseek-r1",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.071428571
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.deepseek-r1.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.158730159,
-    "level": 0.95,
-    "low": -0.015873016,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "deepseek-r1 vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "deepseek-r1 vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.162755657,
-    "statistic": {
-     "b01": 12,
-     "b10": 21,
-     "discordant": 33
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.404761905,
-    "a_name": "deepseek-r1",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.071428571
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.deepseek-r1.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.166666667,
-    "level": 0.95,
-    "low": -0.031746032,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "deepseek-r1 vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "deepseek-r1 vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.211023598,
-    "statistic": {
-     "b01": 16,
-     "b10": 25,
-     "discordant": 41
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.357142857,
-    "a_name": "gemini",
-    "b": 0.349206349,
-    "b_name": "qwen3-32b",
-    "difference_a_minus_b": 0.007936508
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gemini.vs.qwen3-32b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.111111111,
-    "level": 0.95,
-    "low": -0.087301587,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gemini vs qwen3-32b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gemini vs qwen3-32b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 1.0,
-    "statistic": {
-     "b01": 20,
-     "b10": 21,
-     "discordant": 41
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.357142857,
-    "a_name": "gemini",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.023809524
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gemini.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.119047619,
-    "level": 0.95,
-    "low": -0.071428571,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gemini vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gemini vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.749258625,
-    "statistic": {
-     "b01": 18,
-     "b10": 21,
-     "discordant": 39
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.357142857,
-    "a_name": "gemini",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.023809524
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gemini.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.126984127,
-    "level": 0.95,
-    "low": -0.079365079,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gemini vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gemini vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.770866995,
-    "statistic": {
-     "b01": 22,
-     "b10": 25,
-     "discordant": 47
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.349206349,
-    "a_name": "qwen3-32b",
-    "b": 0.333333333,
-    "b_name": "gpt-oss-20b",
-    "difference_a_minus_b": 0.015873016
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.qwen3-32b.vs.gpt-oss-20b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.111111111,
-    "level": 0.95,
-    "low": -0.079365079,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "qwen3-32b vs gpt-oss-20b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "qwen3-32b vs gpt-oss-20b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.871414679,
-    "statistic": {
-     "b01": 18,
-     "b10": 20,
-     "discordant": 38
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.349206349,
-    "a_name": "qwen3-32b",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.015873016
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.qwen3-32b.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.095238095,
-    "level": 0.95,
-    "low": -0.063492063,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "qwen3-32b vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "qwen3-32b vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 0.850554019,
-    "statistic": {
-     "b01": 13,
-     "b10": 15,
-     "discordant": 28
-    }
-   },
-   "variance_axes": {
-    "run_sampling": {
-     "axis": "paired runs",
-     "n": 126,
-     "statistic": "mean seed-averaged per-run metric difference"
-    }
-   },
-   "verdict": "does_not_separate"
-  },
-  {
-   "direction": 1,
-   "estimate": {
-    "a": 0.333333333,
-    "a_name": "gpt-oss-20b",
-    "b": 0.333333333,
-    "b_name": "llama-3.3-70b",
-    "difference_a_minus_b": 0.0
-   },
-   "expected_verdict": "does_not_separate",
-   "family": "localization_band_top1",
-   "id": "loc.band.gpt-oss-20b.vs.llama-3.3-70b",
-   "interval": {
-    "axis": "run-level sampling",
-    "high": 0.095238095,
-    "level": 0.95,
-    "low": -0.095238095,
-    "method": "paired percentile bootstrap"
-   },
-   "label": "gpt-oss-20b vs llama-3.3-70b",
-   "matches_stated_claim": true,
-   "metric": "top1",
-   "one_line_verdict": "gpt-oss-20b vs llama-3.3-70b: does not separate (Holm p=1).",
-   "test": {
-    "name": "exact conditional McNemar on majority-vote binary outcomes",
-    "p_adjusted_holm": 1.0,
-    "p_raw": 1.0,
-    "statistic": {
-     "b01": 18,
-     "b10": 18,
-     "discordant": 36
     }
    },
    "variance_axes": {
@@ -7735,37 +7943,37 @@
  "comparison_families": [
   {
    "claim_ids": [
+    "loc.band.gpt-6-astra.vs.gpt-5.5",
+    "loc.band.gpt-6-astra.vs.claude-opus-5",
+    "loc.band.gpt-6-astra.vs.gpt-5.6-sol",
+    "loc.band.gpt-6-astra.vs.claude-opus-4.8",
+    "loc.band.gpt-6-astra.vs.gpt-5.4",
+    "loc.band.gpt-6-astra.vs.deepseek-r1",
+    "loc.band.gpt-6-astra.vs.gemini",
+    "loc.band.gpt-5.5.vs.claude-opus-5",
+    "loc.band.gpt-5.5.vs.gpt-5.6-sol",
     "loc.band.gpt-5.5.vs.claude-opus-4.8",
     "loc.band.gpt-5.5.vs.gpt-5.4",
     "loc.band.gpt-5.5.vs.deepseek-r1",
     "loc.band.gpt-5.5.vs.gemini",
-    "loc.band.gpt-5.5.vs.qwen3-32b",
-    "loc.band.gpt-5.5.vs.gpt-oss-20b",
-    "loc.band.gpt-5.5.vs.llama-3.3-70b",
+    "loc.band.claude-opus-5.vs.gpt-5.6-sol",
+    "loc.band.claude-opus-5.vs.claude-opus-4.8",
+    "loc.band.claude-opus-5.vs.gpt-5.4",
+    "loc.band.claude-opus-5.vs.deepseek-r1",
+    "loc.band.claude-opus-5.vs.gemini",
+    "loc.band.gpt-5.6-sol.vs.claude-opus-4.8",
+    "loc.band.gpt-5.6-sol.vs.gpt-5.4",
+    "loc.band.gpt-5.6-sol.vs.deepseek-r1",
+    "loc.band.gpt-5.6-sol.vs.gemini",
     "loc.band.claude-opus-4.8.vs.gpt-5.4",
     "loc.band.claude-opus-4.8.vs.deepseek-r1",
     "loc.band.claude-opus-4.8.vs.gemini",
-    "loc.band.claude-opus-4.8.vs.qwen3-32b",
-    "loc.band.claude-opus-4.8.vs.gpt-oss-20b",
-    "loc.band.claude-opus-4.8.vs.llama-3.3-70b",
     "loc.band.gpt-5.4.vs.deepseek-r1",
     "loc.band.gpt-5.4.vs.gemini",
-    "loc.band.gpt-5.4.vs.qwen3-32b",
-    "loc.band.gpt-5.4.vs.gpt-oss-20b",
-    "loc.band.gpt-5.4.vs.llama-3.3-70b",
-    "loc.band.deepseek-r1.vs.gemini",
-    "loc.band.deepseek-r1.vs.qwen3-32b",
-    "loc.band.deepseek-r1.vs.gpt-oss-20b",
-    "loc.band.deepseek-r1.vs.llama-3.3-70b",
-    "loc.band.gemini.vs.qwen3-32b",
-    "loc.band.gemini.vs.gpt-oss-20b",
-    "loc.band.gemini.vs.llama-3.3-70b",
-    "loc.band.qwen3-32b.vs.gpt-oss-20b",
-    "loc.band.qwen3-32b.vs.llama-3.3-70b",
-    "loc.band.gpt-oss-20b.vs.llama-3.3-70b"
+    "loc.band.deepseek-r1.vs.gemini"
    ],
    "correction": "Holm step-down with monotonicity enforcement",
-   "description": "All 28 pairs in the eight-judge all-at-once Top-1 band.",
+   "description": "All 28 pairs among the top eight all-at-once judges of the sixteen-judge Who&When board.",
    "id": "localization_band_top1",
    "size": 28
   },
