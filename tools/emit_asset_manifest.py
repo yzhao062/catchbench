@@ -32,8 +32,11 @@ MANIFEST = ROOT / "ASSET_MANIFEST.json"
 # Directories under data/ that hold derived scores rather than records of an upstream corpus, so they have
 # no source set, no licence distribution, and no retained source prose to declare. data/firstk/ keeps the
 # fold assignment (run identifiers, labels, step counts) and score vectors of the first-k protocol; it has
-# its own README and tests/test_firstk.py. Anything else a person adds under data/ still fails here.
-EXCLUDED_PREFIXES = ("data/firstk/",)
+# its own README and tests/test_firstk.py. data/llm_judge_addendum/whoandwhen_board.json is the sixteen-judge
+# Who&When board that tools/merge_judge_board.py writes from the caches beside it; the caches stay in the
+# manifest, and the board is a score file derived from them. Anything else a person adds under data/ still
+# fails here.
+EXCLUDED_PREFIXES = ("data/firstk/", "data/llm_judge_addendum/whoandwhen_board.json")
 PRE_SOURCES = ("crewai", "injecagent", "mcp", "n8n", "sweagent", "synthetic")
 WHO_AND_WHEN = "whoandwhen"
 
@@ -424,7 +427,7 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "generated_by": "tools/emit_asset_manifest.py",
-        "scope": "every artifact under data/ except the derived scores of data/firstk/",
+        "scope": "every artifact under data/ except the derived scores of data/firstk/ and the merged Who&When board",
         "license_field_note": (
             "Declared distributions reproduce artifact provenance metadata. UNRESOLVED, "
             "unverified, NOASSERTION, and Other are not licence grants. An artifact row counts "

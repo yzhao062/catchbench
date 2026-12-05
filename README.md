@@ -43,7 +43,7 @@ What the boards show, in plain terms:
   decides the SWE-Gym reading.
 - On tau-bench, no tested method's prefix score reaches the 0.70 early-warning bar at any prefix.
 - On `sweagent`, no over-privilege method beats the 0.574 F1 of flagging every capability.
-- Eight of eleven LLM judges score between 0.333 and 0.452 Top-1 on 126 runs.
+- The top eight of sixteen LLM judges score between 0.357 and 0.488 Top-1 on 126 runs.
 
 ## Quickstart
 
@@ -220,8 +220,10 @@ Rank the steps of a failed run by how likely each is the fault, scored against t
 How to read it. The direct LLM control shows a failed trace to a model and asks it to name the
 decisive step. The 11-model panel uses one all-at-once prompt per run, following Who&When's protocol;
 predictions are cached and committed, so scoring the board makes no API call. GPT-5.5 has the highest
-Top-1 score here at 0.452. The panel spans 0.127 to 0.452, and eight of the eleven models sit in one
-band from 0.333 up, scored on 126 runs.
+Top-1 score here at 0.452, and the panel spans 0.127 to 0.452. `tools/merge_judge_board.py` adds five
+further models from the committed caches in `data/llm_judge_addendum/` and writes the sixteen-judge
+board the paper reports, again with no API call. There GPT-6-Astra, averaged over its two gateway runs,
+scores highest at 0.488, and the top eight sit between 0.357 and 0.488.
 Mistral-Small and Nova-Micro fall below the position prior on point estimate.
 Among methods that use no LLM, the supervised execution-feature ranker scores above the prior on
 Top-1 and Top-3 without an API call.
