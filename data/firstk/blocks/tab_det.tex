@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Failure-detection ROC-AUC on SWE-Gym and tau-bench for the headline methods.} $\dagger$ marks the PyGOD row, whose cell is a single initialization seed. Entries are point estimates; Table~\ref{tab:all-contrasts} gives intervals for the contrasts the text uses.}
+\label{tab:det}
+\begin{tabular}{lcc}
+\toprule
+Method & SWE-Gym & tau-bench \\
+\midrule
+random & 0.481 & 0.497 \\
+size (flat) & 0.653 & 0.620 \\
+PyOD-flatten (ECOD) & 0.765 & 0.559 \\
+PyGOD-DOMINANT (graph AD)$^{\dagger}$ & 0.547 & 0.553 \\
+GUARDIAN (recon-AE) & 0.770 & 0.547 \\
+\texttt{auditable} (size+deps) & 0.806 & 0.649 \\
+full & 0.822 & 0.638 \\
+G-Safeguard (sup GNN) & 0.817 & 0.618 \\
+\bottomrule
+\end{tabular}
+\end{table}

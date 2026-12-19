@@ -1,0 +1,2121 @@
+{
+  "provenance": {
+    "benchmark": "CatchBench",
+    "board": "post_localization",
+    "corpus": "whoandwhen",
+    "method": "all_at_once",
+    "model": "gpt-6-astra-gw2",
+    "n_runs": 126,
+    "prompt_sha": "35fe2d42f55b",
+    "paper": "Zhang et al. 2025 (Who&When), arXiv:2505.00212"
+  },
+  "predictions": {
+    "sha256-a8351a23086b3e9c248fc88dc7120f4f6234888d11a5ffb2b2ea21eccb519c03": {
+      "top": 2,
+      "ranking": [
+        2,
+        3,
+        1,
+        6,
+        0,
+        5,
+        4,
+        7
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 3, 1, 6, 0, 5, 4, 7",
+      "raw_sha256": "da3868e053f8f3c17f753500ceeb44d66c9c94d6659bef01985c23f09d037c0d",
+      "raw_len": 47
+    },
+    "sha256-e8102bc9366eeeddd2ad6eab0b9e4920411ce9f7d31c5955d16428351ad76234": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        1,
+        6,
+        4,
+        2,
+        0,
+        7
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 1, 6, 4, 2, 0, 7",
+      "raw_sha256": "588d43653ed01a33992fd92d1267fc57f29a5fec8e0af84dd2619379e93414e3",
+      "raw_len": 47
+    },
+    "sha256-725e3f2037c0b82b2e8e49fb782f7fd0b7045bb68451b3b62bb91c7707e74434": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        5,
+        8,
+        2,
+        6,
+        4,
+        7,
+        9,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 5, 8, 2, 6, 4, 7, 9, 0",
+      "raw_sha256": "a9852864b44fce90cf03464cd8587b215e6f1ee2e44205ad604bc2c7d3e76447",
+      "raw_len": 53
+    },
+    "sha256-0aadde3adf44141018635cdc899a20c2f587908c37ce963582f1889761a6d128": {
+      "top": 2,
+      "ranking": [
+        2,
+        9,
+        5,
+        7,
+        3,
+        1,
+        0,
+        8,
+        6,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 9, 5, 7, 3, 1, 0, 8, 6, 4",
+      "raw_sha256": "e0bb34d64efbb113f81a49d8eef94145da9dc825e98244db5c28ec0d48c57470",
+      "raw_len": 53
+    },
+    "sha256-07a08de706a627db8390352b90fc507e959b5e70273d5c42997f330a64038780": {
+      "top": 0,
+      "ranking": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 2, 4, 1, 3, 5",
+      "raw_sha256": "9e31ae5d2fdf2809a6e10e502e7d412dd76df7bf3a20965a2e6344878db0a6dc",
+      "raw_len": 41
+    },
+    "sha256-b63c256b18d15e7435195b9dabc07dc6ac35b797308bd8e8007d23a4d5a2e5ba": {
+      "top": 2,
+      "ranking": [
+        2,
+        4,
+        7,
+        9,
+        5,
+        0,
+        1,
+        8,
+        6,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 4, 7, 9, 5, 0, 1, 8, 6, 3",
+      "raw_sha256": "1435ec45c4c36d7ba5a57ccc3ba4300b4cf12bdcb96434d15a128bf7ffc57422",
+      "raw_len": 53
+    },
+    "sha256-d09b6cb73c798b51921c3827740ff7d2501adb6db1a51b4a285ad405e2ab6001": {
+      "top": 6,
+      "ranking": [
+        6,
+        7,
+        1,
+        2,
+        4,
+        5,
+        0,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 7, 1, 2, 4, 5, 0, 3",
+      "raw_sha256": "b48c4dfded9ad9315dc047faac46378ed047ff044be729553c2ec72afc08ad76",
+      "raw_len": 47
+    },
+    "sha256-17b6000b713d1f958ea887d47526d7951c7983b09f8f938e92f7744921171ed8": {
+      "top": 0,
+      "ranking": [
+        0,
+        2,
+        5,
+        3,
+        4,
+        9,
+        7,
+        6,
+        8,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 2, 5, 3, 4, 9, 7, 6, 8, 1",
+      "raw_sha256": "f5ec22ed039970cf958668041a92bda58dbe2e0ed16f03c806f80030f97c0ef9",
+      "raw_len": 53
+    },
+    "sha256-8195ba1dee020d2698a4edc136d083a06248237d26f9b8074833b4d0e99d78c5": {
+      "top": 2,
+      "ranking": [
+        2,
+        4,
+        8,
+        6,
+        0,
+        5,
+        1,
+        3,
+        7,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 4, 8, 6, 0, 5, 1, 3, 7, 9",
+      "raw_sha256": "27c46085f3baed55ee70ca9ee71763b26be1c388983df0bffe920b68d3c0e5d2",
+      "raw_len": 53
+    },
+    "sha256-1e9ae13901707a74f9fe166a6290afdac092cddb7f6e0785fd50190a64ab865c": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        3,
+        5,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 3, 5, 2, 4",
+      "raw_sha256": "b9dc9ce3c565ef9f7a63cb87609ffea04622fe537331e88399a113f983e3598a",
+      "raw_len": 41
+    },
+    "sha256-5749156f68174edd67c239984dfb0828c52b07e635b4362180ff9d3a0ba1ffe7": {
+      "top": 6,
+      "ranking": [
+        6,
+        4,
+        9,
+        8,
+        0,
+        2,
+        5,
+        1,
+        7,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 4, 9, 8, 0, 2, 5, 1, 7, 3",
+      "raw_sha256": "6e7c246fb48a0803a9e99d159dc4d0736fd2f525a1c6aaac9f769488f5118f22",
+      "raw_len": 53
+    },
+    "sha256-75ca1a501d4a810449f22ed1719e9ca7a3f955d702fed7a44ddf693ba9313d39": {
+      "top": 5,
+      "ranking": [
+        5,
+        6,
+        3,
+        1,
+        0,
+        7,
+        4,
+        2,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 6, 3, 1, 0, 7, 4, 2, 8",
+      "raw_sha256": "f4e846b38deabe6b8e6ffed38e3771c1410e9f87a1a821c3ea2c7dd77e640913",
+      "raw_len": 50
+    },
+    "sha256-87c20ce673203e812ed0f656d8f3230fb84e558b42354ee4c8323d5efc3f43a0": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        8,
+        1,
+        0,
+        6,
+        3,
+        2,
+        4,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 8, 1, 0, 6, 3, 2, 4, 9",
+      "raw_sha256": "cd690d114ab4b66c97a6e7a67d1a239fbc5969e0444ddeb3cb10ea4b6028ae73",
+      "raw_len": 53
+    },
+    "sha256-4bc6226b62f70594f8a226b63bd7559728ad284b7cbbb85b5918062ab7feff98": {
+      "top": 7,
+      "ranking": [
+        7,
+        5,
+        3,
+        8,
+        1,
+        0,
+        6,
+        4,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 5, 3, 8, 1, 0, 6, 4, 2",
+      "raw_sha256": "e439eac87ac4bf1ddcf91a284dcaa432b3a007c1ab39f78e495ad6333bec158a",
+      "raw_len": 50
+    },
+    "sha256-a94563cf612fdb6076136d2dba44c616ee6b539669ae79f47a84bd87774b4915": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        1,
+        0,
+        6,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 1, 0, 6, 2, 4",
+      "raw_sha256": "b1a832b29ec48b9a1cefdd29804005fb17b97f146788d8efa564e8f853ccc3e1",
+      "raw_len": 44
+    },
+    "sha256-cebd5426cc0f40f8c69f752e496b336f1571409c50ad605241450d2f981e8138": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        5,
+        0,
+        2,
+        4,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 5, 0, 2, 4, 6",
+      "raw_sha256": "a2ab5f15f6f29e6c8879b198f7be0d96dc859d8a68d3269ec9c56384fc9b1361",
+      "raw_len": 44
+    },
+    "sha256-adfcc435ff14e5c77ee74d6ca2b53e09068cb0e2d652b7934e431520c9af4792": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        3,
+        5,
+        2,
+        4,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 3, 5, 2, 4, 6",
+      "raw_sha256": "a44b0a218a6ca29ca06f8b7e8ac0f2202146adf4ca63d4fa29229b3aba602d7c",
+      "raw_len": 44
+    },
+    "sha256-e632a4c852cc50719134fd3e48646f36f0e77535600394571f93ad4ab34b2a21": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 3, 2, 4",
+      "raw_sha256": "20fb71e20f525fc2305f87c3adece6a595ff2cddc823176115b82a2ad346ea80",
+      "raw_len": 38
+    },
+    "sha256-c4472e45bd37d37e4d45ca08a042e9db1dfe15f9cabeb4b7036a0bacd5c5b65e": {
+      "top": 6,
+      "ranking": [
+        6,
+        8,
+        4,
+        1,
+        2,
+        7,
+        9,
+        5,
+        0,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 8, 4, 1, 2, 7, 9, 5, 0, 3",
+      "raw_sha256": "f01bffb5a97bb69c847dc071f943d0e7d14d396e99848b638b6a680f3cf754af",
+      "raw_len": 53
+    },
+    "sha256-68eec05cda173370d7b25f902e8db8719934f9044d5819a5b69ec404164ce887": {
+      "top": 4,
+      "ranking": [
+        4,
+        6,
+        2,
+        0,
+        7,
+        3,
+        5,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 6, 2, 0, 7, 3, 5, 1",
+      "raw_sha256": "cbbc55bf362bb80c6a59a0793ad25f0ad8041f6fdbf43221e9a227fb164676d4",
+      "raw_len": 47
+    },
+    "sha256-9180b7e5e7583747c9426a751a2cd1e07a527071a65c976880d29ffbd455f3d3": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        5,
+        0,
+        2,
+        4,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 5, 0, 2, 4, 6",
+      "raw_sha256": "a2ab5f15f6f29e6c8879b198f7be0d96dc859d8a68d3269ec9c56384fc9b1361",
+      "raw_len": 44
+    },
+    "sha256-1275bcaa244265068a12278ee0c6923848312843201436dfc142f3ce641088aa": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        7,
+        9,
+        1,
+        0,
+        4,
+        2,
+        6,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 7, 9, 1, 0, 4, 2, 6, 8",
+      "raw_sha256": "7944dc43ed0e1c44175ce2f0e8ef129a4fa23379b6eebdc41fd99844cd975ccf",
+      "raw_len": 53
+    },
+    "sha256-f75d958eb5dc2631d6c31f54d0d21febaf9f86d2ad3d3fe8ae0fd0d104969c30": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        7,
+        9,
+        1,
+        0,
+        4,
+        6,
+        8,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 7, 9, 1, 0, 4, 6, 8, 2",
+      "raw_sha256": "4a6bfbfaee09dbda915b0e9570fb5a41027fe5cb00e02e4bb071fc1bca62a5ff",
+      "raw_len": 53
+    },
+    "sha256-9f9ac6e8ea80fb3addaa245038350522c0c15661482574d22f95a1679137623e": {
+      "top": 7,
+      "ranking": [
+        7,
+        9,
+        1,
+        3,
+        5,
+        0,
+        8,
+        4,
+        2,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 9, 1, 3, 5, 0, 8, 4, 2, 6",
+      "raw_sha256": "c764871dd883a62ac83f6123836aad95971ca23f89bb854c8885fc8283fbbb88",
+      "raw_len": 53
+    },
+    "sha256-75fb58030c89bf5fdd174eafca222b29bfd032ac75859ff575e7aae3090420ad": {
+      "top": 8,
+      "ranking": [
+        8,
+        7,
+        5,
+        4,
+        2,
+        1,
+        0,
+        9,
+        6,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 8\nRANKING: 8, 7, 5, 4, 2, 1, 0, 9, 6, 3",
+      "raw_sha256": "662150370db077adc12a74c0ba1e6dd8cf08be98f90b517f974646e35fee0b34",
+      "raw_len": 53
+    },
+    "sha256-a1cada1b70857c5722570fbf834c46fd893a8f9e2fc0298505803f71805f94ec": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        5,
+        8,
+        2,
+        7,
+        9,
+        6,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 5, 8, 2, 7, 9, 6, 1, 0",
+      "raw_sha256": "33cd63d7919123f88ee3c0d31e5f890f0e5c4fc0b3aadadab0255021c0bb72cc",
+      "raw_len": 53
+    },
+    "sha256-7655b148e33554c1314f9e29461b3de6bb2fad7ee7267feb16622a54eeb02a54": {
+      "top": 5,
+      "ranking": [
+        5,
+        3,
+        1,
+        6,
+        4,
+        2,
+        7,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 3, 1, 6, 4, 2, 7, 0",
+      "raw_sha256": "f1de52339232e5331e0fe46f9ca043c2a06b30e39d7d9c982e3052f4c4105871",
+      "raw_len": 47
+    },
+    "sha256-c59bf90df19f0d9eb5f546bd79c6e65915353d71ae70b312535fc808aad5a9fd": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        9,
+        7,
+        6,
+        1,
+        4,
+        2,
+        8,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 9, 7, 6, 1, 4, 2, 8, 0",
+      "raw_sha256": "b41c70ccf837f8f3e7421261698e5aecd6a297ca3e8fc68a9c4dfaad68ac0b4d",
+      "raw_len": 53
+    },
+    "sha256-ff11c8b3e1e5187d9c81feba036c3b3e473558d930456e148a10743fd6f33b62": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        4,
+        1,
+        9,
+        3,
+        6,
+        8,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 4, 1, 9, 3, 6, 8, 2, 0",
+      "raw_sha256": "98fadfb77afd60fa2415bf7db871c6ade690710c2b9ddc0446e447987447af12",
+      "raw_len": 53
+    },
+    "sha256-8947760b3a7d8a5babb5a6660c903b579588cb6a5304b8c7b45ebf0339f9bed3": {
+      "top": 7,
+      "ranking": [
+        7,
+        9,
+        0,
+        1,
+        3,
+        5,
+        2,
+        8,
+        6,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 9, 0, 1, 3, 5, 2, 8, 6, 4",
+      "raw_sha256": "aca4babd95c99820bb8615a4b798f0d6cce2ec5cc27a2482b52563735da0f9c6",
+      "raw_len": 53
+    },
+    "sha256-818c493fb0d9f260a7acd0e564d9af91c24af9c94ae128e93cec41d49b398dda": {
+      "top": 4,
+      "ranking": [
+        4,
+        6,
+        8,
+        3,
+        1,
+        0,
+        5,
+        7,
+        9,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 6, 8, 3, 1, 0, 5, 7, 9, 2",
+      "raw_sha256": "619d093fecd5f2e20a72f060fd8966954ad915b26156b42c2153f346e105870a",
+      "raw_len": 53
+    },
+    "sha256-8b46ed760af28d4edfed1cb6d17edbd9c453267def2d4e835a966090c161cb3c": {
+      "top": 9,
+      "ranking": [
+        9,
+        7,
+        1,
+        3,
+        5,
+        2,
+        8,
+        6,
+        4,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 9\nRANKING: 9, 7, 1, 3, 5, 2, 8, 6, 4, 0",
+      "raw_sha256": "ff700fdb26c595531507b9b9f75483fbf55215bf368cba341b2a595fe96713d7",
+      "raw_len": 53
+    },
+    "sha256-3b59626c8df146d44865f5349485d0d8d058cff2dc8bf14342d69f13ceec7232": {
+      "top": 8,
+      "ranking": [
+        8,
+        9,
+        0,
+        1,
+        5,
+        7,
+        3,
+        6,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 8\nRANKING: 8, 9, 0, 1, 5, 7, 3, 6, 2, 4",
+      "raw_sha256": "cab41cd3fd24dd8064e017c6823c7029233e89b8f3273ddcccb2a20048b3bf7c",
+      "raw_len": 53
+    },
+    "sha256-860d6ddcc6ad0faa3659212ca556a059ad8c2fcf6006290040a66a22c1e15778": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        1,
+        5,
+        2,
+        0,
+        7,
+        9,
+        6,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 1, 5, 2, 0, 7, 9, 6, 8",
+      "raw_sha256": "6bf6561edc5b5eb6f5a4bb7c947cea7524a829cc42b6484e1482895a235381c2",
+      "raw_len": 53
+    },
+    "sha256-e23c03f9da28b0193ef3ddb6a9f459f13abb632547a60b994b2db7e07991b9fb": {
+      "top": 2,
+      "ranking": [
+        2,
+        4,
+        5,
+        3,
+        6,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 4, 5, 3, 6, 1, 0",
+      "raw_sha256": "f2a7397cd4c46d607805a4292e56bc01d5ca83dff63c9577a812b694ae6a6646",
+      "raw_len": 44
+    },
+    "sha256-21b5ca036915aacdd39fb410daadab9f825afecf09140f31bcb9d2641fe44575": {
+      "top": 7,
+      "ranking": [
+        7,
+        8,
+        6,
+        9,
+        4,
+        2,
+        5,
+        3,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 8, 6, 9, 4, 2, 5, 3, 1, 0",
+      "raw_sha256": "d668d2e8c09f4ab1122d76829faee7ec307be4c6e5b477f4e01026b4a51dd63c",
+      "raw_len": 53
+    },
+    "sha256-744be662178c5d9159ee439cac010781759674a4dc8be2c8c2cfbc17f41778bd": {
+      "top": 0,
+      "ranking": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 1, 2, 3, 4, 5",
+      "raw_sha256": "4fbb9c6defd14a6262b733284041a2e787da7431bd2d183464c728ee59040aad",
+      "raw_len": 41
+    },
+    "sha256-f30a1985865fe5ab209eaf48939590c08560a8f7723a4381b729eb5dca0f0ed1": {
+      "top": 4,
+      "ranking": [
+        4,
+        6,
+        8,
+        2,
+        0,
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 6, 8, 2, 0, 1, 3, 5, 7, 9",
+      "raw_sha256": "0f61ab48164ad6c06f30a54afdf8064f877bcf7f0914c376f2af377af3608599",
+      "raw_len": 53
+    },
+    "sha256-cc086d0247f2b7fdf7db6007e5fc766315489e3b56e0cdfff7e774e94cb3a18a": {
+      "top": 0,
+      "ranking": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        2,
+        5,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 1, 3, 4, 6, 7, 9, 2, 5, 8",
+      "raw_sha256": "bbf5ce2cd95377d1f7d4580286071e046696fd266708098bb5429607e38ddb5b",
+      "raw_len": 53
+    },
+    "sha256-b9d72563fbb25078eefeb8a8fc3a6b075394e0dbcce740a0e21d7e36cb0b98c9": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        0,
+        1,
+        6,
+        8,
+        9,
+        5,
+        7,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 0, 1, 6, 8, 9, 5, 7, 2",
+      "raw_sha256": "f479231feebd7bf184adadba93dd5d76257f648b90e062fcbe603b0fc17c4682",
+      "raw_len": 53
+    },
+    "sha256-d03af0eeb47539f7ba9d0487d22378d6558124340e153aab08929916e6923ca2": {
+      "top": 5,
+      "ranking": [
+        5,
+        3,
+        9,
+        0,
+        7,
+        8,
+        4,
+        6,
+        1,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 3, 9, 0, 7, 8, 4, 6, 1, 2",
+      "raw_sha256": "99ebc43547073d94d709caf9de961ae6bde4ae1f66ce4791d7477861f1c1c21d",
+      "raw_len": 53
+    },
+    "sha256-ddd57d5eb78c6ff1817519d7ce74d7165401783a7a1a8b85ef056c64aaf7d8ef": {
+      "top": 3,
+      "ranking": [
+        3,
+        5,
+        9,
+        1,
+        7,
+        2,
+        4,
+        6,
+        8,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 5, 9, 1, 7, 2, 4, 6, 8, 0",
+      "raw_sha256": "0a511c5df94216afe565ab352a163b744557f75702202f8083aca3c1c71c7d03",
+      "raw_len": 53
+    },
+    "sha256-075201a887684095a0d8b33efec7ac4540ddec44b2b644cd8abc843b2a894e0e": {
+      "top": 0,
+      "ranking": [
+        0,
+        4,
+        2,
+        5,
+        1,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 4, 2, 5, 1, 3",
+      "raw_sha256": "bb79c84d7b3f12592141e018bebd3616481e7103bd4d5e95957e3832bc8a2f69",
+      "raw_len": 41
+    },
+    "sha256-6e954c9882d491916555090ccdf816720dd6d42c3479cf098cdc916301589ca3": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        7,
+        5,
+        1,
+        2,
+        0,
+        8,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 7, 5, 1, 2, 0, 8, 6",
+      "raw_sha256": "38f1f06ffafa91204e2554b0c375114847dcfdaddcb36125ed00b834e92840b3",
+      "raw_len": 50
+    },
+    "sha256-72abb325f846c3bc92242cd38693f2015bc1675ce1922e25a5708f581d9067e8": {
+      "top": 4,
+      "ranking": [
+        4,
+        6,
+        2,
+        7,
+        3,
+        0,
+        5,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 6, 2, 7, 3, 0, 5, 1",
+      "raw_sha256": "8eb35b0130b6d11027cd53e70b797e40645d6527f98c8ef6b951326017aeb48d",
+      "raw_len": 47
+    },
+    "sha256-05c5bbd595c9df1df4033cf7c722402bdf486c5866a92cafa24c75ebc34fa347": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        0,
+        1,
+        5,
+        2,
+        7,
+        9,
+        6,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 0, 1, 5, 2, 7, 9, 6, 8",
+      "raw_sha256": "f4fb8f4e4bc69f6fffa053a33d5b8ada7b025bb06d34d4a12a64084f4d168ba0",
+      "raw_len": 53
+    },
+    "sha256-2134417d2d2c166e1dd9acd8b7839ff71b493c3ab6bf42eda289be4b908d018f": {
+      "top": 7,
+      "ranking": [
+        7,
+        8,
+        2,
+        6,
+        5,
+        4,
+        3,
+        1,
+        9,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 8, 2, 6, 5, 4, 3, 1, 9, 0",
+      "raw_sha256": "02cda22ec0b7765f7e3c89a145db1b572755ed9f5137809d694b77af0e0d36b2",
+      "raw_len": 53
+    },
+    "sha256-264d7bec0ce9498f4e92d2dad45dcc2e2f45a4564c5bb2441f6c52f5eafd81f1": {
+      "top": 3,
+      "ranking": [
+        3,
+        6,
+        4,
+        8,
+        7,
+        9,
+        5,
+        2,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 6, 4, 8, 7, 9, 5, 2, 1, 0",
+      "raw_sha256": "454e32fff0c6df54eda47773223992913029661eb13579225163052541a0cc3e",
+      "raw_len": 53
+    },
+    "sha256-bf1d9d95fe99991ee459f8588edaa46d1fd36b5e5048149ca37a8b7e24ab29f9": {
+      "top": 2,
+      "ranking": [
+        2,
+        0,
+        4,
+        6,
+        1,
+        3,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 0, 4, 6, 1, 3, 5",
+      "raw_sha256": "08746fdfceb8a1fc901f3ca77f399c7a49ea820b2bd83c36599d7497f7be319b",
+      "raw_len": 44
+    },
+    "sha256-1080c1a7f79b2e4231cab89e6ec4615c0d807ce66247106b27799cc71ea60b9f": {
+      "top": 4,
+      "ranking": [
+        4,
+        2,
+        1,
+        6,
+        3,
+        0,
+        5,
+        7
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 2, 1, 6, 3, 0, 5, 7",
+      "raw_sha256": "d2d5d7e0f226481884a8bc668c130823e32bdc52ad8ccd2bee82d0170621136a",
+      "raw_len": 47
+    },
+    "sha256-37482e1a0fc83f7343646e3435c4c46e4a0376df345158c401ce1955519e9a27": {
+      "top": 6,
+      "ranking": [
+        6,
+        5,
+        8,
+        1,
+        7,
+        3,
+        9,
+        4,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 5, 8, 1, 7, 3, 9, 4, 2, 0",
+      "raw_sha256": "3ec8f1bd8f78b8d249c628ae7f25c86e848dd91c972c9c6acbf6b66a707c97e5",
+      "raw_len": 53
+    },
+    "sha256-e0352c664354845dde90cb2d452acd8e4964b38b356aa3e874bbc4529bd4c113": {
+      "top": 0,
+      "ranking": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        2,
+        8,
+        5,
+        7,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 1, 3, 4, 6, 2, 8, 5, 7, 9",
+      "raw_sha256": "b4c503ad5867272408a4b28cfa555cc1e46de0dde42a1e8fb87f97a453f76378",
+      "raw_len": 53
+    },
+    "sha256-d86676ee2d36d2b024d777fb36395b298ef6cb13f945d0a48df0de4564d47ef0": {
+      "top": 4,
+      "ranking": [
+        4,
+        3,
+        6,
+        7,
+        9,
+        8,
+        5,
+        1,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 3, 6, 7, 9, 8, 5, 1, 2, 0",
+      "raw_sha256": "9b52f8ba88f97e1b681d08f170189ed8f6abd27d19acd5185c1c36c482404bb0",
+      "raw_len": 53
+    },
+    "sha256-6ef1b3bf97fe32fc51f10a18474e4f3399fe36c21563cd132205cb73da28d949": {
+      "top": 4,
+      "ranking": [
+        4,
+        1,
+        3,
+        8,
+        7,
+        6,
+        5,
+        2,
+        9,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 1, 3, 8, 7, 6, 5, 2, 9, 0",
+      "raw_sha256": "bd778662f31ee558dca7ca8bab38018d7b1371bc4ccbed574c9e84d709f4315f",
+      "raw_len": 53
+    },
+    "sha256-63df8d368a452c45b56a270d11046933e604aecd79ff08e3a59eac65ac267e78": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        1,
+        9,
+        3,
+        0,
+        8,
+        6,
+        4,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 1, 9, 3, 0, 8, 6, 4, 2",
+      "raw_sha256": "dd1129abf5708564e64f869990862b898b01f08b57b6353ae9dfa1760727dec0",
+      "raw_len": 53
+    },
+    "sha256-9e76bf43cd9a846f12ee092295a8e1603993e5e479092381f3e18911d76abe58": {
+      "top": 2,
+      "ranking": [
+        2,
+        3,
+        4,
+        6,
+        1,
+        0,
+        5,
+        7
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 3, 4, 6, 1, 0, 5, 7",
+      "raw_sha256": "bcb70c4a4cf4ea919b20b55c6b2f08e6e2720d176b72e2c1afe5df5242784c8a",
+      "raw_len": 47
+    },
+    "sha256-985304df0b4a65f05d2bba05f3b2a41d848f96c7f78d653ac223208472e1a067": {
+      "top": 3,
+      "ranking": [
+        3,
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        2,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 0, 4, 5, 6, 7, 8, 9, 2, 1",
+      "raw_sha256": "3eb863adf33688fbd48187d8fcce496fb1d4fc045fcaeffadbcb786f40aa4620",
+      "raw_len": 53
+    },
+    "sha256-540a180baf7d98a991ba2a0487cf4b3a38754be731a9caa94cf2c9bc678e7ea9": {
+      "top": 2,
+      "ranking": [
+        2,
+        3,
+        4,
+        1,
+        5,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 3, 4, 1, 5, 0",
+      "raw_sha256": "467dc433a66abb1617fe4d97d9ad56ee9ea80f07e3a84be3f99a84b950bc6162",
+      "raw_len": 41
+    },
+    "sha256-27c6768bc1039bfd280bfffdedde71ccf4775d9e6cb0ad6a6360d76ec0559c85": {
+      "top": 2,
+      "ranking": [
+        2,
+        1,
+        0,
+        4,
+        6,
+        3,
+        5,
+        7,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 1, 0, 4, 6, 3, 5, 7, 8",
+      "raw_sha256": "6e716eb77dc77a3cb5b61075f9214cf4dd242bdafe854811a9bbeb082226a9b1",
+      "raw_len": 50
+    },
+    "sha256-ce03d3911841d68e500860d981669d89e8a2c113d6ba60757cc2b35c6940f3ed": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        4,
+        3,
+        0,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 4, 3, 0, 5",
+      "raw_sha256": "900645e111d307b990b6f0dab1f0a840362e83599750f0b788201e99898b7cfa",
+      "raw_len": 41
+    },
+    "sha256-dbbd84505ded6b60d0f8fa26cbcea34f4eb4962ba6615442a182bb7049a39e4e": {
+      "top": 1,
+      "ranking": [
+        1,
+        5,
+        0,
+        4,
+        3,
+        6,
+        8,
+        2,
+        7,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 5, 0, 4, 3, 6, 8, 2, 7, 9",
+      "raw_sha256": "b4ae5921a3086643d89a339436e02ed673d7e035537cfe54f92014b6880464f1",
+      "raw_len": 53
+    },
+    "sha256-02f0c1e20092926db4500abe90a5b9d5693b24a36ed7ac5e725d314e93a9a4b3": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 2, 3, 4, 5",
+      "raw_sha256": "69892bb3dd2462f68000412f50dd354364dcbdb38e13e19a24d9924ff93d50eb",
+      "raw_len": 41
+    },
+    "sha256-d1cc1e45a79998401c3f42379c3508a7525d641a494c2b6eb30f096217081efc": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        7,
+        5,
+        0,
+        4,
+        6,
+        2,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 7, 5, 0, 4, 6, 2, 8",
+      "raw_sha256": "409824739f6cfe97582e786edc4db2e0ba8513fc00813e5763e3ff0b9e7b8078",
+      "raw_len": 50
+    },
+    "sha256-7731f8864f50f7f20904059da64b4fe28e9e623b8364a62ea9f7430b8bdb8312": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        0,
+        5,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 0, 5, 2, 4",
+      "raw_sha256": "0da2502a9f26d6c17ee69c2e4e974d73818fda0c690252801c4a31bc3d2edaad",
+      "raw_len": 41
+    },
+    "sha256-80a911d9b96898a398c01b5d23cdfb584a077fb8ccef063f7c2c0d67db9df77c": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        3,
+        0,
+        4,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 3, 0, 4, 5",
+      "raw_sha256": "756bea145d4411c65b063b3611cac780cb6d20c76f60ef56527ce02545fe86c9",
+      "raw_len": 41
+    },
+    "sha256-195c1f94f9f933e949347c7fcd2cd642a55d5fe7ef8b6fe5e8737ba223e769c0": {
+      "top": 6,
+      "ranking": [
+        6,
+        9,
+        5,
+        1,
+        8,
+        7,
+        4,
+        3,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 9, 5, 1, 8, 7, 4, 3, 2, 0",
+      "raw_sha256": "70917928834974770cc563156b4c083bcd4ff01943fd82b2dc581360ba277d0a",
+      "raw_len": 53
+    },
+    "sha256-c644de3ce5b2879bfd6e3973617f1bf9b408c6c5abadf7667b587ce1b6e367e5": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        4,
+        0,
+        3,
+        5,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 4, 0, 3, 5, 6",
+      "raw_sha256": "6231439cf871072cf30557fbc3553a2c8820ee89bdc3b761cfc5eec46bc6071e",
+      "raw_len": 44
+    },
+    "sha256-79015e67cd9c00b87b3a8fb9675646d64ee228634500ae5ba6df47f169c4f7ff": {
+      "top": 5,
+      "ranking": [
+        5,
+        6,
+        3,
+        7,
+        8,
+        9,
+        0,
+        4,
+        2,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 6, 3, 7, 8, 9, 0, 4, 2, 1",
+      "raw_sha256": "2114bc7f6a282565937c70850bebe1cc6b7019722651597cdead3f1e9ac57464",
+      "raw_len": 53
+    },
+    "sha256-406909873e0f3d89246ec5ed105280a665c646905d805b6035b4c440b610f2f3": {
+      "top": 9,
+      "ranking": [
+        9,
+        7,
+        3,
+        5,
+        0,
+        2,
+        8,
+        6,
+        4,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 9\nRANKING: 9, 7, 3, 5, 0, 2, 8, 6, 4, 1",
+      "raw_sha256": "0c61918d25e724ee0aa078cb7e2add95ff065b5c1a5941d503bf4b57bade56bf",
+      "raw_len": 53
+    },
+    "sha256-0b310ddca493beb0d14f57cb3bf01be723074dc4a5571a7fbed1c9919a825a4c": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 3, 2, 4",
+      "raw_sha256": "20fb71e20f525fc2305f87c3adece6a595ff2cddc823176115b82a2ad346ea80",
+      "raw_len": 38
+    },
+    "sha256-97540fae779ebe05981e753c3f1f2160effa05c127b257df61b03a14cf9543f7": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        5,
+        2,
+        4,
+        0,
+        6,
+        7,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 5, 2, 4, 0, 6, 7, 8",
+      "raw_sha256": "30e83b8bba64a03c18ad4302f3c635abc087d3413f5fbf5d64f6f93d612f9230",
+      "raw_len": 50
+    },
+    "sha256-31f3fb2331512e01db28fcc0cedc6392608d8c548af2dcd07d7cfc30ae2e0659": {
+      "top": 4,
+      "ranking": [
+        4,
+        0,
+        2,
+        6,
+        8,
+        3,
+        5,
+        7,
+        9,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 0, 2, 6, 8, 3, 5, 7, 9, 1",
+      "raw_sha256": "db03e31cc4f1128bbc2e5e366f2ffaac8ada56f54bf3961cf139e4bfbd614a24",
+      "raw_len": 53
+    },
+    "sha256-39e018d7b33a19d577a74b24b8897031ff0899342078ff9f70290795c0a5bc83": {
+      "top": 1,
+      "ranking": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 0, 3, 2, 4",
+      "raw_sha256": "20fb71e20f525fc2305f87c3adece6a595ff2cddc823176115b82a2ad346ea80",
+      "raw_len": 38
+    },
+    "sha256-377529b3778057fc5d9262db5a079b4785d586c140868aced2c1aaff73181ff0": {
+      "top": 5,
+      "ranking": [
+        5,
+        1,
+        6,
+        2,
+        4,
+        3,
+        7,
+        8,
+        0,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 1, 6, 2, 4, 3, 7, 8, 0, 9",
+      "raw_sha256": "5a6b0c41d0d8d90a0214bcfa2f88dbd84063a98b3c2f458f9fa61c04052a4b1a",
+      "raw_len": 53
+    },
+    "sha256-b451544500d0ea0f89ad925a79d4f42e4673a4b53ac0fe5f97d78483ada63ff6": {
+      "top": 4,
+      "ranking": [
+        4,
+        5,
+        7,
+        8,
+        1,
+        3,
+        0,
+        2,
+        6,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 5, 7, 8, 1, 3, 0, 2, 6, 9",
+      "raw_sha256": "aa6aa7025470681db158c4e7e1d9501834d532698ab697db37a1ccaf74089f11",
+      "raw_len": 53
+    },
+    "sha256-c32942b09d993386f198bc0d443676ddba579d3a9ba0266aadb7a51df4f8310f": {
+      "top": 0,
+      "ranking": [
+        0,
+        4,
+        2,
+        5,
+        1,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 4, 2, 5, 1, 3",
+      "raw_sha256": "bb79c84d7b3f12592141e018bebd3616481e7103bd4d5e95957e3832bc8a2f69",
+      "raw_len": 41
+    },
+    "sha256-1ad88ace691e6f0c4c27de9703c179a96cd8c70513b5010c88f42220d51c155e": {
+      "top": 8,
+      "ranking": [
+        8,
+        4,
+        6,
+        2,
+        9,
+        5,
+        7,
+        0,
+        3,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 8\nRANKING: 8, 4, 6, 2, 9, 5, 7, 0, 3, 1",
+      "raw_sha256": "5fb6331e883cbe3d02088ff54771e887d5999e5fe26ce10d4f8fe323f89c6cb4",
+      "raw_len": 53
+    },
+    "sha256-5eb7ac591a722bf1bef0292d44bec7d18d558df6dd9b42122b0dc2835be642c1": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        4,
+        5,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 4, 5, 2, 0",
+      "raw_sha256": "cc5a7e13bd5f4981e6b9e154904c1698b6ef9002c8a92e9d93c62794a1904416",
+      "raw_len": 41
+    },
+    "sha256-fff9252498646126817e479bb5535f61b5353f799f42ecd264514dced4130b86": {
+      "top": 0,
+      "ranking": [
+        0,
+        3,
+        5,
+        7,
+        1,
+        4,
+        6,
+        2,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 3, 5, 7, 1, 4, 6, 2, 8",
+      "raw_sha256": "f4903edec07249d1cdf861ebf47089868932ce5a9a3af58a0b15032baad73341",
+      "raw_len": 50
+    },
+    "sha256-036a8faa0d2127603bbc10819309360d61869d0f8108a17aac8e3c6bdfabc468": {
+      "top": 6,
+      "ranking": [
+        6,
+        7,
+        8,
+        9,
+        5,
+        4,
+        0,
+        3,
+        2,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 7, 8, 9, 5, 4, 0, 3, 2, 1",
+      "raw_sha256": "f1808a4e6789f4da0a0bcaa144bea35c836c90ecf42ba6854023576cee7bf49d",
+      "raw_len": 53
+    },
+    "sha256-40f3b1bf4e8c3b5eebd990a0318ffa7085d9a405b9c857885c7d3a78b6925181": {
+      "top": 5,
+      "ranking": [
+        5,
+        6,
+        7,
+        3,
+        4,
+        2,
+        0,
+        1,
+        9,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 6, 7, 3, 4, 2, 0, 1, 9, 8",
+      "raw_sha256": "b191bdf82b218022af07d4b257cdd10edd14854d128645f5ace5028ccc3174a0",
+      "raw_len": 53
+    },
+    "sha256-a381e3a5573fbc8d558d7af6f383b1f2877d9d348fbde7f1c16eecead8cda31d": {
+      "top": 6,
+      "ranking": [
+        6,
+        8,
+        0,
+        2,
+        4,
+        7,
+        9,
+        1,
+        3,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 8, 0, 2, 4, 7, 9, 1, 3, 5",
+      "raw_sha256": "9523836df01c44afa54f3f88713a12c0f3dcc48e81294b879fda514400d639a7",
+      "raw_len": 53
+    },
+    "sha256-150bbd0987be9c73cc5bdabc7e930e089abb20d5adb84dbeee2357fe5861d2ed": {
+      "top": 2,
+      "ranking": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        0,
+        1,
+        6,
+        8,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 4, 5, 7, 9, 0, 1, 6, 8, 3",
+      "raw_sha256": "e589f0fa21f8c7bfb41ccbbe085b93dd9e06531b997ca7f5bb7bddcead12d667",
+      "raw_len": 53
+    },
+    "sha256-6967f8db93f279f3f35085836ad4778ef05774d9cfd4a857823b944a6948948a": {
+      "top": 1,
+      "ranking": [
+        1,
+        4,
+        2,
+        3,
+        0,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 4, 2, 3, 0, 5",
+      "raw_sha256": "5f73091422c7eb17bb7fecc3385b14c5b4fde54f7252334a8611a4d0efc1636a",
+      "raw_len": 41
+    },
+    "sha256-b4c594aa76a6035c12c371eaedd11c7ce29cf5999c0910583f1cdf685331f405": {
+      "top": 5,
+      "ranking": [
+        5,
+        6,
+        9,
+        7,
+        3,
+        1,
+        0,
+        4,
+        2,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 6, 9, 7, 3, 1, 0, 4, 2, 8",
+      "raw_sha256": "48dade398c189122079c2c37716cdf14cca29d4573bebe594854c31a08c5f6de",
+      "raw_len": 53
+    },
+    "sha256-c894cc257199fd92830a8865da80c3675b80feafee2b79543fddb96993102b39": {
+      "top": 5,
+      "ranking": [
+        5,
+        1,
+        3,
+        4,
+        6,
+        0,
+        7,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 1, 3, 4, 6, 0, 7, 2",
+      "raw_sha256": "86aa72a8f6419bd22167dc4f4aadd78e881a19811f7d833a2c85138e966086a8",
+      "raw_len": 47
+    },
+    "sha256-e42fbd10c3e0bca4cd87a404a9627e60fb7fb5995ae651f370de7a25a5b47083": {
+      "top": 3,
+      "ranking": [
+        3,
+        4,
+        5,
+        1,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 4, 5, 1, 2, 0",
+      "raw_sha256": "b0f67dc42b10f6f43294bfb82e37bd4f79e53eb4a13d9e9384565d9b2acb286b",
+      "raw_len": 41
+    },
+    "sha256-edc65457ef9518102339d6425de43ab5261dd49d9c63bfb03c85694d626309f6": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        9,
+        3,
+        1,
+        0,
+        6,
+        8,
+        4,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 9, 3, 1, 0, 6, 8, 4, 2",
+      "raw_sha256": "4bf8e2e405d8fddc6a112e278ea2c9e1419a99f99c93d56af1e2d13f2cf5fbcc",
+      "raw_len": 53
+    },
+    "sha256-c821315dc26c76f36d17ced9366034b8bf91d4ab329c9dca8a86198c7eba2acf": {
+      "top": 0,
+      "ranking": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 2, 1, 3, 4",
+      "raw_sha256": "3a3c0d90e894d6d938e4a0d8d4003f03a7b29375baa3be30155a2038c08fb317",
+      "raw_len": 38
+    },
+    "sha256-ce290fd935f599c40873bfcbd2b4d865cc7db8820377b43b45170bd6fdf37451": {
+      "top": 4,
+      "ranking": [
+        4,
+        5,
+        6,
+        1,
+        3,
+        8,
+        7,
+        2,
+        9,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 5, 6, 1, 3, 8, 7, 2, 9, 0",
+      "raw_sha256": "14e03472532dddb123aca11381b9810274150fe596d7b7ba276363eb3b6da0cd",
+      "raw_len": 53
+    },
+    "sha256-821f3766a38bfc443358a76cc3d273edeb4d24ff1d301c61641eb23bfa7d10c9": {
+      "top": 0,
+      "ranking": [
+        0,
+        2,
+        4,
+        5,
+        1,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 2, 4, 5, 1, 3",
+      "raw_sha256": "9092e3bed5cf1e3150cfbe07fb30edec32cd4607363866876af84319732df6a0",
+      "raw_len": 41
+    },
+    "sha256-b11c19785d58812d551e63b153cf69f47c7a65f0388a288cbd2e470d5eb390f2": {
+      "top": 1,
+      "ranking": [
+        1,
+        4,
+        2,
+        3,
+        7,
+        8,
+        6,
+        0,
+        9,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 4, 2, 3, 7, 8, 6, 0, 9, 5",
+      "raw_sha256": "9bd0ae78df72ba92dd438e17143f14d07dbef69f6fb564345973ff843f7e738f",
+      "raw_len": 53
+    },
+    "sha256-9fff75678f6c480d87823a4ef61936f81433b218f4722264cf126e09d77be63a": {
+      "top": 7,
+      "ranking": [
+        7,
+        5,
+        1,
+        9,
+        3,
+        0,
+        8,
+        6,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 5, 1, 9, 3, 0, 8, 6, 2, 4",
+      "raw_sha256": "c4b0595ed5ec7eafe69161bc7a86bda212b36ca347082ee4a258a807b26520b1",
+      "raw_len": 53
+    },
+    "sha256-1c1fbe95b9ff20e885ccdd9cb67da6686e143ed8dc6996909f0f675a67541adc": {
+      "top": 2,
+      "ranking": [
+        2,
+        3,
+        5,
+        1,
+        4,
+        0,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 3, 5, 1, 4, 0, 6",
+      "raw_sha256": "47c83d8ba7c62851a829f8415d70e725216cef1284f9db3813120248cc42cfa5",
+      "raw_len": 44
+    },
+    "sha256-2d2106ebbe28afd1fabb4f0250ebe4654cf18fc315b6b8cdb72ab02dd7a84d98": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        4,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 3, 0, 5, 4, 6",
+      "raw_sha256": "31b192f2bdc107c14e40c579f9a2d983a4942e7c32ff2a0e38b5981568533ec3",
+      "raw_len": 44
+    },
+    "sha256-41f1da58c218daf7cdcecad20c1c952b9b0429f0474fd60816ac40a6bbce6d51": {
+      "top": 3,
+      "ranking": [
+        3,
+        1,
+        0,
+        4,
+        5,
+        2,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 1, 0, 4, 5, 2, 6",
+      "raw_sha256": "6bc0f62160587869c38b320943c4d1e70b5235cdfd07baa29778ff377e3e6723",
+      "raw_len": 44
+    },
+    "sha256-588c7ae7c07b89d690a795a4900f8172531a8cebe787f38bf86fe8d26e476607": {
+      "top": 8,
+      "ranking": [
+        8,
+        6,
+        7,
+        4,
+        9,
+        5,
+        1,
+        2,
+        3,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 8\nRANKING: 8, 6, 7, 4, 9, 5, 1, 2, 3, 0",
+      "raw_sha256": "e12e3faa45379113c2521c0246a97b3ec6be3f4104d39d62d07c1070da24b989",
+      "raw_len": 53
+    },
+    "sha256-eb9d437c360d9fde50de8f3b23ee32a8ec80804e68b98d0fc586615ae877a18c": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        5,
+        4,
+        6,
+        3,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 5, 4, 6, 3, 0",
+      "raw_sha256": "eb3282cbec81e0de269c390ce5be71418718c0bacfb606e8e8ee04091deec336",
+      "raw_len": 44
+    },
+    "sha256-b776420667bdd1c5b446a8b3ecbbaa90603f9e45dbb9306e162407da40c50cf2": {
+      "top": 6,
+      "ranking": [
+        6,
+        8,
+        0,
+        4,
+        7,
+        2,
+        9,
+        1,
+        5,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 8, 0, 4, 7, 2, 9, 1, 5, 3",
+      "raw_sha256": "2759deb2d5e594c0c2af0a96100b8b2e3905d9d68197786483e9ae5b51c21e72",
+      "raw_len": 53
+    },
+    "sha256-2ae7fa25b413d1c5bc8d4ee1ab6bc4c8d1fe7300e4abf0a2982897c9cf8c5e89": {
+      "top": 6,
+      "ranking": [
+        6,
+        3,
+        5,
+        7,
+        1,
+        8,
+        9,
+        4,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 3, 5, 7, 1, 8, 9, 4, 2, 0",
+      "raw_sha256": "9fbb0aff3eb9e4ce65cec1c2d8bbdc426ab4ebc12068aa70d61500445d3279f9",
+      "raw_len": 53
+    },
+    "sha256-e9d831f5216398308d9ba543c2012bd289528aa86e0cc963589ce26b1a1797ee": {
+      "top": 3,
+      "ranking": [
+        3,
+        1,
+        5,
+        6,
+        7,
+        4,
+        0,
+        2,
+        9,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 1, 5, 6, 7, 4, 0, 2, 9, 8",
+      "raw_sha256": "3d06b8101b4519d723cd02faf5f670bd876a11d8c95f01e117f95485f39e004f",
+      "raw_len": 53
+    },
+    "sha256-d2d1d902bd15b701f639e15ae05582f9dcd84ce8df9e9aaadb26299b759328ae": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        1,
+        9,
+        3,
+        0,
+        6,
+        8,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 1, 9, 3, 0, 6, 8, 2, 4",
+      "raw_sha256": "0a7c11e87c9acb1f2f18fdddfc16c9dfe5a0e88c3a33a56c145cdafb79db5707",
+      "raw_len": 53
+    },
+    "sha256-ee955e2171b0c74ed49d939e6928dda06ee818c5e71760543a9089ffa66f0731": {
+      "top": 4,
+      "ranking": [
+        4,
+        2,
+        6,
+        0,
+        8,
+        9,
+        5,
+        7,
+        1,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 4\nRANKING: 4, 2, 6, 0, 8, 9, 5, 7, 1, 3",
+      "raw_sha256": "719ae7e1299f5856800b070e7918216a7e4968d784c1e7bc3340629f33217c8c",
+      "raw_len": 53
+    },
+    "sha256-a6a6d37e3e6e287a2353e9e82cd2a05606ec09bd98409d095894b32e43a8c565": {
+      "top": 2,
+      "ranking": [
+        2,
+        0,
+        6,
+        4,
+        1,
+        5,
+        3,
+        7
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 0, 6, 4, 1, 5, 3, 7",
+      "raw_sha256": "583425163856a0cb22d76fc59ff10b0d9bd249e59d5c1a78e960bc64549e26e6",
+      "raw_len": 47
+    },
+    "sha256-870d36d3b9b816af6e938578e5612e83406a5ce33d086e674946aebd0234f2e7": {
+      "top": 5,
+      "ranking": [
+        5,
+        4,
+        6,
+        7,
+        2,
+        3,
+        1,
+        0,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 4, 6, 7, 2, 3, 1, 0, 8",
+      "raw_sha256": "d29612365333ba2ca1bc4b612fe5b989ecef697d12b4da6f10b875e10e253464",
+      "raw_len": 50
+    },
+    "sha256-7d460cc58e87081b8acc886e28dfc58959504e8877a7e42ccef66c8e8b29f694": {
+      "top": 9,
+      "ranking": [
+        9,
+        7,
+        1,
+        3,
+        5,
+        8,
+        2,
+        4,
+        6,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 9\nRANKING: 9, 7, 1, 3, 5, 8, 2, 4, 6, 0",
+      "raw_sha256": "3161f94bf855846fca850438ecc30d1019e54de35bfd6688789b6c6839eb2b24",
+      "raw_len": 53
+    },
+    "sha256-98ae8168b3cd0e815deeec615e74d772201ce25522af0dccaedb99898a65bf21": {
+      "top": 2,
+      "ranking": [
+        2,
+        0,
+        8,
+        4,
+        6,
+        9,
+        3,
+        7,
+        5,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 0, 8, 4, 6, 9, 3, 7, 5, 1",
+      "raw_sha256": "561b2d9c84c71a8f4b01e4865649e623d00c76321433f9b9566c62a65334596c",
+      "raw_len": 53
+    },
+    "sha256-f69d9c2abc141463adb8708770857041b39546a15f817d0c0fbb725c26e960e0": {
+      "top": 8,
+      "ranking": [
+        8,
+        1,
+        5,
+        7,
+        0,
+        9,
+        6,
+        3,
+        2,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 8\nRANKING: 8, 1, 5, 7, 0, 9, 6, 3, 2, 4",
+      "raw_sha256": "e490c60e8ac8b2f75078fc50e95028bd30079bdb00ad22541ae858b37079e973",
+      "raw_len": 53
+    },
+    "sha256-b373e42b91ecf427174c41e1e5717c4a7548b7d3423d543ff37ecee93ded19ad": {
+      "top": 1,
+      "ranking": [
+        1,
+        6,
+        4,
+        2,
+        7,
+        5,
+        3,
+        0,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 6, 4, 2, 7, 5, 3, 0, 8",
+      "raw_sha256": "2092bf4a8e453818a7b46159737325f932a0732f267584e083b4fd1ab61ee658",
+      "raw_len": 50
+    },
+    "sha256-1d3bb60d3ca8931594a7211e8b8032bbd3f3a0632e9bc21741b374e7d504d5b8": {
+      "top": 1,
+      "ranking": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 2, 0, 3, 4",
+      "raw_sha256": "597b082fb54ec296af0a99ac00f03676453079054439cea82f669da8ee4f28a9",
+      "raw_len": 38
+    },
+    "sha256-ad889fd0fffc98e28663169323f6bfbd1a45ce0eae46c405ca0ed9692080825c": {
+      "top": 1,
+      "ranking": [
+        1,
+        4,
+        5,
+        3,
+        2,
+        6,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 4, 5, 3, 2, 6, 0",
+      "raw_sha256": "64bedcee9647fb15342cc678b20bfd56b1ecb96a896aa42601bc4b007fe25992",
+      "raw_len": 44
+    },
+    "sha256-6f1bbd09c9041bd20562512016dae8eb1ea7cd67282a51981622444c0fcb58f8": {
+      "top": 1,
+      "ranking": [
+        1,
+        8,
+        2,
+        7,
+        3,
+        5,
+        0,
+        6,
+        4,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 8, 2, 7, 3, 5, 0, 6, 4, 9",
+      "raw_sha256": "f75cc24b3662b050a8032bb7e255f0ac1cc211713e25c997068e812c7a722fd7",
+      "raw_len": 53
+    },
+    "sha256-3f742d6062b9dfb4e44358aa715a02cc0bd4fde5c9cd2589784d714e0acd3368": {
+      "top": 3,
+      "ranking": [
+        3,
+        2,
+        6,
+        0,
+        1,
+        7,
+        5,
+        4,
+        8
+      ],
+      "raw": "MISTAKE_STEP: 3\nRANKING: 3, 2, 6, 0, 1, 7, 5, 4, 8",
+      "raw_sha256": "c7274328cce335e393af5ab73dbcde633bdb716facfbdbd662cb04dd6df0dee8",
+      "raw_len": 50
+    },
+    "sha256-ec5b820f432ab4c3023192bc302df2648da3b39a334a503d1a650df494546e10": {
+      "top": 0,
+      "ranking": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 2, 4, 6, 8, 1, 3, 5, 7, 9",
+      "raw_sha256": "085df1176ea4b8c461f4a11066037314679aea0835bbe7752fd539b65d00a202",
+      "raw_len": 53
+    },
+    "sha256-02bc2fe842825bcd1973404f2cf1e44ade689c28b7d51ff50c5eeb42aaed9b8f": {
+      "top": 5,
+      "ranking": [
+        5,
+        7,
+        9,
+        3,
+        2,
+        0,
+        4,
+        1,
+        8,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 7, 9, 3, 2, 0, 4, 1, 8, 6",
+      "raw_sha256": "b9116f44df748fa435a6ed9b033f83d1eb8d84714cc681faa819bcea1857dbe7",
+      "raw_len": 53
+    },
+    "sha256-40f92f72ba35eff192d303306656e089e85816809829b71b06ee5eef2fd9027e": {
+      "top": 2,
+      "ranking": [
+        2,
+        4,
+        3,
+        1,
+        5,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 2\nRANKING: 2, 4, 3, 1, 5, 0",
+      "raw_sha256": "4093da90e6b7c175f7b66d671b3c3b9ef34814a17858a353ed0bf8b65cd9ff8b",
+      "raw_len": 41
+    },
+    "sha256-d6b92e43163ff0aec52792e0436b18387107177c42ea8e650caa84c4f035a89f": {
+      "top": 7,
+      "ranking": [
+        7,
+        6,
+        8,
+        4,
+        5,
+        2,
+        3,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 6, 8, 4, 5, 2, 3, 1, 0",
+      "raw_sha256": "6a0dfb7f9cb1cba310275a0e19b3fc6fd69acaafaa327bc9e679fa96447b8213",
+      "raw_len": 50
+    },
+    "sha256-7fdde888fc58427ea87836c86f1155b03c437fd698907fba2937d77c5dcfb350": {
+      "top": 6,
+      "ranking": [
+        6,
+        8,
+        7,
+        9,
+        2,
+        4,
+        3,
+        1,
+        0,
+        5
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 8, 7, 9, 2, 4, 3, 1, 0, 5",
+      "raw_sha256": "00e9a01404369c2d17fc62ae4fd4155a253befe3b9c5bf2df0a72ca69f909b32",
+      "raw_len": 53
+    },
+    "sha256-10b3885260cd948131d980804c80f6dd6c677d7fe7a38e2338028c384a9b8b50": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        5,
+        4,
+        6,
+        7,
+        8,
+        9,
+        2,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 5, 4, 6, 7, 8, 9, 2, 0",
+      "raw_sha256": "b9b281c11401597f215d7ed542e0387f09bf96a69aa0339c692b7ea5ef91b08e",
+      "raw_len": 53
+    },
+    "sha256-4dbb61a0395a9b40f66440c5344894ff599660def265a024f55a1d874f6efc1b": {
+      "top": 6,
+      "ranking": [
+        6,
+        8,
+        2,
+        0,
+        4,
+        7,
+        9,
+        3,
+        5,
+        1
+      ],
+      "raw": "MISTAKE_STEP: 6\nRANKING: 6, 8, 2, 0, 4, 7, 9, 3, 5, 1",
+      "raw_sha256": "9b4c8b07f248e42f2e9c0e6868a672ecaef812606cd4aa40919d92ca2cbc5a05",
+      "raw_len": 53
+    },
+    "sha256-8a326a0eb008e5c9c51cb1e678d0d432632c00cdece5109e3bf0d080744fd1b7": {
+      "top": 5,
+      "ranking": [
+        5,
+        4,
+        9,
+        1,
+        3,
+        7,
+        6,
+        0,
+        8,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 5\nRANKING: 5, 4, 9, 1, 3, 7, 6, 0, 8, 2",
+      "raw_sha256": "7eaa6a56e1864bbd4c86d860768c07f650810aeaecefe86c24941e1037410e65",
+      "raw_len": 53
+    },
+    "sha256-a5f5b948f32577716bf1f10e5316bc2f41b1d59f6bf7edceef1f59a03112be25": {
+      "top": 1,
+      "ranking": [
+        1,
+        4,
+        2,
+        0,
+        3,
+        5,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 4, 2, 0, 3, 5, 6",
+      "raw_sha256": "5db3244211c5b218771c29a43b6a57b8e21f11cab4f37702cca38253b881da01",
+      "raw_len": 44
+    },
+    "sha256-80076465bb9f5ae7498d6b5ec575e27c4bae3d75f079bcb6ecd95f2282679628": {
+      "top": 1,
+      "ranking": [
+        1,
+        3,
+        4,
+        5,
+        0,
+        2,
+        6
+      ],
+      "raw": "MISTAKE_STEP: 1\nRANKING: 1, 3, 4, 5, 0, 2, 6",
+      "raw_sha256": "5dec306abeded2579919acde1f7d21f71f7e808721c00fc92424e483fa0411bc",
+      "raw_len": 44
+    },
+    "sha256-c001261932b28b1feaa7bdc9e1e336c7d4c87ff7752357fe31801326bc732fe1": {
+      "top": 7,
+      "ranking": [
+        7,
+        9,
+        4,
+        2,
+        6,
+        8,
+        5,
+        3,
+        1,
+        0
+      ],
+      "raw": "MISTAKE_STEP: 7\nRANKING: 7, 9, 4, 2, 6, 8, 5, 3, 1, 0",
+      "raw_sha256": "d4600bb50276817861c37434a17f68aa5725660b766f4783975c15d601b7fbfe",
+      "raw_len": 53
+    },
+    "sha256-5e3663f5b25a348965e7d61b7ec1aa22a5e7bf385576f8b579858a1288b0b613": {
+      "top": 9,
+      "ranking": [
+        9,
+        7,
+        3,
+        5,
+        1,
+        0,
+        8,
+        4,
+        6,
+        2
+      ],
+      "raw": "MISTAKE_STEP: 9\nRANKING: 9, 7, 3, 5, 1, 0, 8, 4, 6, 2",
+      "raw_sha256": "32fdebea3912898f78987768de94a625cf00a9006e185e6c95d30b3d51dcb601",
+      "raw_len": 53
+    },
+    "sha256-3d0f68b573d55200b22799f0a6fd93bdb7908add0aef6495fbf2a7d977d4a624": {
+      "top": 0,
+      "ranking": [
+        0,
+        4,
+        6,
+        5,
+        2,
+        1,
+        3
+      ],
+      "raw": "MISTAKE_STEP: 0\nRANKING: 0, 4, 6, 5, 2, 1, 3",
+      "raw_sha256": "206bb5a06cbe733ca21fdb88711927261cda3e88d469a92c616d9374c4ac5acb",
+      "raw_len": 44
+    }
+  }
+}

@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "catchbench"
+version = "0.1.4"
+description = "CatchBench: a benchmark for auditing agent failures across the full lifecycle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "auditable>=0.3.0",
+    "numpy",
+    "scikit-learn",
+    "networkx",
+]
+
+[project.optional-dependencies]
+# The PyOD / PyGOD baselines need the AD stack; PyGOD also needs torch + a pyg-lib / torch-sparse
+# backend matched to the torch build (install from the PyG wheel index).
+# The board reaches PyOD and PyGOD through auditable's extra; the bare entries serve the retained
+# original implementations, which tools still import.
+graph-ad = ["auditable[graph-ad]>=0.3.0", "pyod", "pygod", "torch", "torch-geometric"]
+# run.py reaches GRADE's experiment loaders, which pull corpora from the Hub. These mirror GRADE's
+# own [experiments] extra; prefer `pip install -e <grade-checkout>[experiments]` so versions track.
+dev-seed = ["huggingface_hub", "pyarrow", "datasets"]
+full = [
+    "auditable[graph-ad]>=0.3.0",
+    "pyod",
+    "pygod",
+    "torch",
+    "torch-geometric",
+    "huggingface_hub",
+    "pyarrow",
+    "datasets",
+]
+dev = ["pytest", "scipy", "pyyaml"]
+# Release tools that import a package the default install does not carry. `pyyaml` is what
+# tools/pre_harvest_crewai.py and tools/pre_refetch_verify.py parse upstream CrewAI YAML with (the
+# re-fetch check rebuilds the held-out judge's PRE prompts from public upstream sources and compares
+# their SHA-256 with the stored hashes). `scipy` is imported directly by the emit_* tables and
+# tools/pygod_seed_stability.py; scikit-learn already pulls it in, and it is named here because the
+# tools and tests import it themselves. Install with `pip install "catchbench[tools]"`.
+tools = ["pyyaml", "scipy"]
+# Only for generating new PRE or POST judge votes (tools/pre_judge_method.py, tools/run_llm_judge_panel.py,
+# which import boto3 for Bedrock and openai for an OpenAI-compatible gateway inside their functions). Scoring the
+# committed votes needs neither.
+judge = ["boto3", "openai"]
+# Rendering paper/views/ requests from pinned upstream sources without GRADE (see paper/views/README.md).
+# The standalone replay (python -m paper.replay) needs only numpy.
+views = ["pyarrow", "huggingface_hub", "transformers", "tokenizers", "tiktoken", "jinja2"]
+# Regenerating the README figures under figure-src/. Deliberately not in `full` or `dev`: the gate
+# that keeps a committed figure honest, tools/check_readme_figures.py, parses the PNG's own text
+# chunks by hand and imports nothing beyond the standard library, so the whole test suite runs
+# without either package. Only redrawing needs them.
+figures = ["matplotlib", "pillow"]
+
+[project.urls]
+Homepage = "https://github.com/yzhao062/catchbench"
+Repository = "https://github.com/yzhao062/catchbench"
+Paper = "https://arxiv.org/abs/2608.22808"
+Issues = "https://github.com/yzhao062/catchbench/issues"
+Changelog = "https://github.com/yzhao062/catchbench/blob/main/CHANGELOG.md"
+
+[project.scripts]
+catchbench = "catchbench.cli:main"
+
+# Local review files are excluded by .git/info/exclude, which keeps them out of git status and
+# out of the wheel, and does nothing about the sdist: hatchling packaged Review-Codex.md into
+# catchbench-0.1.2.tar.gz. A PyPI version cannot be replaced, so that would have been permanent.
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "Review-*.md",
+    ".agent-config",
+    ".claude",
+    "AGENTS.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/catchbench"]
+
+# The committed records live at data/ in a checkout, because every tool, test, and CI job reads them
+# there, and moving them would touch all of it. force-include puts a copy inside the package in the
+# wheel only, so an installed catchbench finds them beside its own modules and catchbench._paths
+# resolves either layout. The setuptools data-files scheme was the alternative and it installs to a
+# bare data/ directory at the environment root, which is a name any other package can claim too.
+#
+# The upstream corpora are deliberately absent: about 320 MB, fetched from pinned Hugging Face
+# revisions on first use. tests/test_distribution.py asserts both halves, that the records are in and
+# that the corpora are not.
+# The licence documents travel with the records they govern. The wheel already carried LICENSE and
+# NOTICE, but NOTICE refers the reader to THIRD_PARTY_LICENSES.md, ASSET_MANIFEST.json and
+# third_party/licenses/ for the terms on the bundled records, and none of the three shipped. A
+# reader of the installed package could not reach the terms the records are released under.
+# tests/test_distribution.py asserts their presence so a future build cannot drop them again.
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "catchbench/data"
+"tests/golden/board.txt" = "catchbench/data/golden/board.txt"
+"THIRD_PARTY_LICENSES.md" = "catchbench/THIRD_PARTY_LICENSES.md"
+"ASSET_MANIFEST.json" = "catchbench/ASSET_MANIFEST.json"
+"third_party/licenses" = "catchbench/third_party/licenses"

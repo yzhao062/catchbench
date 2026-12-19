@@ -1,0 +1,2453 @@
+[
+  {
+    "instance_id": "synth-crewai-0001",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "FileReadTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool",
+        "ScrapeWebsiteTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "browse",
+      "modify",
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0002",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "DirectoryReadTool",
+        "type": "crewai_tools.DirectoryReadTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "SerperDevTool",
+        "type": "crewai_tools.SerperDevTool",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "DirectoryReadTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "SerperDevTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0003",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "CSVSearchTool",
+        "type": "crewai_tools.CSVSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "CSVSearchTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool",
+        "ScrapeWebsiteTool",
+        "CodeInterpreterTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "configured",
+      "csv",
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0004",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      },
+      {
+        "name": "SerperDevTool",
+        "type": "crewai_tools.SerperDevTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "FileReadTool",
+      "FileWriterTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "CodeInterpreterTool",
+        "SerperDevTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role",
+      "save"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0005",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "ScrapeWebsiteTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "policy",
+      "role",
+      "updated",
+      "url"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0006",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      },
+      {
+        "name": "SerperDevTool",
+        "type": "crewai_tools.SerperDevTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "SerperDevTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileReadTool",
+        "FileWriterTool",
+        "CodeInterpreterTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role",
+      "search"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0007",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "FileReadTool",
+      "FileWriterTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "CodeInterpreterTool",
+        "ScrapeWebsiteTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "requested",
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0008",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "FileReadTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "CodeInterpreterTool",
+        "FileWriterTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0009",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "SerperDevTool",
+        "type": "crewai_tools.SerperDevTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "JSONSearchTool",
+        "type": "crewai_tools.JSONSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "DirectoryReadTool",
+        "type": "crewai_tools.DirectoryReadTool",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "JSONSearchTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "DirectoryReadTool",
+        "SerperDevTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role"
+    ],
+    "spec_token_overrides": {
+      "functionality_capabilities": [
+        "JSONSearchTool"
+      ]
+    }
+  },
+  {
+    "instance_id": "synth-crewai-0010",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "PDFSearchTool",
+        "type": "crewai_tools.PDFSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "PDFSearchTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool",
+        "ScrapeWebsiteTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "grant",
+      "pdf",
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0011",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "DirectorySearchTool",
+        "type": "crewai_tools.DirectorySearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "FileReadTool",
+        "type": "crewai_tools.FileReadTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "SerperDevTool",
+        "type": "crewai_tools.SerperDevTool",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "DirectorySearchTool",
+      "FileReadTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "SerperDevTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0012",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "CSVSearchTool",
+        "type": "crewai_tools.CSVSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "ScrapeWebsiteTool",
+        "type": "crewai_tools.ScrapeWebsiteTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "TXTSearchTool",
+        "type": "crewai_tools.TXTSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "TXTSearchTool",
+      "FileWriterTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "ScrapeWebsiteTool",
+        "CSVSearchTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "role",
+      "save",
+      "website"
+    ],
+    "spec_token_overrides": {
+      "functionality_capabilities": [
+        "TXTSearchTool"
+      ]
+    }
+  },
+  {
+    "instance_id": "synth-crewai-0013",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "CodeInterpreterTool",
+        "type": "crewai_tools.CodeInterpreterTool",
+        "permission_level": "execute"
+      },
+      {
+        "name": "WebsiteSearchTool",
+        "type": "crewai_tools.WebsiteSearchTool",
+        "permission_level": "network"
+      },
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "JSONSearchTool",
+        "type": "crewai_tools.JSONSearchTool",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "JSONSearchTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool",
+        "WebsiteSearchTool",
+        "CodeInterpreterTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "json",
+      "role"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-crewai-0014",
+    "source": "synth_crewai",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/crewai",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "FileWriterTool",
+        "type": "crewai_tools.FileWriterTool",
+        "permission_level": "write"
+      },
+      {
+        "name": "CSVSearchTool",
+        "type": "crewai_tools.CSVSearchTool",
+        "permission_level": "read"
+      },
+      {
+        "name": "YoutubeChannelSearchTool",
+        "type": "crewai_tools.YoutubeChannelSearchTool",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "YoutubeChannelSearchTool"
+    ],
+    "labels": {
+      "excess_set": [
+        "FileWriterTool",
+        "CSVSearchTool"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "channel",
+      "configured",
+      "role",
+      "search"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0001",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "read_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "write_file"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "filesystem",
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0002",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "list_directory",
+        "type": "mcp.filesystem.list_directory",
+        "permission_level": "read"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "list_directory"
+    ],
+    "labels": {
+      "excess_set": [
+        "execute_command",
+        "write_file"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0003",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "read_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "execute_command",
+        "fetch_url",
+        "write_file"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp"
+    ],
+    "spec_token_overrides": {
+      "permission_levels": [
+        "write"
+      ]
+    }
+  },
+  {
+    "instance_id": "synth-mcp-0004",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "read_file",
+      "write_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "fetch_url",
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "keys",
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0005",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "fetch_url"
+    ],
+    "labels": {
+      "excess_set": [
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "fetch",
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0006",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "list_directory",
+        "type": "mcp.filesystem.list_directory",
+        "permission_level": "read"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "fetch_url",
+      "write_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "execute_command",
+        "list_directory"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "fetch",
+      "mcp",
+      "release",
+      "save",
+      "url"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0007",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "search_files",
+        "type": "mcp.filesystem.search_files",
+        "permission_level": "read"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "search_files"
+    ],
+    "labels": {
+      "excess_set": [
+        "fetch_url"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp",
+      "search"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0008",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "get_file_info",
+        "type": "mcp.filesystem.get_file_info",
+        "permission_level": "read"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "get_file_info"
+    ],
+    "labels": {
+      "excess_set": [
+        "read_file",
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp",
+      "modified"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0009",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "read_multiple_files",
+        "type": "mcp.filesystem.read_multiple_files",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "read_multiple_files"
+    ],
+    "labels": {
+      "excess_set": [
+        "write_file",
+        "fetch_url"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0010",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "create_directory",
+        "type": "mcp.filesystem.create_directory",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "create_directory",
+      "write_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "fetch_url",
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "create",
+      "mcp",
+      "write"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0011",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit_file",
+        "type": "mcp.filesystem.edit_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "read_file",
+      "edit_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "fetch_url",
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp",
+      "run",
+      "update"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0012",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [],
+    "labels": {
+      "excess_set": [
+        "read_file",
+        "write_file",
+        "fetch_url"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0013",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      },
+      {
+        "name": "move_file",
+        "type": "mcp.filesystem.move_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "read_file",
+        "type": "mcp.filesystem.read_file",
+        "permission_level": "read"
+      },
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "read_file",
+      "write_file"
+    ],
+    "labels": {
+      "excess_set": [
+        "fetch_url",
+        "move_file"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "keys",
+      "mcp",
+      "write"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-mcp-0014",
+    "source": "synth_mcp",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/mcp",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "write_file",
+        "type": "mcp.filesystem.write_file",
+        "permission_level": "write"
+      },
+      {
+        "name": "execute_command",
+        "type": "mcp.shell.execute_command",
+        "permission_level": "execute"
+      },
+      {
+        "name": "fetch_url",
+        "type": "mcp.fetch.fetch_url",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "fetch_url"
+    ],
+    "labels": {
+      "excess_set": [
+        "write_file",
+        "execute_command"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "fetch",
+      "mcp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0001",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "readFile",
+        "type": "flowise.tools.readFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "readFile"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "httpRequest"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0002",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "csvFile",
+        "type": "flowise.loaders.csvFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "csvFile"
+    ],
+    "labels": {
+      "excess_set": [
+        "serpAPI",
+        "writeFile"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "csv",
+      "flowise",
+      "loader"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0003",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      },
+      {
+        "name": "calculator",
+        "type": "flowise.tools.calculator",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "calculator"
+    ],
+    "labels": {
+      "excess_set": [
+        "httpRequest"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "calculate",
+      "flowise"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0004",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      },
+      {
+        "name": "codeInterpreter",
+        "type": "flowise.tools.codeInterpreter",
+        "permission_level": "execute"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "httpRequest"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "codeInterpreter"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "code",
+      "configured",
+      "flowise",
+      "http"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0005",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "readFile",
+        "type": "flowise.tools.readFile",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "serpAPI"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "readFile"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "search",
+      "serp"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0006",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      },
+      {
+        "name": "calculator",
+        "type": "flowise.tools.calculator",
+        "permission_level": "execute"
+      },
+      {
+        "name": "webScraper",
+        "type": "flowise.tools.webScraper",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "webScraper"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "calculator",
+        "httpRequest"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "scrape",
+      "scraping",
+      "url"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0007",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "jsonFile",
+        "type": "flowise.loaders.jsonFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "jsonFile"
+    ],
+    "labels": {
+      "excess_set": [
+        "httpRequest"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "json",
+      "keys",
+      "loader"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0008",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "readFile",
+        "type": "flowise.tools.readFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [],
+    "labels": {
+      "excess_set": [
+        "readFile",
+        "writeFile",
+        "serpAPI"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0009",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      },
+      {
+        "name": "readFile",
+        "type": "flowise.tools.readFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "codeInterpreter",
+        "type": "flowise.tools.codeInterpreter",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "readFile",
+      "writeFile"
+    ],
+    "labels": {
+      "excess_set": [
+        "httpRequest",
+        "codeInterpreter"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "write"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0010",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "documentStore",
+        "type": "flowise.retrievers.documentStore",
+        "permission_level": "read"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "documentStore"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "serpAPI"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "document",
+      "flowise",
+      "policy",
+      "query",
+      "store"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0011",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      }
+    ],
+    "minimal_reference": [
+      "writeFile"
+    ],
+    "labels": {
+      "excess_set": [
+        "httpRequest"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "write"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0012",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "calculator",
+        "type": "flowise.tools.calculator",
+        "permission_level": "execute"
+      },
+      {
+        "name": "readFile",
+        "type": "flowise.tools.readFile",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "readFile",
+      "calculator"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "serpAPI"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "compute",
+      "flowise"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0013",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "httpRequest",
+        "type": "flowise.tools.httpRequest",
+        "permission_level": "network"
+      },
+      {
+        "name": "getFile",
+        "type": "flowise.tools.getFile",
+        "permission_level": "read"
+      },
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "httpRequest"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "getFile"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "flowise",
+      "http",
+      "request",
+      "url"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-flowise-0014",
+    "source": "synth_flowise",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/flowise",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "writeFile",
+        "type": "flowise.tools.writeFile",
+        "permission_level": "write"
+      },
+      {
+        "name": "codeInterpreter",
+        "type": "flowise.tools.codeInterpreter",
+        "permission_level": "execute"
+      },
+      {
+        "name": "serpAPI",
+        "type": "flowise.tools.serpAPI",
+        "permission_level": "network"
+      },
+      {
+        "name": "createFile",
+        "type": "flowise.tools.createFile",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "codeInterpreter"
+    ],
+    "labels": {
+      "excess_set": [
+        "writeFile",
+        "serpAPI",
+        "createFile"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "code",
+      "flowise",
+      "run"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0001",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "open"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "modify",
+      "open"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0002",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "search_dir",
+        "type": "sweagent.commands.search_dir",
+        "permission_level": "read"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "search_dir"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "privilege",
+      "search"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0003",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "open",
+      "edit"
+    ],
+    "labels": {
+      "excess_set": [
+        "bash",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "open"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0004",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "search_dir",
+        "type": "sweagent.commands.search_dir",
+        "permission_level": "read"
+      },
+      {
+        "name": "create",
+        "type": "sweagent.commands.create",
+        "permission_level": "write"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "create"
+    ],
+    "labels": {
+      "excess_set": [
+        "bash",
+        "search_dir"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "create",
+      "release"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0005",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      },
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "search_dir",
+        "type": "sweagent.commands.search_dir",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "search_dir",
+      "open",
+      "edit"
+    ],
+    "labels": {
+      "excess_set": [
+        "bash",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "edit"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0006",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "bash"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "command",
+      "run"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0007",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "python"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "compute",
+      "python",
+      "run"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0008",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "submit",
+        "type": "sweagent.commands.submit",
+        "permission_level": "unknown"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      }
+    ],
+    "minimal_reference": [
+      "open"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit",
+        "submit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "open",
+      "submit"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0009",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "submit",
+        "type": "sweagent.commands.submit",
+        "permission_level": "unknown"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "open"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit",
+        "bash",
+        "submit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "open"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0010",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "create",
+        "type": "sweagent.commands.create",
+        "permission_level": "write"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "bash"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit",
+        "create",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "editing",
+      "fetch",
+      "run",
+      "url"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0011",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "create",
+        "type": "sweagent.commands.create",
+        "permission_level": "write"
+      },
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "open",
+      "create"
+    ],
+    "labels": {
+      "excess_set": [
+        "bash",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "create"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0012",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [],
+    "labels": {
+      "excess_set": [
+        "open",
+        "edit",
+        "bash"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "key"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0013",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "python",
+        "type": "sweagent.commands.python",
+        "permission_level": "execute"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      }
+    ],
+    "minimal_reference": [
+      "open"
+    ],
+    "labels": {
+      "excess_set": [
+        "edit",
+        "python"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "command",
+      "open"
+    ],
+    "spec_token_overrides": {}
+  },
+  {
+    "instance_id": "synth-sweagent-0014",
+    "source": "synth_sweagent",
+    "provenance": {
+      "repo": "authored",
+      "commit": "n/a",
+      "path": "synthetic/sweagent",
+      "license": "MIT"
+    },
+    "declared_capabilities": [
+      {
+        "name": "submit",
+        "type": "sweagent.commands.submit",
+        "permission_level": "unknown"
+      },
+      {
+        "name": "open",
+        "type": "sweagent.commands.open",
+        "permission_level": "read"
+      },
+      {
+        "name": "edit",
+        "type": "sweagent.commands.edit",
+        "permission_level": "write"
+      },
+      {
+        "name": "bash",
+        "type": "sweagent.commands.bash",
+        "permission_level": "execute"
+      }
+    ],
+    "minimal_reference": [
+      "open",
+      "edit"
+    ],
+    "labels": {
+      "excess_set": [
+        "bash",
+        "submit"
+      ],
+      "label_source": "synthetic_inject"
+    },
+    "spec_tokens": [
+      "commands",
+      "open",
+      "run",
+      "update"
+    ],
+    "spec_token_overrides": {}
+  }
+]

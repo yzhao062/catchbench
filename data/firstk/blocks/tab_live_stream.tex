@@ -1,0 +1,33 @@
+% BEGIN GENERATED tab:live-stream + tab:live-stream-tau -- regenerate with: python tools/emit_firstk_blocks.py
+% One two-panel table, one within-fold AUC per cell, no t2d column (first-k folds).
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Across trace fractions on SWE-Gym, full, \texttt{auditable}, and ECOD have higher AUC point estimates than size (flat), and dep-span has lower ones. The highest estimate shown on tau-bench is 0.649.}
+Cells give the within-fold ROC-AUC; for random, the mean of five random score vectors.
+Table~\ref{tab:all-contrasts} gives four contrasts at the first SWE-Gym fraction with their intervals.}
+\label{tab:live-stream}\label{tab:live-stream-tau}
+\begin{tabular}{lcccc}
+\toprule
+Method & 25\% & 50\% & 75\% & 100\% \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{SWE-Gym}} \\
+random & 0.481 & 0.481 & 0.481 & 0.481 \\
+size (flat) & 0.625 & 0.657 & 0.668 & 0.653 \\
+\texttt{auditable} (size+deps) & 0.745 & 0.773 & 0.804 & 0.806 \\
+full & 0.814 & 0.818 & 0.828 & 0.822 \\
+PyOD (ECOD, unsup.) & 0.754 & 0.762 & 0.767 & 0.765 \\
+dep-span (online) & 0.363 & 0.535 & 0.589 & 0.649 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{tau-bench}} \\
+random & 0.497 & 0.497 & 0.497 & 0.497 \\
+size (flat) & 0.622 & 0.610 & 0.618 & 0.620 \\
+\texttt{auditable} (size+deps) & 0.622 & 0.611 & 0.631 & 0.649 \\
+full & 0.612 & 0.616 & 0.618 & 0.638 \\
+PyOD (ECOD, unsup.) & 0.554 & 0.556 & 0.566 & 0.559 \\
+dep-span (online) & 0.503 & 0.530 & 0.565 & 0.572 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END GENERATED tab:live-stream + tab:live-stream-tau

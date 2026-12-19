@@ -1,0 +1,34 @@
+% BEGIN GENERATED tab:core-contrasts -- regenerate with: python tools/emit_firstk_blocks.py
+% First-k folds, within-fold AUC, paired cluster bootstrap (catchbench.firstk_metrics).
+% Source: data/firstk/firstk_values.json; one fixed assignment of five folds, so there are no seeds to average.
+% tau: unit=task_cluster; strata=domain; airline=50; retail=115; rows_per_task=4; draws=10000; percentiles=2.5,97.5; quantile=linear; RNG=PCG64; base_seed=20261128.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{The SWE-Gym gain from dependency features is $+0.153$ against a size line and unresolved against a size curve.}
+Linear compares the size line + dependencies with the size line; matched compares the size curve + dependencies with the size curve.
+The two linear contrasts were prespecified, and the two matched contrasts, which test the size specification, are exploratory.
+Each difference is arm A minus arm B in within-fold ROC-AUC.
+Intervals are 95\% percentiles of 10{,}000 paired bootstrap draws that resample runs within class on SWE-Gym and tasks within domain on tau-bench.}
+\label{tab:core-contrasts}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Corpus & Specification & AUC difference & 95\% interval \\
+\midrule
+% A: out-of-fold scores of auditable (size+deps); B: out-of-fold scores of size (flat); labels: board order
+% SWE-Gym / Linear: auc_a=0.806027164686; auc_b=0.653438030560; effect=+0.152589134126; interval=[+0.085023423870, +0.221244131190]; method=paired cluster bootstrap on the five folds
+SWE-Gym & Linear & $+0.153$ & $[+0.085, +0.221]$ \\
+% A: out-of-fold scores of auditable (size+deps); B: out-of-fold scores of size (flat); labels: board order
+% tau-bench / Linear: auc_a=0.649110104172; auc_b=0.620147615266; effect=+0.028962488905; interval=[-0.029908582966, +0.088043415091]; method=paired cluster bootstrap on the five folds
+tau-bench & Linear & $+0.029$ & $[-0.030, +0.088]$ \\
+% A: out-of-fold scores of size-spline + linear-deps; B: out-of-fold scores of size (spline); labels: board order
+% SWE-Gym / Matched spline: auc_a=0.816355404641; auc_b=0.813242784380; effect=+0.003112620260; interval=[-0.018950492974, +0.025538681546]; method=paired cluster bootstrap on the five folds
+SWE-Gym & Matched & $+0.003$ & $[-0.019, +0.026]$ \\
+% A: out-of-fold scores of size-spline + linear-deps; B: out-of-fold scores of size (spline); labels: board order
+% tau-bench / Matched spline: auc_a=0.652216564675; auc_b=0.619213341430; effect=+0.033003223245; interval=[-0.009858438033, +0.076599226195]; method=paired cluster bootstrap on the five folds
+tau-bench & Matched & $+0.033$ & $[-0.010, +0.077]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END GENERATED tab:core-contrasts

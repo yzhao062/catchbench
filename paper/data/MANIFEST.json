@@ -1,0 +1,123 @@
+{
+ "schema": 1,
+ "fields": [
+  "corpus",
+  "view",
+  "k",
+  "run_key",
+  "parsed",
+  "parse_status"
+ ],
+ "judges": {
+  "gpt62sol": {
+   "source": "results/r3/frontier_gpt62sol.jsonl",
+   "source_sha256": "5f47be538cf377c4de34fcde447e1137584fdfb43ae3815da08492e8c77fbe25",
+   "rows": 9120,
+   "payload_sha256": "ea1fecd7ffb77b350879e0805a1e8304ce8cbd2cc54127d5f76c3ca847372f3e"
+  },
+  "claudeopus55": {
+   "source": "results/r3/frontier_claudeopus55.jsonl",
+   "source_sha256": "62043290b8809e663c362ae535ae7d5073e50e0a7011efca33887f0921e75003",
+   "rows": 9120,
+   "payload_sha256": "89c67b18f3f92117e5125374d7e4ff062aa27dc770a2dae25a9ff7caa9a9d731"
+  },
+  "gemini4neon": {
+   "source": "results/r3/frontier_gemini4neon.jsonl",
+   "source_sha256": "925e055690f66b374b755da02d47a1613728c524ca961d4cda48eedd30082525",
+   "rows": 9120,
+   "payload_sha256": "f3e585eb377f4a50ef6d7eaa95c56b3c1395354255e68fb666e329b747cf6d39"
+  },
+  "qwen35_27b": {
+   "source": "results/open/open_qwen35_27b.jsonl",
+   "source_sha256": "a6b996dda69583b82ffe180fd35c9100163b40707b35f51d23f7e00f812eee37",
+   "rows": 12843,
+   "payload_sha256": "c60433cea3ac9887a07f3f110f9a2cfefbac743bd592a44451e4f2a66e3b0e4c"
+  },
+  "gptoss120b": {
+   "source": "results/open/open_gptoss120b.jsonl",
+   "source_sha256": "a72598b5add39b1d2bca1ebfb70a56d7101d20510767bb5921eec69931a23cf2",
+   "rows": 12843,
+   "payload_sha256": "deda735f1fc53e46a1907ce67cd6446bad1077efd41b6220899dc9355ca4dc04"
+  },
+  "mistral2506": {
+   "source": "results/open/open_mistral2506.jsonl",
+   "source_sha256": "dc2bd4a41564be4b1845924c628ad2a56c56c584ce5ec44069f06fc5b22e7746",
+   "rows": 12843,
+   "payload_sha256": "83a8af846ffa514a1b03ec362cb2abb6444df74980657a3b69efab54f6d1410f"
+  }
+ },
+ "copied": {
+  "strict_structural.json": {
+   "source": "g0/bridge/strict_structural.json",
+   "sha256": "0fb068d959aa9f69539dfe331296abfdd20295191d0774a7ec4460698439479c"
+  },
+  "r2_scores.jsonl": {
+   "source": "r2/r2_scores.jsonl",
+   "sha256": "1131de1ea939c8274b0644579646dafd0b98e124c5afc23aafa636eb53f14111"
+  },
+  "r2_c2_scores.jsonl": {
+   "source": "r2/r2_c2_scores.jsonl",
+   "sha256": "5d4c5466871daceaff19fe906dcf90bb8e30ba6f387b7966a4376aba7b4ebafb"
+  },
+  "r5_scores.jsonl": {
+   "source": "r5/r5_scores.jsonl",
+   "sha256": "305465afc694ee4cab99a1b946559bec7a5587ae22140fd27c0d7064cbfcec2d"
+  },
+  "r2_results.json": {
+   "source": "r2/r2_results.json",
+   "sha256": "7a91fc715dfefb5c89b263bc858ad557ebe8a256d48ad3272be72a1516c6ce4a"
+  },
+  "r2_c2_results.json": {
+   "source": "r2/r2_c2_results.json",
+   "sha256": "7f219f963a58369d5c6e350de11483c1efb73d62990018a3b13768a15e803f46"
+  },
+  "a9_results.json": {
+   "source": "r3/a9_results.json",
+   "sha256": "4431322b8ecada9b9faacdd55c3cf6d03e7914734ff8a8b21bb28677ddc82944"
+  },
+  "folds.json": {
+   "source": "results/folds.json",
+   "sha256": "4e9ca62798315db6a525abf8cda0123f080e1704bcb036770548bfa3fabffd5a"
+  }
+ },
+ "c2_lengths": {
+  "file": "c2_lengths.json",
+  "fields": [
+   "corpus",
+   "run_key",
+   "o200k_base",
+   "chars"
+  ],
+  "rows": 1036,
+  "sha256": "b2e4091ac3da5457bfa1078ef4f76be9cf3c9ee86262e95d8d7d4629ef0cca8d",
+  "sources": {
+   "gpt62sol": {
+    "source": "results/r3/manifest_controls_frontier_gpt62sol.jsonl",
+    "sha256": "af56f88e35a407fd8c0038b5ecfc105a73fc6820e6ea220dbe32093619bcc15b"
+   },
+   "claudeopus55": {
+    "source": "results/r3/manifest_controls_frontier_claudeopus55.jsonl",
+    "sha256": "72f92d9b6603da6902e6c831d3178bcf2a273ad9ab87dff7a53de64460fa602b"
+   },
+   "gemini4neon": {
+    "source": "results/r3/manifest_controls_frontier_gemini4neon.jsonl",
+    "sha256": "90358a2ad7cf9cf0f519860cafdec93f1691e159bcac3a6a5a67daee7ba21dbe"
+   }
+  },
+  "requests_sha256": "a8b607e427df29e1f6f9d176b3fec52481fb5ade6dd450acd047a1cb6eccd0ee"
+ },
+ "historical_refs": {
+  "file": "historical_refs.json",
+  "sha256": "7a01192d9121e149695a4ec6973a956431f7e15b5531f47d833e33fe60ee2ed2",
+  "sources": {
+   "pre_gemini_r3": {
+    "source": "r3/r3_results_gpt62sol_claudeopus55_gptoss120b_mistral2506_qwen35_27b.json",
+    "sha256": "fa11cef045890817714e6f455dd79c175a3f0f04ce593aeae6b49b1ffa2fc707"
+   },
+   "paper_r3_five_judges": {
+    "source": "paper figure-src/data/r3_five_judges.json at 8a7d6b4^",
+    "sha256": "366783fd28b49751e5178424c89acf73b55ee6b023fbb7592fa527127bdaaefa"
+   }
+  }
+ }
+}
