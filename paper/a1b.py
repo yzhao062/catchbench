@@ -14,7 +14,7 @@ the file paths, and the data layer differ:
   ``metrics.pooled_auc`` so the replay requires ``numpy`` only;
 - the fresh-run R3 reference for the reproduction checks is the R3 result the same replay has just
   regenerated (``saved_r3_paper``); the stored pre-Gemini R3 values the original also compared against
-  are read from ``paper/data/historical_refs.json``;
+  (the five-judge run on the balanced board) are read from ``paper/data/historical_refs.json``;
 - the markdown renderer and command line are not vendored; ``paper.replay`` writes the JSON.
 """
 import os
@@ -29,7 +29,7 @@ import numpy as np  # noqa: E402
 
 from . import metrics  # noqa: E402
 from . import run_r3  # noqa: E402
-from .boards import load_boards, load_folds  # noqa: E402
+from .boards import STRICT_ACTIVE, load_boards, load_folds  # noqa: E402
 from .run_r3 import DATA, JUDGES, KS, POST, POINTS, CONTROL_POINTS, load_answers, repo_of, auc_entry, diff_entry, rnd  # noqa: E402
 
 FRONT = ("gpt62sol", "claudeopus55", "gemini4neon")  # gemini4neon added 2026-12-01
@@ -265,7 +265,7 @@ def build(saved_r3_paper: dict) -> dict:
             sc = point_scores(corpus, p, idx, FRONT, extra=False)
             diffs = [(f"{j}:full", f"{j}:C2") for j in FRONT]
             fixed[corpus][str(p)] = eval_point(ctx, idx, sc, diffs)
-    assert cohort["swegym"]["n_runs"] == 159 and cohort["taubench"]["n_runs"] == 274
+    assert all(cohort[c]["n_runs"] == STRICT_ACTIVE[c][32] for c in CORPORA)
 
     # ------------------------------------------------------------------------------------------
     # reproduction checks
@@ -274,14 +274,14 @@ def build(saved_r3_paper: dict) -> dict:
     stored = saved_r3_paper
     # the stored pre-Gemini r3 values the original compared against, shipped as paper/data/historical_refs.json
     stored_old = json.loads((DATA / "historical_refs.json").read_text(encoding="utf-8"))["pre_gemini_r3"]
-    # (a) full-view AUC of the frontier judges at every point, overall and within, vs the stored pre-Gemini r3 values
+    # (a) full-view AUC of the frontier judges at every point, overall and within, vs the stored pre-Gemini r3
     bad, n_cells = [], 0
     wkey = {"swegym": "within_repo", "taubench": "within_agent_model"}
     for corpus in CORPORA:
         for p in POINTS:
             g = grid[corpus][str(p)]
             for j in FRONT:
-                ref = stored_old if j in stored_old[corpus]["points"][str(p)]["auc"] else stored  # gemini: fresh run only
+                ref = stored if j == "gemini4neon" else stored_old  # gemini: fresh run only
                 cmp_entry(g["overall"]["auc"][f"{j}:full"], ref[corpus]["points"][str(p)]["auc"][j],
                           TOL4, f"{corpus}/{p}/{j}", bad)
                 cmp_entry(g[wkey[corpus]]["auc"][f"{j}:full"], ref[corpus]["points"][str(p)][

@@ -3,6 +3,95 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
+## 0.2.0 (2026-12-20)
+
+The default SWE-Gym board is now the repository-balanced one (below), and the SWE-Gym detection and
+early-warning results move with it; three cells of the Who&When localization board move as well. The tau-bench
+scores, PRE, Gold, and every other Who&When cell are unchanged. The two declared audit records in `tools/`
+(`live_size_control_audit_results.json` and `post_generalization_audit_results.json`, with their preflight
+records and tables) stay the one-pass records of the shard-order board.
+
+### Changed
+
+- **The SWE-Gym board is repository-balanced by default (`"balanced"`).** It keeps the 188 resolved runs of
+  the same run identifier and draws, in each of the 11 repositories, as many unresolved runs as the
+  repository has resolved runs (seed 0; 376 runs, 188 failed). The shard-order board of 0.1.x took its 188
+  failed runs from two repositories, so a run's repository predicted its outcome. `CATCHBENCH_SWEGYM_BOARD=shard-order`
+  still loads the old board. The fold file (`data/firstk/folds.json`, now carrying the board identity), the
+  label-free SWE-Gym score vectors, the twenty-seed PyGOD sweep, the SWE-Gym half of the first-k record, the
+  E1 record, every first-k block, the golden board, the README LIVE figure, and the SWE-Gym parts of the
+  statistical-tests, detection-audit, and PyGOD seed-stability records are regenerated on it. The tau-bench
+  score files, first-k estimates, and golden-board cells are unchanged from 0.1.4.
+- **Board numbers that move (golden board, POST SWE-Gym).** size (flat) 0.663 to 0.523, ECOD 0.765 to 0.733,
+  DOMINANT 0.547 to 0.780, GUARDIAN 0.767 to 0.575, `auditable` (size+deps) 0.804 to 0.732, full 0.819 to
+  0.758, G-Safeguard 0.828 to 0.759, CONAD 0.750 to 0.818, GAAN 0.850 to 0.614. On the first-k folds the
+  dependency gain over the size line is +0.206 (it was +0.153) and the gain over the size curve stays
+  unresolved (-0.010, it was +0.003). The LIVE SWE-Gym cells move with them. In
+  `tools/statistical_tests_results.json` the tau-bench dependency-over-size contrast keeps its estimate and
+  interval, and its Holm-adjusted p moves from 0.068 to 0.045, because its family also holds the five
+  SWE-Gym detection contrasts. Its run-level test therefore separates while its task-cluster interval still
+  contains zero, so the claim stays stated as not separating and is the record's one stated-claim mismatch.
+- **The statistical record ranks each supervised fold by the logistic decision function**
+  (`supervised_oof`), as GRADE's `cross_val_score` does; the stored out-of-fold probabilities are
+  unchanged. Ranking by probability let the sigmoid tie two distinct margins, and the ties fell differently on
+  different machines.
+- **`tools/firstk_scores.py sweep` and `pack` take `--corpora`, and `tools/firstk_values.py --corpora swegym`
+  splices one corpus into the committed record** (`catchbench.firstk.splice_values`), so a SWE-Gym rebuild
+  leaves the tau-bench PyGOD vectors and G-Safeguard fit untouched.
+- **The paper replay scores the balanced board.** `paper/data/` and `paper/golden/` are rebuilt from the
+  experiments' balanced outputs (`tools/export_paper_balanced.py`); `python -m paper.replay --check` regenerates
+  all seven golden files byte for byte, and all 13,133 rendered judge requests (12,843 before; the balanced board
+  has more active prefixes) match their stored hashes. tau-bench answers, request lengths, and request hashes are
+  unchanged. On SWE-Gym the frontier judges' AUC after four steps moves from 0.751 to 0.748 (GPT), 0.777 to
+  0.823 (Claude), and 0.720 to 0.769 (Gemini), and their first alerts catch 36, 54, and 49 of 188 failed
+  runs (49, 57, and 41 before). `paper/data/historical_refs.json` now holds the five-judge run on the
+  balanced board, which the replay's a1b checks compare with on both corpora.
+- **First-k claims carry no verdict.** In `data/firstk/blocks/statistical_tests_results.json` each claim
+  recomputed on the first-k folds holds its estimate and interval and no test, so it no longer keeps the
+  earlier record's expected and observed verdicts and Holm p, which belong to a test on another estimand. Their families carry no correction, the
+  record gives the first-k bootstrap seed under `settings.firstk`, and it drops the earlier record's
+  task-clustering settings, Holm and clustered-endpoint audit entries, and SWE-Gym splice note. It is no
+  longer rounded to nine decimals, so the claims kept from the earlier record keep their values. The record
+  declares its own schema, `1.1.0-firstk` (`python tools/emit_firstk_blocks.py --print-schema`).
+- **`tools/firstk_values.py --check` compares the board and fold identity**, and a board, label, or fold
+  mismatch or an unreadable shipped score archive fails the check instead of reading as an offline skip.
+- **The judge-answer exporter stops on a malformed line.** `tools/export_paper_scores.py` names the file and
+  line of an answer it cannot parse or that names no corpus or view, where it used to skip it and export a
+  shorter cache.
+- **The CLI prints its reading notes only on the board they describe.** On `shard-order` the SWE-Gym
+  corpus line names the board, and the notes, which quote the balanced board, give way to a one-line notice.
+- **`tools/firstk_scores.py` keeps SWE-Gym seed vectors under the board identity**
+  (`pygod_seed/<identity>/`), so a resumed sweep or `pack` never reuses vectors scored on the other board.
+- **Generated sentences follow the record.** The live-stream caption now says that the interval of size (flat)
+  contains 0.5 at every fraction (dep-span is above it after 25%), the arena reading names the PyGOD detector
+  with the highest SWE-Gym cell (CONAD), and the board's printed reading lines carry the new SWE-Gym numbers.
+
+### Fixed
+
+- **An all-at-once judge reply that parses to nothing now scores 0.** `parse_prediction` documents
+  a complete parsing failure as a miss, but the scorer ranked the resulting all-zero score vector by
+  a stable descending sort, so the gold step took credit from its position in the run. Seven
+  archived replies are affected: six empty GPT-oss-20B replies and one Mistral-Small reply with no
+  parsable step. GPT-oss-20B all-at-once moves from Top-3 0.595 to 0.579 and MRR 0.521 to 0.509,
+  and Mistral-Small from MRR 0.363 to 0.362. Top-1, every other judge (the five additional judges
+  of the sixteen-judge board included), and the step-by-step and binary-search protocols are
+  unchanged. Reported by Sergio Cámara Madrid.
+
+### Added
+
+- **CatchBench-side SWE-Gym board selector (`catchbench.swegym_board`).** Routes all SWE-Gym
+  consumers (POST detection, LIVE streaming, Gold, LIVE stale-state, and the post-generalization
+  issue overlap) through `load_swegym_runs()` without modifying the pinned GRADE checkout.
+  Accepts a `board` argument or `CATCHBENCH_SWEGYM_BOARD` environment variable (`"balanced"`
+  by default, the repository-balanced board asserted against the shipped frozen key list
+  `data/firstk/swegym_balanced_keys.json`, or `"shard-order"`, reproducing GRADE's
+  `agent_graph_swegym.load_runs()`).
+- **Stale-file guard (`board_identity`).** Fold files and saved score archives record a
+  `board_identity` (SHA-256 of the ordered SWE-Gym run keys). Loading checks that any recorded
+  `board_identity` matches the active board, and accepts files without one only on `"shard-order"`
+  so 0.1.4 data continues to load while stale files are refused on `"balanced"`. A computation that reads
+  no SWE-Gym run (`tools/firstk_values.py --corpora tau`) skips the check and installs the tau-bench folds alone.
+
 ## 0.1.4 (2026-12-19)
 
 No board number changes. The board still scores on its own folds unless a fold file is installed.

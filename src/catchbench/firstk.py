@@ -34,6 +34,12 @@ import numpy as np
 from catchbench import _paths
 from catchbench import fold_injection as _fi
 from catchbench import firstk_metrics as fm
+from catchbench.swegym_board import (
+    check_board_identity,
+    load_scores_npz,
+    swegym_board_identity,
+    swegym_board_version,
+)
 
 CORPORA = ("swegym", "tau")
 FRACS = (25, 50, 75, 100)
@@ -68,17 +74,38 @@ def sha256_of(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def load_spec(path: str | os.PathLike | None = None) -> dict:
-    return json.loads(Path(path or folds_path()).read_text(encoding="utf-8"))
+def load_spec(path: str | os.PathLike | None = None, *, board: str | None = None,
+              corpus: str | None = None) -> dict:
+    """The fold file; its SWE-Gym board identity is checked unless only another ``corpus`` is read."""
+    spec_path = Path(path or folds_path())
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    swegym = spec.get("corpora", {}).get("swegym")
+    if isinstance(swegym, dict) and corpus in (None, "swegym"):
+        check_board_identity(swegym.get("board_identity"), board=board, source=str(spec_path))
+    return spec
 
 
-def install(path: str | os.PathLike | None = None):
+def install(path: str | os.PathLike | None = None, *, swegym_board: str | None = None):
     """Activate the shipped fold assignment for every classifier of this process."""
-    return _fi.install(path or folds_path())
+    return _fi.install(path or folds_path(), swegym_board=swegym_board)
 
 
 def uninstall() -> None:
     _fi.install(None)
+
+
+def install_for(corpora=CORPORA, *, board: str | None = None) -> dict:
+    """Install the shipped folds of ``corpora`` and return the fold file. The SWE-Gym board identity is checked
+    only when SWE-Gym is among them; otherwise only the other corpora's folds are installed."""
+    if "swegym" in corpora:
+        spec = load_spec(board=board)
+        install(swegym_board=board)
+        return spec
+    spec = load_spec(board=board, corpus="tau")
+    _fi.install(_fi.FoldAssignment({"n_folds": spec["n_folds"],
+                                    "corpora": {c: spec["corpora"][c] for c in corpora}},
+                                   str(folds_path())))
+    return spec
 
 
 def load_values(path: str | os.PathLike | None = None) -> dict:
@@ -118,17 +145,23 @@ def use_local_snapshots() -> None:
 _TASKS: dict = {}
 
 
-def tasks(corpus: str):
+def tasks(corpus: str, *, board: str | None = None):
     """The POST detection task and the LIVE streaming task of ``corpus``, loaded through this package's own
     loaders and proved to hold the runs of the fold file in its order (labels and step counts)."""
-    if corpus in _TASKS:
-        return _TASKS[corpus]
+    resolved_board = swegym_board_version(board) if corpus == "swegym" else None
+    cache_key = (corpus, resolved_board)
+    if cache_key in _TASKS:
+        return _TASKS[cache_key]
     from catchbench.detection import PostDetection
     from catchbench.live import LiveStreaming
 
     use_local_snapshots()
-    spec = load_spec()["corpora"][corpus]
-    post, live = PostDetection(corpus), LiveStreaming(corpus)
+    spec = load_spec(board=resolved_board, corpus=corpus)["corpora"][corpus]
+    if corpus == "swegym":
+        post = PostDetection(corpus, swegym_board=resolved_board)
+        live = LiveStreaming(corpus, swegym_board=resolved_board)
+    else:
+        post, live = PostDetection(corpus), LiveStreaming(corpus)
     post.setup()
     live.setup()
     labels = np.asarray(spec["labels"], dtype=np.int64)
@@ -139,7 +172,7 @@ def tasks(corpus: str):
     steps = [len(s) for s in live.runs]
     if steps != list(spec["n_steps"]):
         raise RuntimeError(f"{corpus} LIVE: the loaded step counts differ from the fold file")
-    _TASKS[corpus] = (post, live)
+    _TASKS[cache_key] = (post, live)
     return post, live
 
 
@@ -236,8 +269,13 @@ LIVE_CLAIM_SPEC = (
 )
 
 
-def compute_values(scores: str | os.PathLike | None = None, log=print) -> dict:
-    """Recompute every first-k value of the boards. Takes about a minute once the tasks are cached."""
+def compute_values(scores: str | os.PathLike | None = None, log=print, *, board: str | None = None,
+                   corpora=CORPORA) -> dict:
+    """Recompute every first-k value of the boards. Takes about a minute once the tasks are cached.
+
+    ``corpora`` restricts the computation to some corpora; the claims of the other corpora are left out, and
+    ``splice_values`` merges such a partial record into a full one.
+    """
     from catchbench.agent_detectors import gsafeguard_oof
     from catchbench.detection import _EstimatorAUC, _linear_estimator
     from catchbench.graph_ad import nx_to_graph
@@ -245,21 +283,23 @@ def compute_values(scores: str | os.PathLike | None = None, log=print) -> dict:
 
     t0 = time.time()
     scores = Path(scores or scores_dir())
-    spec = load_spec()
-    install()
+    resolved_board = swegym_board_version(board)
+    spec = install_for(corpora, board=resolved_board)
     inj = _fi.active()
     res: dict = {"meta": {"protocol": PROTOCOL, "folds_file": "data/firstk/folds.json",
                           "folds_sha256": sha256_of(folds_path()), "seed": fm.SEED, "n_boot": fm.N_BOOT,
-                          "post_order": POST_ORDER, "numpy": np.__version__},
+                          "post_order": POST_ORDER, "numpy": np.__version__,
+                          "swegym_board": resolved_board,
+                          "swegym_board_identity": swegym_board_identity(resolved_board)},
                  "post": {}, "live": {}, "claims": {}, "core_contrasts": {}}
-    for corpus in CORPORA:
-        post, live = tasks(corpus)
+    for corpus in corpora:
+        post, live = tasks(corpus, board=resolved_board if corpus == "swegym" else None)
         y = np.asarray(post.y)
         fold = inj.fold_ids(y)
         if not np.array_equal(fold, np.asarray(spec["corpora"][corpus]["fold"])):
             raise RuntimeError("the injected folds differ from the fold file")
         draws = fm.board_draws(spec, corpus)
-        unsup = np.load(scores / f"unsup_{corpus}.npz")
+        unsup = load_scores_npz(scores / f"unsup_{corpus}.npz", corpus=corpus, board=resolved_board)
 
         # ---- POST detection board
         ents: dict = {}
@@ -336,14 +376,16 @@ def compute_values(scores: str | os.PathLike | None = None, log=print) -> dict:
     # ---- the eleven fold-based comparisons of the 41-row table
     cc, pe = res["core_contrasts"], res["post"]
     for cid, label, corpus, a, b, key in CLAIM_SPEC:
+        if corpus not in corpora:
+            continue
         dd, tab = cc[corpus][key], pe[corpus]["entrants"]
         res["claims"][cid] = {"family": "post_detection_auc", "label": label, "a_name": a, "b_name": b,
                               "a": tab[a]["auc"], "b": tab[b]["auc"], "diff": dd["diff"], "ci_low": dd["ci_low"],
                               "ci_high": dd["ci_high"], "half_width": dd["half_width"],
                               "ci_excludes_0": dd["ci_excludes_0"]}
-    lv = res["live"]["swegym"]["gains"]["25"]["claims"]
-    lf = res["live"]["swegym"]["fractions"]["25"]
-    for cid, label, a, b, key in LIVE_CLAIM_SPEC:
+    lv = res["live"]["swegym"]["gains"]["25"]["claims"] if "swegym" in corpora else {}
+    lf = res["live"]["swegym"]["fractions"]["25"] if "swegym" in corpora else {}
+    for cid, label, a, b, key in (LIVE_CLAIM_SPEC if "swegym" in corpora else ()):
         dd = lv[key]
         res["claims"][cid] = {"family": "live_swegym_25_auc", "label": label, "a_name": a, "b_name": b,
                               "a": lf[a]["auc"], "b": lf[b]["auc"], "diff": dd["diff"], "ci_low": dd["ci_low"],
@@ -351,6 +393,41 @@ def compute_values(scores: str | os.PathLike | None = None, log=print) -> dict:
                               "ci_excludes_0": dd["ci_excludes_0"]}
     res["meta"]["seconds_total"] = round(time.time() - t0, 1)
     return rounded(res, 12)
+
+
+def splice_values(base: dict, part: dict, corpora) -> dict:
+    """Replace the sub-records of ``corpora`` in the full record ``base`` with those of the partial record ``part``.
+
+    Every other sub-record keeps its value and its key order, so the other corpus comes back byte for byte. A
+    splice that includes SWE-Gym takes the fold-file digest and the board from ``part``; one that leaves SWE-Gym
+    untouched keeps them and requires the same fold file. The recomputed run times come from ``part``. Both
+    records must come from the same numpy release, because the spline arms move with it.
+    """
+    import copy
+
+    if base["meta"].get("numpy") != part["meta"].get("numpy"):
+        raise ValueError(f"numpy {part['meta'].get('numpy')} against the record's {base['meta'].get('numpy')}: "
+                         f"splice only records from one numpy release")
+    out = copy.deepcopy(base)
+    for section in ("post", "live", "core_contrasts"):
+        for corpus in corpora:
+            out[section][corpus] = part[section][corpus]
+    prefixes = tuple(p for c in corpora for p in {"swegym": ("det.swe.", "live.swe"), "tau": ("det.tau.",)}[c])
+    for cid in list(out["claims"]):
+        if cid.startswith(prefixes):
+            if cid not in part["claims"]:
+                raise ValueError(f"the partial record lacks claim {cid}")
+            out["claims"][cid] = part["claims"][cid]
+    meta = out["meta"]
+    if "swegym" in corpora:
+        for key in ("folds_sha256", "swegym_board", "swegym_board_identity"):
+            meta[key] = part["meta"][key]
+    elif meta["folds_sha256"] != part["meta"]["folds_sha256"]:
+        raise ValueError("a splice that leaves SWE-Gym untouched needs the base record's fold file")
+    for corpus in corpora:
+        key = f"gsafeguard_{corpus}"
+        meta.setdefault("seconds", {})[key] = part["meta"]["seconds"][key]
+    return out
 
 
 def write_values(values: dict, path: str | os.PathLike | None = None) -> Path:

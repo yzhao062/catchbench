@@ -189,6 +189,19 @@ def main() -> None:
 
 
 def _print_reading() -> None:
+    from catchbench.swegym_board import BALANCED, swegym_board_version
+
+    from catchbench import fold_injection
+
+    board = swegym_board_version()
+    if board != BALANCED:
+        print(f"\nReading: the notes are written for the default {BALANCED} SWE-Gym board and are not "
+              f"printed for the {board} board.")
+        return
+    if fold_injection.active() is not None:
+        print(f"\nReading: the notes are written for the board's own folds and are not printed under the "
+              f"fold assignment that {fold_injection.ENV} installs.")
+        return
     print(
         "\nReading:"
         "\n- Localization (Who&When): the all-at-once LLM-judge panel spans 0.127 to 0.452 "
@@ -204,21 +217,21 @@ def _print_reading() -> None:
         "\n- Detection (SWE-Gym, tau-bench): the question is whether the dependency structure "
         "predicts failure beyond run size and counts; compare 'auditable (size+deps)' against "
         "'size (flat)', which reads size and event counts. "
-        "The paired ROC-AUC difference is +0.147 on SWE-Gym (95% CI [0.080, 0.214], paired "
+        "The paired ROC-AUC difference is +0.202 on SWE-Gym (95% CI [0.128, 0.277], paired "
         "DeLong) and +0.046 on tau-bench (95% CI [-0.005, 0.098], task-cluster bootstrap). "
         "These comparisons use seed-averaged predictions, so their estimates differ from "
         "subtracting the displayed board cells."
         "\n- Unsupervised AD arena (PyOD flat vs PyGOD graph): after the batching repair (see "
-        "graph_ad.flat_disconnected), the single-seed PyGOD family spans 0.547 to 0.850 on SWE-Gym "
+        "graph_ad.flat_disconnected), the single-seed PyGOD family spans 0.561 to 0.818 on SWE-Gym "
         "and 0.490 to 0.552 on tau-bench, and DOMINANT stays below the position prior on Who&When "
-        "localization. The SWE-Gym maximum is GAAN: its five-seed ROC-AUC range is 0.608 to "
-        "0.888 and overlaps the supervised references. Scoring only between runs of exactly equal "
-        "node count gives an AUC range of 0.263 to 0.821 on the matchable subset "
+        "localization. The SWE-Gym maximum is CONAD: its five-seed ROC-AUC range is 0.417 to "
+        "0.818 and overlaps the supervised references. Scoring only between runs of exactly equal "
+        "node count gives an AUC range of 0.515 to 0.809 on the matchable subset "
         "(tools/pygod_seed_stability.py). On SWE-Gym, the task-aware structural method minus ECOD "
-        "is +0.037 (95% CI [-0.007, 0.082]) and minus GUARDIAN is +0.036 "
-        "(95% CI [-0.004, 0.076]), using paired DeLong intervals on seed-averaged predictions. "
-        "G-Safeguard appears here as the supervised graph comparator (0.828 "
-        "displayed, 0.824 +/- 0.007 over five cross-validation seeds)."
+        "is -0.008 (95% CI [-0.034, 0.018]) and minus GUARDIAN is +0.150 "
+        "(95% CI [0.081, 0.220]), using paired DeLong intervals on seed-averaged predictions. "
+        "G-Safeguard appears here as the supervised graph comparator (0.759 "
+        "displayed, 0.757 +/- 0.007 over five cross-validation seeds)."
         "\n- Gold (injected dependency faults): READ AS MECHANISM DIAGNOSTICS, per fault kind. "
         "In the full pool, max-span scores 0.703 against the stale-state analytic floor of 0.029 "
         "(difference +0.674, 95% CI [0.581, 0.762]); has-dep scores 0.005 against the "
@@ -247,16 +260,16 @@ def _print_reading() -> None:
         "6 runs. See gold_v2_breakdown below."
         "\n- LIVE streaming (early warning): can a method separate failing from resolved runs before "
         "the trace is complete? On SWE-Gym at 25%, the dependency-structure block minus the flat "
-        "size-and-counts baseline is +0.101 ROC-AUC (95% CI [0.041, 0.161], paired DeLong on "
+        "size-and-counts baseline is +0.126 ROC-AUC (95% CI [0.059, 0.193], paired DeLong on "
         "seed-averaged predictions). The 20 SWE-Gym method-prefix cells read against the 0.70 "
-        "early-warning bar are exploratory: they were added after these scores were examined. "
-        "At 25%, 50%, 75%, and 100%, full displays 0.813, 0.816, 0.826, and 0.819; "
-        "auditable displays 0.742, 0.766, 0.804, and 0.804; ECOD displays 0.756, 0.762, 0.767, "
-        "and 0.765; size displays 0.629, 0.663, 0.673, and 0.663; dep-span displays 0.364, "
-        "0.534, 0.589, and 0.648. Random is a label-independent reference. On tau-bench, "
+        "early-warning bar are exploratory. "
+        "At 25%, 50%, 75%, and 100%, full displays 0.759, 0.768, 0.766, and 0.758; "
+        "auditable displays 0.653, 0.711, 0.726, and 0.732; ECOD displays 0.728, 0.727, 0.729, "
+        "and 0.733; size displays 0.523, 0.525, 0.524, and 0.523; dep-span displays 0.489, "
+        "0.581, 0.585, and 0.617. Random is a label-independent reference. On tau-bench, "
         "all five nonrandom entrants display ROC-AUC below 0.70 at 25%, 50%, 75%, and 100%; "
         "at 100%, full and auditable each display 0.665, size 0.619, ECOD 0.555, and dep-span "
-        "0.568. The strict per-run dependency-span scalar displays 0.36 "
+        "0.568. The strict per-run dependency-span scalar displays 0.49 "
         "at the first SWE-Gym prefix and is length-confounded. The 100% column is the POST-style "
         "detection check on the LIVE-filtered population; the current SWE-Gym and tau-bench LIVE "
         "and POST populations coincide rather than doing so by construction. See live_breakdown below."

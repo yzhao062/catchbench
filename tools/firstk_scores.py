@@ -16,9 +16,11 @@ The PyGOD entrants need ``pygod``. The default environment does not carry it, so
 environment that does (pygod 1.1.0, torch 2.12.1, pyod 3.6.7 produced the committed vectors). The
 unsupervised mode takes about eight minutes per corpus, nearly all of it GAAN. A seed task takes 14 s
 (DOMINANT) to 210 s (GAAN on tau-bench) on one thread. ``--out`` redirects the files (default
-``data/firstk/scores``); ``seed`` and ``sweep`` write ``pygod_seed/<corpus>__<detector>__<seed>.npy`` and a
-file that exists is skipped, so the sweep can be restarted. ``pack`` (run at the end of ``sweep``) writes
+``data/firstk/scores``); ``seed`` and ``sweep`` write ``pygod_seed/<corpus>__<detector>__<seed>.npy`` (SWE-Gym
+vectors under ``pygod_seed/<board identity>/``) and a file that exists is skipped, so the sweep can be restarted. ``pack`` (run at the end of ``sweep``) writes
 ``pygod_seed_<corpus>.npz``, the form ``catchbench.firstk`` and ``tools/pygod_seed_stability.py --firstk`` read.
+``--corpora`` restricts ``sweep`` and ``pack`` to one corpus, so a SWE-Gym rebuild leaves ``pygod_seed_tau.npz``
+untouched (its PyGOD scores move between machines).
 """
 from __future__ import annotations
 
@@ -66,10 +68,12 @@ def unsup(corpus: str, out: Path, no_pygod: bool) -> None:
     from catchbench.live import _OnlineScore, _PrefixECOD, _mean_span
     from catchbench.pygod_extra import AnomalyDAEDetection, CONADDetection, GAANDetection
     from catchbench.pyod_extra import COPODDetection, HBOSDetection, IForestDetection, KNNDetection, LOFDetection
+    from catchbench.swegym_board import swegym_board_identity, swegym_board_version
 
+    board = swegym_board_version() if corpus == "swegym" else None
     assert fi.active() is None, "score the label-free vectors with no fold injection"
     out.mkdir(parents=True, exist_ok=True)
-    task, live = firstk.tasks(corpus)
+    task, live = firstk.tasks(corpus, board=board)
     y = np.asarray(task.y)
     arms = [RandomDetection(), PyODFlatten(), PyGODDetection(), GuardianDetection(), IForestDetection(),
             KNNDetection(), LOFDetection(), COPODDetection(), HBOSDetection(), CONADDetection(),
@@ -78,6 +82,11 @@ def unsup(corpus: str, out: Path, no_pygod: bool) -> None:
         arms = [a for a in arms if not a.method_id.startswith("pygod")]
     suffix = "_nopygod" if no_pygod else ""
     arrays, meta = {}, {"corpus": corpus, "n": int(len(y)), "n_failed": int(y.sum()), "entrants": {}, "live": {}}
+    if corpus == "swegym":
+        identity = swegym_board_identity(board)
+        arrays["board_identity"] = np.asarray(identity, dtype="U64")
+        meta["board"] = board
+        meta["board_identity"] = identity
     for arm in arms:
         t = time.time()
         sm = np.atleast_2d(arm.score_matrix(task))
@@ -102,11 +111,22 @@ def unsup(corpus: str, out: Path, no_pygod: bool) -> None:
     print("wrote", out / f"unsup_{corpus}{suffix}.npz")
 
 
+def seed_folder(out: Path, corpus: str) -> Path:
+    """Where the per-seed vectors of one corpus live. SWE-Gym vectors sit under the active board's identity,
+    so a resumed sweep never reuses, and ``pack`` never labels, vectors scored on another board."""
+    folder = out / "pygod_seed"
+    if corpus == "swegym":
+        from catchbench.swegym_board import swegym_board_identity
+
+        return folder / swegym_board_identity()
+    return folder
+
+
 def one_seed(corpus: str, detector: str, seed: int, out: Path) -> None:
     from catchbench.pygod_extra import AnomalyDAEDetection, CONADDetection, GAANDetection
     from catchbench.detection import PyGODDetection
 
-    folder = out / "pygod_seed"
+    folder = seed_folder(out, corpus)
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / (seed_name(corpus, detector, seed) + ".npy")
     if path.exists():
@@ -124,17 +144,22 @@ def one_seed(corpus: str, detector: str, seed: int, out: Path) -> None:
     print(corpus, detector, seed, round(time.time() - t, 1), "s", flush=True)
 
 
-def pack(out: Path) -> None:
-    for corpus in firstk.CORPORA:
+def pack(out: Path, corpora=firstk.CORPORA) -> None:
+    from catchbench.swegym_board import swegym_board_identity
+
+    for corpus in corpora:
         arrays = {}
+        if corpus == "swegym":
+            arrays["board_identity"] = np.asarray(swegym_board_identity(), dtype="U64")
+        folder = seed_folder(out, corpus)
         for detector in DETECTORS:
             for seed in SEEDS:
-                p = out / "pygod_seed" / (seed_name(corpus, detector, seed) + ".npy")
+                p = folder / (seed_name(corpus, detector, seed) + ".npy")
                 if not p.exists():
                     raise SystemExit(f"missing {p.name}; run the sweep first")
                 arrays[seed_name(corpus, detector, seed)] = np.load(p)
         np.savez_compressed(out / f"pygod_seed_{corpus}.npz", **arrays)
-        print("wrote", out / f"pygod_seed_{corpus}.npz", len(arrays), "vectors")
+        print("wrote", out / f"pygod_seed_{corpus}.npz", len(DETECTORS) * len(SEEDS), "vectors")
 
 
 def sweep(out: Path, jobs: int, detectors, corpora) -> None:
@@ -158,8 +183,8 @@ def sweep(out: Path, jobs: int, detectors, corpora) -> None:
                 running.remove(proc)
                 done += 1
     print("sweep done:", done, "tasks")
-    if set(detectors) == set(DETECTORS) and set(corpora) == set(firstk.CORPORA):
-        pack(out)
+    if set(detectors) == set(DETECTORS):
+        pack(out, corpora)
 
 
 def main() -> int:
@@ -178,6 +203,7 @@ def main() -> int:
         if name == "sweep":
             p.add_argument("--jobs", type=int, default=4)
             p.add_argument("--detectors", nargs="+", choices=DETECTORS, default=list(DETECTORS))
+        if name in ("sweep", "pack"):
             p.add_argument("--corpora", nargs="+", choices=firstk.CORPORA, default=list(firstk.CORPORA))
     args = parser.parse_args()
     if args.mode == "unsup":
@@ -187,7 +213,7 @@ def main() -> int:
     elif args.mode == "sweep":
         sweep(args.out, args.jobs, args.detectors, args.corpora)
     else:
-        pack(args.out)
+        pack(args.out, args.corpora)
     return 0
 
 

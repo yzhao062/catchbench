@@ -204,7 +204,7 @@ def test_check_accepts_exact_block(tmp_path, generated, use_env):
 def test_check_rejects_stale_paper(tmp_path, generated, corruption, message):
     text = generated
     if corruption == "cell":
-        text = text.replace("SWE-Gym & Linear & $+0.147$", "SWE-Gym & Linear & $+0.999$", 1)
+        text = text.replace("SWE-Gym & Linear & $+0.202$", "SWE-Gym & Linear & $+0.999$", 1)
     elif corruption == "missing_begin":
         text = text.replace(ecc._BEGIN, "")
     elif corruption == "missing_end":
@@ -226,7 +226,7 @@ def test_check_rejects_stale_paper(tmp_path, generated, corruption, message):
     assert message in result.stdout
     if corruption == "cell":
         assert b"--- paper/09_appendix.tex" in result.stdout
-        assert b"+0.999" in result.stdout and b"+0.147" in result.stdout
+        assert b"+0.999" in result.stdout and b"+0.202" in result.stdout
 
 
 def test_check_requires_paper_path():

@@ -4,7 +4,7 @@
     python -m paper.views.check_hashes ANSWERS.jsonl [ANSWERS2.jsonl ...] [--json OUT.json]
 
 ``paper/data/request_hashes.json.gz`` is the shipped list of ``[corpus, view, k, run_key, request_sha256]``, one per
-request the paper's judges received (12,843). An answer file is a JSONL of manifest rows (``cbi.manifest.Row``). Only the fields ``corpus``, ``view``, ``k``,
+request the paper's judges received (13,133). An answer file is a JSONL of manifest rows (``cbi.manifest.Row``). Only the fields ``corpus``, ``view``, ``k``,
 ``run_key`` and ``request_sha256`` of each row are used; every other field (the model's reply included) is dropped
 the moment the line is parsed and never inspected, stored or printed. ``*.sends.jsonl`` send journals are refused.
 

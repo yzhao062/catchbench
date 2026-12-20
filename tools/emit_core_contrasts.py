@@ -52,7 +52,7 @@ ARMS = (
      "size_spline_linear_deps.vs.size_spline"),
 )
 _INPUT_DIGESTS = {
-    "swegym": "7f88d94b051f6c4d686b500ace925b81ebbb1e59f0bcf4fc1ac8d2c53c0863f6",
+    "swegym": "6bda246097b0dab7d890fe80f9a85329cc7f96f246b3808caa12741688678b24",  # balanced board (0.2.0)
     "tau": "7877884793e3d6c62d4fcbe20212e39b9e18aa9b3276531f10663da4d2255eb0",
 }
 _APPENDIX = "09_appendix.tex"

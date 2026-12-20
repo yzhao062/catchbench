@@ -33,8 +33,8 @@ C_SEED = 20261128     # e1c/ca/step1_vs_board.py
 C_DRAWS = 10_000
 
 # The note the figure-source slice carries (the original's slice of item d is written by figure-src tooling).
-SLICE_NOTE = ("Slice of experiments/catchbench-impact/r3/extra_numbers.json: item d (first alert, median fraction of "
-              "the run still ahead). Written by make_first_alert.py --slice-from; see figure-src/README.md.")
+SLICE_NOTE = ("Slice of experiments/catchbench-impact/results/balanced/r3/extra_numbers.json (repository-balanced "
+              "SWE-Gym board): item d (first alert, median fraction of the run still ahead).")
 
 
 def rnd(o, nd=4):

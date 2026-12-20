@@ -3,9 +3,9 @@
 A small fixed sample of board runs (the first and the last run of each corpus in ``data/firstk/folds.json``, plus the
 runs with the most and the fewest steps, so the long-trace window cut and the shortest traces are both exercised) is
 loaded from the pinned upstream revisions and rendered; every rendered request's ``request_sha256`` must equal the one
-shipped in ``paper/data/request_hashes.json.gz`` (one hash per corpus, view, k, and run key, exported from the
-frontier answer files and the open judges' final request manifest by ``tools/export_request_hashes.py``; no request
-text is shipped). The test skips, naming the reason, when the pinned corpora or the pinned tokenizers are unavailable;
+shipped in ``paper/data/request_hashes.json.gz`` (one hash per corpus, view, k, and run key; the fixture keeps the
+tau-bench hashes and takes the SWE-Gym hashes from the six redrawn-board request manifests, through
+``tools/export_request_hashes.py``; no request text is shipped). The test skips, naming the reason, when the pinned corpora or the pinned tokenizers are unavailable;
 the pure-Python checks below it run everywhere.
 """
 from __future__ import annotations
@@ -73,7 +73,7 @@ def _stored_hashes() -> dict:
 
 def test_shipped_hashes_cover_every_request():
     stored = _stored_hashes()
-    assert len(stored) == 12843 and all(len(v) == 1 for v in stored.values())
+    assert len(stored) == 13133 and all(len(v) == 1 for v in stored.values())
 
 
 def test_rendered_requests_reproduce_the_stored_request_hashes():

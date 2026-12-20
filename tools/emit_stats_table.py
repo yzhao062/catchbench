@@ -318,7 +318,7 @@ def main() -> int:
     parser.add_argument("--paper", default=os.environ.get("CATCHBENCH_PAPER_DIR"),
                         help="paper source directory (or set CATCHBENCH_PAPER_DIR)")
     parser.add_argument("--firstk", action="store_true",
-                        help="print or check the block on the first-k folds (data/firstk), the folds the manuscript scores every SWE-Gym and tau-bench reader on; tools/emit_firstk_blocks.py regenerates every such block. Prints the manuscript's 41-row subset of the 138 rows.")
+                        help="print or check the block on the first-k folds (data/firstk), the folds the manuscript scores every SWE-Gym and tau-bench reader on; tools/emit_firstk_blocks.py regenerates every such block. Prints the manuscript's 41 selected comparisons.")
     args = parser.parse_args()
     if args.firstk:
         sys.path.insert(0, str(Path(__file__).resolve().parent))

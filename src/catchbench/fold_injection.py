@@ -28,6 +28,8 @@ from typing import Iterator, Sequence
 
 import numpy as np
 
+from catchbench.swegym_board import check_board_identity
+
 ENV = "CATCHBENCH_FOLDS"
 
 _ACTIVE: "FoldAssignment | None" = None
@@ -37,10 +39,17 @@ _ENV_CHECKED = False
 class FoldAssignment:
     """A run-to-fold mapping per corpus, matched to a call by its label vector."""
 
-    def __init__(self, data: dict, path: str | None = None) -> None:
+    def __init__(
+        self,
+        data: dict,
+        path: str | None = None,
+        *,
+        swegym_board: str | None = None,
+    ) -> None:
         self.path = path
         self.n_folds = int(data["n_folds"])
         self.corpora = {}
+        self.board_identities: dict[str, str | None] = {}
         for name, spec in data["corpora"].items():
             labels = np.asarray(spec["labels"], dtype=np.int64)
             fold = np.asarray(spec["fold"], dtype=np.int64)
@@ -49,12 +58,24 @@ class FoldAssignment:
             if set(np.unique(fold).tolist()) != set(range(self.n_folds)):
                 raise ValueError(f"{name}: folds {sorted(set(fold.tolist()))} are not 0..{self.n_folds - 1}")
             self.corpora[name] = (labels, fold)
+            self.board_identities[name] = spec.get("board_identity")
+        if "swegym" in self.corpora:
+            check_board_identity(
+                self.board_identities["swegym"],
+                board=swegym_board,
+                source=path or "fold assignment",
+            )
 
     def match(self, y: Sequence[int]) -> tuple[str, np.ndarray]:
         """The corpus whose label vector equals ``y`` and its fold ids; raises if none does."""
         y = np.asarray(y, dtype=np.int64)
         for name, (labels, fold) in self.corpora.items():
             if len(labels) == len(y) and np.array_equal(labels, y):
+                if name == "swegym":
+                    check_board_identity(
+                        self.board_identities.get(name),
+                        source=self.path or "fold assignment",
+                    )
                 return name, fold
         sizes = {name: len(lab) for name, (lab, _) in self.corpora.items()}
         raise ValueError(f"fold injection: a label vector of length {len(y)} matches no exported "
@@ -69,20 +90,34 @@ class FoldAssignment:
         return [(np.flatnonzero(fold != f), np.flatnonzero(fold == f)) for f in range(self.n_folds)]
 
 
-def load(path: str | os.PathLike) -> FoldAssignment:
-    return FoldAssignment(json.loads(Path(path).read_text(encoding="utf-8")), str(path))
+def load(path: str | os.PathLike, *, swegym_board: str | None = None) -> FoldAssignment:
+    return FoldAssignment(
+        json.loads(Path(path).read_text(encoding="utf-8")),
+        str(path),
+        swegym_board=swegym_board,
+    )
 
 
-def install(path: str | os.PathLike | FoldAssignment | None) -> FoldAssignment | None:
+def install(
+    path: str | os.PathLike | FoldAssignment | None,
+    *,
+    swegym_board: str | None = None,
+) -> FoldAssignment | None:
     """Activate an assignment (a path or a loaded ``FoldAssignment``); ``None`` deactivates."""
     global _ACTIVE, _ENV_CHECKED
     _ENV_CHECKED = True
     if path is None:
         _ACTIVE = None
     elif isinstance(path, FoldAssignment):
+        if "swegym" in path.corpora:
+            check_board_identity(
+                path.board_identities.get("swegym"),
+                board=swegym_board,
+                source=path.path or "fold assignment",
+            )
         _ACTIVE = path
     else:
-        _ACTIVE = load(path)
+        _ACTIVE = load(path, swegym_board=swegym_board)
     return _ACTIVE
 
 

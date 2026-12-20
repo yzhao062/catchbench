@@ -15,7 +15,8 @@ the file paths, and the data layer differ:
 - the Task 4 cross-check and the Task 1 ``r3_paper == r3_live`` comparison read the values they need from
   the paper's five-judge snapshot (``r3_five_judges.json``) as shipped in ``paper/data/historical_refs.json``
   rather than from the whole snapshot; Task 4 compares 25 differences with that snapshot and the five
-  Gemini differences with the regenerated r3, as the original did;
+  Gemini differences with the regenerated r3, as the original did; the snapshot comes from the first
+  SWE-Gym board, so both comparisons run on tau-bench;
 - the markdown and TeX renderers and command line are not vendored; ``paper.replay`` writes the JSON.
 """
 import os
@@ -258,13 +259,14 @@ def build(
             }
 
     # ------------------------------------------------------------------------------------------
-    # Task 1 checks against the paper's five-judge snapshot (historical_refs.json); Task 6 against the regenerated results
+    # Task 1 checks against the paper's five-judge snapshot (historical_refs.json, first SWE-Gym board, so tau-bench
+    # only); Task 6 against the regenerated results
     # ------------------------------------------------------------------------------------------
     r3_live = saved_r3
     ex = {"a": saved_extra_a, "d": saved_extra_d}
     m2 = saved_m2
     t1_repro = {}
-    for c in CORPORA:
+    for c in ("taubench",):
         for j in OPEN:
             for p in CONTROL_POINTS:
                 assert r3_paper[c]["controls"][j][str(p)] == r3_live[c]["controls"][j][str(p)]

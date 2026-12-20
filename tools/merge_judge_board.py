@@ -76,7 +76,9 @@ def main() -> int:
     args = parser.parse_args()
 
     from catchbench import _reuse  # noqa: F401
-    from catchbench.llm_judge import _score_vector, load_cache, load_judge_runs, run_key
+    from catchbench.llm_judge import (
+        _is_empty_prediction, _run_rank_rows, _score_vector, load_cache, load_judge_runs, run_key,
+    )
     from catchbench.post import PostLocalization
 
     task = PostLocalization()
@@ -84,10 +86,10 @@ def main() -> int:
     runs = load_judge_runs()
 
     def metrics(preds: dict) -> np.ndarray:
-        scores = np.concatenate([
-            _score_vector(preds[run_key(run)], len(run["steps"])) for run in runs
-        ])
-        return st._localization_metrics(scores, task.groups, task.mistake_row)
+        # Per-run rows as the board scores them: an empty prediction scores 0 on every metric.
+        chunks = [_score_vector(preds[run_key(run)], len(run["steps"])) for run in runs]
+        empty = [_is_empty_prediction(preds[run_key(run)]) for run in runs]
+        return _run_rank_rows(chunks, empty, task.groups, task.mistake_row)
 
     def top_step(preds: dict) -> list[int]:
         return [int(np.argsort(-_score_vector(preds[run_key(r)], len(r["steps"])), kind="stable")[0])

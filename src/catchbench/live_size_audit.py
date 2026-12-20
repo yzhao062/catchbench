@@ -2,8 +2,9 @@ r"""LIVE prefix size control: the endpoint audit's matched arms, read at every p
 
 The POST board reports the dependency increment against a LINEAR size reference. ``detection_audit``
 exists because that reference is a modelling choice rather than a fact about the features, and on
-SWE-Gym the choice decides the sign: the increment is ``+0.142`` against the linear size model and
-``-0.010`` against a fixed cubic spline over the same four size columns. The LIVE board carries the
+the shard-order SWE-Gym board of 0.1.x, where this module's committed record was run, the choice
+decides the sign: the increment is ``+0.142`` against the linear size model and ``-0.010`` against a
+fixed cubic spline over the same four size columns. The LIVE board carries the
 linear reading at four prefixes and carries no flexible size reference anywhere, so the same
 question is open at the 25 percent prefix, which is the cell the early-warning claim rests on. This
 module scores the matched control there, and at the other three prefixes beside it.
@@ -34,8 +35,8 @@ estimand is the ROC-AUC of an arm's five-seed-averaged out-of-fold failure proba
 interval is paired on those vectors; a mean fold score discards both the vectors and the pairing.
 The mean of fold AUCs is kept beside it as a separate reproduction quantity, because it is what the
 board prints and what the published prefix cells are checked against. The two are not
-interchangeable: on SWE-Gym at 25 percent the published out-of-fold contrast is ``+0.101`` while the
-displayed ``0.742`` minus ``0.629`` is about ``0.112``.
+interchangeable: on the shard-order SWE-Gym board at 25 percent the recorded out-of-fold contrast is
+``+0.101`` while the displayed ``0.742`` minus ``0.629`` is about ``0.112``.
 
 Row identifiers are not recovered here. ``detection.run_identities`` is typed to ``PostDetection``
 and replays under POST's ``len(steps) >= 2`` filter, and ``tools/statistical_tests.py`` already

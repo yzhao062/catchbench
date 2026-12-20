@@ -4,14 +4,14 @@ Table 2 prints, for each LIVE corpus, the spread of the entrants' within-fold RO
 seven prefixes k = 4, 6, 8, 12, 16, 24, and 32 steps (the E1 definition, in which a reader sees only the
 first k steps of a run). The entrants of that spread are the size curve + dependencies, the two
 classifiers that read the full prefix vocabulary, and the six zero-shot judges. The per-prefix values
-come from the E1 experiments, which this repository does not rerun because they read the judges' answers;
-``data/firstk/e1_live.json`` keeps the per-prefix cells, the run counts, and the digest of the file they
-were read from, and ``tools/emit_boards_table.py --firstk`` prints the rows from that record alone.
+come from the six-judge R3 results, which ``python -m paper.replay --check`` regenerates from the shipped
+answers as ``paper/golden/r3_six_judges.json``; ``data/firstk/e1_live.json`` keeps the per-prefix cells,
+the run counts, and the digest of the file they were read from, and ``tools/emit_boards_table.py --firstk`` prints the rows from that record alone.
 
     python tools/firstk_e1_live.py <E1 results .json> [--out data/firstk/e1_live.json]
 
-The input is the six-judge results file of the E1 impact experiments
-(``r3_results_<judges>.json``: per corpus, ``points[k].auc[reader].auc`` and ``points[k].n_runs``).
+The input is that six-judge results file (``paper/golden/r3_six_judges.json``, a copy of the E1 impact
+experiments' ``r3_results_<judges>.json``: per corpus, ``points[k].auc[reader].auc`` and ``points[k].n_runs``).
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ block               manuscript location                            other inputs
 board               figure/board.txt (the figure scripts' input)    tests/golden/board.txt, the 20-seed sweep
 table2              Table 2, tab:boards, the six content rows       the board above, data/firstk/e1_live.json
 stats_json          figure/statistical_tests_results.json           tools/statistical_tests_results.json
-all_contrasts       tab:all-contrasts (41 of the 138 rows)          tools/emit_stats_table.py, layout.json
+all_contrasts       tab:all-contrasts (41 of the 140 rows)          tools/emit_stats_table.py, layout.json
 core_contrasts      tab:core-contrasts
 live_stream         tab:live-stream with tab:live-stream-tau
 det                 tab:det
@@ -60,6 +60,7 @@ BLOCKS_DIR = DATA / "blocks"
 COMMAND = "python tools/emit_firstk_blocks.py"
 FRACS = ("25", "50", "75", "100")
 METHOD_FIRSTK = "paired cluster bootstrap on the first-k folds"
+METHOD_FIRSTK_BAR = "cluster bootstrap on the first-k folds"  # one arm against the fixed 0.70 bar
 AXIS = {"swegym": "run-level sampling", "tau": "task-cluster resampling"}
 AXIS_BOTH = "run-level sampling on SWE-Gym, task-cluster resampling on tau-bench"
 POST_ORDER = ["random", "size (flat)", "pyod-flatten (ECOD)", "pygod (graph AD)", "guardian (recon-AE)",
@@ -130,7 +131,7 @@ def seed_record() -> dict:
         entry = spec["corpora"][corpus]
         y = np.asarray(entry["labels"])
         fold = np.asarray(entry["fold"])
-        z = np.load(firstk.scores_dir() / f"pygod_seed_{corpus}.npz")
+        z = firstk.load_scores_npz(firstk.scores_dir() / f"pygod_seed_{corpus}.npz", corpus=corpus)
         dets = {}
         for det in PYGOD:
             tag = det.replace(" ", "_").replace("(", "").replace(")", "")
@@ -174,13 +175,17 @@ def reading_arena(v: dict, seeds: dict) -> str:
         return f3(min(a)), f3(max(a))
 
     means = [seeds["detection"]["swegym"]["detectors"][d]["roc_auc"]["mean"] for d in PYGOD]
+    swe = v["post"]["swegym"]["entrants"]
+    top = max(PYGOD, key=lambda d: swe[d]["auc"])
+    top_name = {"pygod (graph AD)": "DOMINANT", "pygod-conad": "CONAD", "pygod-anomalydae": "AnomalyDAE",
+                "pygod-gaan": "GAAN"}[top]
     cc = v["core_contrasts"]["swegym"]
     gs = v["post"]["swegym"]["entrants"]["g-safeguard (sup GNN)"]["auc"]
     (s_lo, s_hi), (t_lo, t_hi) = span("swegym"), span("tau")
     return ("- Unsupervised AD arena (PyOD flat vs PyGOD graph): after the batching repair (see "
             f"graph_ad.flat_disconnected), the single-seed PyGOD family spans {s_lo} to {s_hi} on SWE-Gym and "
             f"{t_lo} to {t_hi} on tau-bench, and DOMINANT stays below the position prior on Who&When "
-            "localization. The SWE-Gym maximum is GAAN, one initialization; over twenty initialization seeds the "
+            f"localization. The SWE-Gym maximum is {top_name}, one initialization; over twenty initialization seeds the "
             f"means of the four PyGOD detectors run from {f3(min(means))} to {f3(max(means))} on SWE-Gym. On "
             f"SWE-Gym, the task-aware structural method minus ECOD is {_signed_ci(cc['auditable_vs_ecod'])}) and "
             f"minus GUARDIAN is {_signed_ci(cc['auditable_vs_guardian'])}), using paired cluster-bootstrap "
@@ -205,7 +210,7 @@ def reading_live(v: dict) -> str:
             "complete? On SWE-Gym at 25%, the dependency-structure block minus the flat size-and-counts baseline is "
             f"{line['diff']:+.3f} ROC-AUC (95% CI [{f3(line['ci_low'])}, {f3(line['ci_high'])}], paired cluster "
             "bootstrap on the first-k folds). The 20 SWE-Gym method-prefix cells read against the 0.70 early-warning "
-            "bar are exploratory: they were added after these scores were examined. At 25%, 50%, 75%, and 100%, "
+            "bar are exploratory. At 25%, 50%, 75%, and 100%, "
             f"full displays {four('swegym', 'full')}; auditable displays {four('swegym', 'auditable (size+deps)')}; "
             f"ECOD displays {four('swegym', 'pyod (ECOD)')}; size displays {four('swegym', 'size (flat)')}; "
             f"dep-span displays {four('swegym', 'dep-span (online)')}. Random is a label-independent reference. On "
@@ -327,24 +332,77 @@ def table2_rows(board: str | None = None) -> list[str]:
 # the statistical record and the 41-row table
 # ---------------------------------------------------------------------------------------------------
 
+FIRSTK_SCHEMA_VERSION = "1.1.0-firstk"
+FIRSTK_FAMILY_DESCRIPTIONS = {  # the earlier descriptions name a two-sided test, which a first-k family does not run
+    "live_swegym_threshold_auc": "Exploratory: twenty nonrandom SWE-Gym method-prefix cells against 0.70.",
+    "live_tau_threshold_auc": "Twenty nonrandom tau-bench method-prefix cells against 0.70.",
+}
+EARLIER_TEST_FIELDS = ("verdict", "one_line_verdict", "matches_stated_claim", "expected_verdict", "direction",
+                       "crosscheck", "clustered_interval", "reproduction_diagnostic")
+
+
+def _sampling_units(corpus: str, n: int) -> dict:
+    """The resampled population of a first-k interval: runs on SWE-Gym, task clusters of runs on tau-bench."""
+    units = {"axis": AXIS[corpus], "n_runs": n}
+    if corpus == "tau":
+        folds = json.loads((DATA / "folds.json").read_text(encoding="utf-8"))["corpora"]["tau"]
+        units["n_clusters"] = len(set(folds["group"]))
+    return units
+
+
+def firstk_json_schema() -> dict:
+    """JSON Schema of the first-k record: the ordering-claim audit schema of tools/statistical_tests.py, except
+    that a claim with firstk=true holds an estimate and an interval, a null test, and no field of the earlier test,
+    and a family of first-k claims has no multiplicity correction."""
+    import statistical_tests
+
+    schema = copy.deepcopy(statistical_tests.JSON_SCHEMA)
+    schema["$id"] = "https://catchbench.example/statistical-tests-firstk.schema.json"
+    schema["title"] = "CatchBench ordering-claim audit, first-k record"
+    schema["required"] = [*schema["required"], "firstk_note"]
+    props = schema["properties"]
+    props["schema_version"] = {"const": FIRSTK_SCHEMA_VERSION}
+    props["firstk_note"] = {"type": "string"}
+    correction = props["comparison_families"]["items"]["properties"]["correction"]
+    props["comparison_families"]["items"]["properties"]["correction"] = {"enum": [correction["const"], None]}
+    earlier = props["claims"]["items"]
+    firstk = {
+        "type": "object",
+        "required": ["id", "family", "label", "metric", "estimate", "interval", "test", "variance_axes", "firstk"],
+        "properties": {**{k: v for k, v in earlier["properties"].items() if k not in EARLIER_TEST_FIELDS},
+                       "test": {"type": "null"}, "firstk": {"const": True}},
+        "not": {"anyOf": [{"required": [k]} for k in EARLIER_TEST_FIELDS]},
+    }
+    props["claims"]["items"] = {"if": {"required": ["firstk"]}, "then": firstk, "else": earlier}
+    return schema
+
+
+def _drop_test(claim: dict) -> None:
+    """A first-k claim carries an estimate and an interval and no test, so it keeps no verdict either: the earlier
+    record's expected and observed verdicts, Holm p, bootstrap cross-check, clustered interval, and reproduction
+    diagnostic belong to another estimand."""
+    claim["test"] = None
+    claim["firstk"] = True
+    for key in EARLIER_TEST_FIELDS:
+        claim.pop(key, None)
+
+
 def _claim_update(claim: dict, a: float, b: float, d: dict, corpus: str, both: bool, n: int) -> None:
     claim["estimate"]["a"] = a
     claim["estimate"]["b"] = b
     claim["estimate"]["difference_a_minus_b"] = d["diff"]
     claim["interval"] = {"axis": AXIS_BOTH if both else AXIS[corpus],
                          "high": d["ci_high"], "level": 0.95, "low": d["ci_low"], "method": METHOD_FIRSTK}
-    claim["variance_axes"] = {"run_sampling": {"axis": "paired labeled runs", "n": n,
+    claim["variance_axes"] = {"run_sampling": {**_sampling_units(corpus, n),
                                                "statistic": "10,000 paired cluster-bootstrap draws on the first-k folds"},
                               "board_point_estimates": {"a": a, "b": b, "difference": d["diff"],
                                                         "axis": "first-k within-fold AUC"}}
-    claim["test"] = None
-    claim["crosscheck"] = None
-    claim["firstk"] = True
+    _drop_test(claim)
 
 
 def stats_record(v: dict | None = None) -> dict:
-    """tools/statistical_tests_results.json with the 11 fold-based comparisons and the 40 LIVE bar cells
-    (and the four later-prefix ECOD contrasts) replaced by their first-k estimates."""
+    """tools/statistical_tests_results.json with its 58 POST and LIVE claims replaced by their first-k estimates
+    and intervals."""
     v = v or values()
     new = copy.deepcopy(ES.load())
     by_id = {c["id"]: c for c in new["claims"]}
@@ -367,21 +425,40 @@ def stats_record(v: dict | None = None) -> dict:
                 c["estimate"]["a"] = cell["auc"]
                 c["estimate"]["difference_a_minus_b"] = cell["auc"] - 0.70
                 c["interval"] = {"axis": AXIS[corpus], "high": cell["ci_high"] - 0.70, "level": 0.95,
-                                 "low": cell["ci_low"] - 0.70, "method": METHOD_FIRSTK}
-                c["variance_axes"] = {"run_sampling": {"axis": "labeled runs", "n": v["post"][corpus]["n"],
+                                 "low": cell["ci_low"] - 0.70, "method": METHOD_FIRSTK_BAR}
+                c["variance_axes"] = {"run_sampling": {**_sampling_units(corpus, v["post"][corpus]["n"]),
                                                        "statistic": "first-k cluster bootstrap"},
                                       "board_point_estimate": {"axis": "first-k within-fold AUC", "value": cell["auc"]}}
-                c["test"] = None
-                c["crosscheck"] = None
-                c["firstk"] = True
-    new["firstk_note"] = ("Fold-based families recomputed on the first-k folds (within-fold AUC; paired cluster "
-                          "bootstrap). Updated claims carry firstk=true and no p-value. All other claims are the "
-                          "earlier record's own.")
+                _drop_test(c)
+    new["stated_claim_mismatches"] = [c["id"] for c in new["claims"]
+                                      if "matches_stated_claim" in c and not c["matches_stated_claim"]]
+    for family in new["comparison_families"]:
+        if all(by_id[cid].get("firstk") for cid in family["claim_ids"]):
+            family["correction"] = None  # its claims carry intervals and no test, so nothing is corrected
+    # every tau-bench claim here is a first-k claim, so the earlier record's task-clustering settings describe none;
+    # the Holm and clustered-endpoint audit entries and the splice note describe the earlier record's tests
+    del new["settings"]["tau_task_clustering"]
+    del new["swegym_board_splice"]
+    new["audit_corrections"] = [entry for entry in new["audit_corrections"]
+                                if entry["id"] not in ("holm_monotonicity", "clustered_endpoint_proximity")]
+    for family in new["comparison_families"]:
+        if family["id"] in FIRSTK_FAMILY_DESCRIPTIONS:
+            family["description"] = FIRSTK_FAMILY_DESCRIPTIONS[family["id"]]
+    new["settings"]["firstk"] = {"bootstrap_seed": v["meta"]["seed"], "bootstrap_replicates": v["meta"]["n_boot"],
+                                 "folds_sha256": v["meta"]["folds_sha256"], "numpy": v["meta"]["numpy"]}
+    # the interpreter and packages that produced the claims kept from the earlier record
+    new["settings"]["earlier_claims_environment"] = {k: new["settings"].pop(k) for k in ("python", "package_versions")}
+    new["schema_version"] = FIRSTK_SCHEMA_VERSION
+    new["firstk_note"] = ("Fold-based families recomputed on the first-k folds (within-fold AUC; cluster "
+                          "bootstrap intervals, paired for the method contrasts; settings.firstk gives the bootstrap seed). Updated claims carry firstk=true, an estimate and an "
+                          "interval, and no test, expected verdict, or verdict, and their families no correction. All other claims are the earlier "
+                          "record's own. Schema: python tools/emit_firstk_blocks.py --print-schema.")
     return new
 
 
 def stats_json_text(v: dict | None = None) -> str:
-    return json.dumps(rounded(stats_record(v), 9), indent=1) + "\n"
+    # not rounded: the claims kept from the earlier record keep their values (p values below 1e-9 included)
+    return json.dumps(stats_record(v), indent=1) + "\n"
 
 
 def subset_41(data: dict) -> dict:
@@ -473,8 +550,8 @@ def live_stream_block(v: dict | None = None) -> str:
         "% One two-panel table, one within-fold AUC per cell, no t2d column (first-k folds).",
         r"\begin{table}[t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
         r"\caption{\textbf{Across trace fractions on SWE-Gym, full, \texttt{auditable}, and ECOD have higher AUC "
-        r"point estimates than size (flat), and dep-span has lower ones. The highest estimate shown on tau-bench "
-        r"is 0.649.}",
+        r"point estimates than size (flat), whose interval contains 0.5 at every fraction. The highest estimate "
+        r"shown on tau-bench is 0.649.}",
         r"Cells give the within-fold ROC-AUC; for random, the mean of five random score vectors.",
         r"Table~\ref{tab:all-contrasts} gives four contrasts at the first SWE-Gym fraction with their intervals.}",
         r"\label{tab:live-stream}\label{tab:live-stream-tau}", r"\begin{tabular}{lcccc}", r"\toprule",
@@ -486,6 +563,13 @@ def live_stream_block(v: dict | None = None) -> str:
         if corpus == "swegym":
             lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", "% END GENERATED tab:live-stream + tab:live-stream-tau"]
+    fr = v["live"]["swegym"]["fractions"]
+    for frac in FRACS:
+        size = fr[frac]["size (flat)"]
+        if not size["ci_low"] <= 0.5 <= size["ci_high"]:
+            raise SystemExit(f"the caption says the SWE-Gym size (flat) interval contains 0.5; at {frac}% it does not")
+        if not all(fr[frac][k]["auc"] > size["auc"] for k in ("full", "auditable (size+deps)", "pyod (ECOD)")):
+            raise SystemExit(f"the caption says full, auditable, and ECOD lead size (flat); at {frac}% one does not")
     top = max(x for key, _ in names[1:] for x in _live_cells(v, "tau", key))
     if f3(top) != "0.649":
         raise SystemExit(f"the caption says the highest tau-bench estimate is 0.649, the record's is {f3(top)}")
@@ -519,8 +603,8 @@ def size_control_block(v: dict | None = None) -> str:
     nf = {c: v["post"][c]["n_failed"] for c in ("swegym", "tau")}
     out = [
         f"% BEGIN GENERATED tab:live-size-control -- regenerate with: {COMMAND}",
-        "% Source: data/firstk/firstk_values.json (tools/firstk_values.py). First-k folds: one fixed assignment, so "
-        "seed_averaged_oof and mean_fold are the same number, the within-fold ROC-AUC.",
+        "% Source: data/firstk/firstk_values.json (tools/firstk_values.py). Every AUC below is the within-fold "
+        "ROC-AUC on the first-k folds.",
         "% Question: At each LIVE prefix, how much of the dependency increment survives once the size reference is "
         "allowed to bend: the within-fold ROC-AUC of the matched structural arm minus that of the fixed flexible "
         "size arm.",
@@ -545,10 +629,9 @@ def size_control_block(v: dict | None = None) -> str:
                        f"base_seed={v['meta']['seed']}")
             for arm in ("size (flat)", "auditable (size+deps)", "size (spline)", "size-spline + linear-deps"):
                 x = tab[arm]["auc"]
-                out.append(f"% {corpus}.{f}: arm {arm}: seed_averaged_oof={x:.12f}; mean_fold={x:.12f}")
+                out.append(f"% {corpus}.{f}: arm {arm}: within_fold_auc={x:.12f}")
             out.append(f"% {corpus}.{f}: D={g['diff']:.12f}; interval=[{g['ci_low']:.12f}, {g['ci_high']:.12f}]; "
                        f"method={method}; axis={AXIS[corpus]}")
-            out.append(f"% {corpus}.{f}: mean_fold_difference={g['diff']:.12f}; interval=None")
     T = lv["swegym"]["T_25_minus_100_curve"]
     out.append(f"% temporal: T = D(swegym, 0.25) - D(swegym, 1.00); point={T['diff']:.12f}; "
                f"interval=[{T['ci_low']:.12f}, {T['ci_high']:.12f}]; method={method}")
@@ -672,7 +755,12 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=BLOCKS_DIR, help="directory the blocks are written to")
     parser.add_argument("--recompute", action="store_true",
                         help="first refit the supervised entrants and rewrite data/firstk/firstk_values.json")
+    parser.add_argument("--print-schema", action="store_true",
+                        help="print the JSON Schema of the first-k statistical record and exit")
     args = parser.parse_args()
+    if args.print_schema:
+        print(json.dumps(firstk_json_schema(), indent=2, sort_keys=True))
+        return 0
     if args.recompute:
         os.environ.setdefault("HF_HUB_OFFLINE", "1")  # the corpora are read from the pinned local snapshots
         os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")

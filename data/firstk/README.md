@@ -36,7 +36,7 @@ It refits the supervised entrants with this package's own classes (about one min
 python tools/emit_firstk_blocks.py --check --paper <manuscript directory>
 ```
 
-Each existing emitter prints its own block with `--firstk` (`emit_boards_table.py`, `emit_stats_table.py`, `emit_core_contrasts.py`, `emit_live_prefix_table.py`, `emit_live_size_audit_table.py`, `pygod_seed_stability.py`), and `--firstk --check --paper <dir>` compares just that block.
+Six existing tools regenerate their own block with `--firstk`: `emit_boards_table.py`, `emit_stats_table.py`, `emit_core_contrasts.py`, `emit_live_prefix_table.py`, and `emit_live_size_audit_table.py` print it, and `pygod_seed_stability.py` writes it to `data/firstk/blocks/` or to `--output`. `--firstk --check --paper <dir>` compares just that block.
 
 ## Rebuilding the saved score vectors
 

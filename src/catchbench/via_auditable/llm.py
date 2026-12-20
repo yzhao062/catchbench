@@ -82,7 +82,6 @@ class LLMJudge(_build.Entry):
                           f"the cache records {recorded!r}")
 
     def evaluate(self, task):
-        from agent_failure_localization import _rank_metrics
         from auditable.llm import FixedResponseBackend
         from auditable.methods import get_method
 
@@ -93,7 +92,9 @@ class LLMJudge(_build.Entry):
         # content, and Who&When holds two pairs of runs with identical steps and text whose recorded
         # answers (and, for one pair, gold steps) differ.
         if self.method == "all_at_once":
-            chunks = []
+            from ..llm_judge import _judge_rank_metrics
+
+            chunks, empty = [], []
             for i, (run, rec) in enumerate(zip(view.runs, recorded)):
                 judge = cls(backend=FixedResponseBackend([rec["raw"]]), model=self.model)
                 pred = judge.predict(run)
@@ -102,7 +103,8 @@ class LLMJudge(_build.Entry):
                 if list(pred["ranking"]) != list(rec["ranking"]):
                     raise self._mismatch(i, "ranking", pred["ranking"], rec["ranking"])
                 chunks.append(_build.consume(judge).step_scores(run))  # served from the judge's cache
-            metrics = _rank_metrics(np.concatenate(chunks), view.groups, view.mistake_row)
+                empty.append(pred["top"] is None and not list(pred["ranking"]))  # parse failure: scores 0
+            metrics = _judge_rank_metrics(chunks, empty, view.groups, view.mistake_row)
             return dict(zip(_METRICS, (float(v) for v in metrics)))
         hits = []
         for i, (run, rec, mistake) in enumerate(zip(view.runs, recorded, view.mistakes)):

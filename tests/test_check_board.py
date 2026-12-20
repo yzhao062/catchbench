@@ -328,7 +328,7 @@ def test_clean_fixture_passes():
     number_problems, seen, board_backed, allowed = cb.check_prose_numbers(
         real, blocks, cb.PROSE_NUMBER_ALLOWLIST)
     assert number_problems == []
-    assert (seen, board_backed, allowed) == (261, 109, 152)
+    assert (seen, board_backed, allowed) == (262, 108, 154)
     names = [allowance.name for allowance in cb.PROSE_NUMBER_ALLOWLIST]
     assert len(names) == len(set(names))
     assert all(allowance.values and allowance.reason.strip() and allowance.context_contains.strip()
@@ -358,7 +358,7 @@ def test_clean_fixture_passes():
         p.message for p in shifted.problems)
     shifted_lines = {q.line for q in shifted.problems}
     assert all(p.line + 20 in shifted_lines for p in baseline.problems if p.line is not None)
-    assert baseline.comparative_claimed == shifted.comparative_claimed == 15
+    assert baseline.comparative_claimed == shifted.comparative_claimed == 14
 
     # Removing one paragraph stales the allowances and the board claim anchored inside it, and
     # nothing else. Which entries those are is computed from the removed text rather than listed,
@@ -999,7 +999,7 @@ def test_shipped_specs_resolve_against_the_committed_golden():
     claim_problems, seen, claimed = cb.check_board_claims(
         REAL_README.read_text(encoding="utf-8"), blocks, counts, stats, cb.BOARD_CLAIMS)
     assert claim_problems == []
-    assert seen == claimed == len(cb.BOARD_CLAIMS) == 15
+    assert seen == claimed == len(cb.BOARD_CLAIMS) == 14
 
     # The 8-model Who&When band is bound to the record and ordered by nothing inside it.
     localization = next(entry for entry in cb.BOARD_CLAIMS

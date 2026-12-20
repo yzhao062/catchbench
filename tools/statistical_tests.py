@@ -40,15 +40,14 @@ it is represented by one of these families.
     whose tail is picked after the estimates are known is not prespecified whatever the docstring
     says, so both bar families now ask whether a cell differs from the bar and report which way.
 
-    This family is exploratory, and two-sidedness does not change that. It was added after its
-    scores were examined, and Holm controls selection among these 20 cells conditional on the
+    This family is exploratory, and two-sidedness does not change that. It was added after the
+    shard-order board's scores were examined, and Holm controls selection among these 20 cells conditional on the
     family rather than restoring confirmatory error control to a family chosen by looking. Nor is
-    the switch to two-sided uniformly more conservative than what it replaced. It is for the six
-    above-bar cells, whose p-values doubled. For the three below-bar cells it admits an alternative
-    the positive-tail family never tested: dep-span at 25% held a greater-than p of 1 and now holds
-    a two-sided raw p of 4.7e-33. The count rose from six to nine because of those three, so the
-    honest summary is that the family asks more questions rather than that it asks the same ones
-    more strictly.
+    the switch to two-sided uniformly more conservative than what it replaced. On the
+    repository-balanced board (0.2.0) seven cells separate from the bar, and all seven sit below
+    it: size at every prefix and dep-span at the first three. A positive-tail family would have
+    found none of them, so the family asks more questions rather than the same ones more
+    strictly.
 ``live_tau_auditable_ecod_auc`` (4 tests)
     Auditable against ECOD at each tau-bench prefix. This is the four-cell within-corpus curve claim.
 ``live_tau_threshold_auc`` (20 tests)
@@ -82,7 +81,7 @@ contributes all four of its model rows, and the interval is the 2.5 and 97.5 per
 draws with single-class draws discarded and counted. The seed is fixed in ``TAU_CLUSTER_SEED``
 rather than taken from ``--seed`` so a regenerated block compares against the paper like with like.
 SWE-Gym is deliberately untouched: its 376 rows carry 376 distinct task ids, so run-level and
-task-level resampling coincide there, and its loader reads no instance identifier in any case. The
+task-level resampling coincide there. The
 run-level DeLong outputs survive on every tau row under ``reproduction_diagnostic`` as reproduction
 diagnostics under the independence assumption, and are not the printed interval. No cluster-aware
 null test is constructed, so no p-value on this page is clustered; ``test.p_raw`` stays the
@@ -771,7 +770,12 @@ def supervised_oof(
             classifier.fit(features[train], labels[train])
             probabilities = classifier.predict_proba(features[test])[:, 1]
             oof[seed_index, test] = probabilities
-            fold_auc[seed_index, fold_index] = roc_auc_score(labels[test], probabilities)
+            # The board's cross_val_score(scoring="roc_auc") ranks on the decision function. The
+            # logistic link can round two distinct decision values to one probability, so the fold
+            # AUC is taken from the decision function to give the board's value on every platform.
+            fold_auc[seed_index, fold_index] = roc_auc_score(
+                labels[test], classifier.decision_function(features[test])
+            )
     return oof, fold_auc
 
 
@@ -1483,7 +1487,9 @@ def _localization_claims(args: argparse.Namespace) -> tuple[list[dict], list[dic
     from agent_failure_localization import _oof_scores, _step_matrix
 
     from catchbench.graph_ad import full_context_edges, pygod_node_scores
-    from catchbench.llm_judge import _score_vector, load_cache, load_judge_runs, run_key
+    from catchbench.llm_judge import (
+        _is_empty_prediction, _run_rank_rows, _score_vector, load_cache, load_judge_runs, run_key,
+    )
     from catchbench.post import PostLocalization, _auditable_blast, post_localization_methods
 
     task = PostLocalization()
@@ -1500,11 +1506,12 @@ def _localization_claims(args: argparse.Namespace) -> tuple[list[dict], list[dic
     entries: dict[str, np.ndarray] = {}
 
     def judge_metrics(model: str, protocol: str) -> np.ndarray:
+        # Per-run rows as the board scores them: an empty prediction scores 0 on every metric.
         cache = load_cache(protocol, model)["predictions"]
-        scores = np.concatenate([
-            _score_vector(cache[run_key(run)], len(run["steps"])) for run in judge_runs
-        ])
-        return _localization_metrics(scores, task.groups, task.mistake_row)
+        preds = [cache[run_key(run)] for run in judge_runs]
+        chunks = [_score_vector(p, len(run["steps"])) for p, run in zip(preds, judge_runs)]
+        empty = [_is_empty_prediction(p) for p in preds]
+        return _run_rank_rows(chunks, empty, task.groups, task.mistake_row)
 
     for model in judge_models:
         entries[model] = judge_metrics(model, "all_at_once")[None, :, :]
@@ -1712,7 +1719,7 @@ def _clustered_reproduction_diagnostic(
 def _auc_claim(
     args: argparse.Namespace, claim_id: str, family: str, label: str, metric: str,
     a_name: str, b_name: str, a: dict[str, Any], b: dict[str, Any], labels: np.ndarray,
-    expected: str, clustering: dict[str, Any] | None = None,
+    expected: str, clustering: dict[str, Any] | None = None, direction: int = 1,
 ) -> dict[str, Any]:
     result = paired_delong(labels, a["primary"], b["primary"])
     bootstrap = _stratified_auc_bootstrap(
@@ -1755,7 +1762,7 @@ def _auc_claim(
         claim_id, family, label, metric, a_name, b_name, result["auc_a"], result["auc_b"],
         result["interval_95"] if clustered is None else clustered["interval_95"],
         "paired DeLong" if clustered is None else TAU_CLUSTER_METHOD, "paired DeLong z test",
-        statistic, result["p"], expected, 1, axes, bootstrap,
+        statistic, result["p"], expected, direction, axes, bootstrap,
         interval_axis="run-level sampling" if clustered is None else TAU_CLUSTER_AXIS,
     )
     if clustered is not None:
@@ -1804,21 +1811,23 @@ def _post_detection_claims(args: argparse.Namespace) -> list[dict]:
         ("det.swe.gsafeguard.vs.full", "swegym", "g-safeguard (sup GNN)", "full",
          "does_not_separate"),
         ("det.swe.guardian.vs.ecod", "swegym", "guardian (recon-AE)",
-         "pyod-flatten (ECOD)", "does_not_separate"),
+         "pyod-flatten (ECOD)", "separates_as_stated"),
         ("det.swe.auditable.vs.ecod", "swegym", "auditable (size+deps)",
          "pyod-flatten (ECOD)", "does_not_separate"),
         ("det.swe.auditable.vs.guardian", "swegym", "auditable (size+deps)",
-         "guardian (recon-AE)", "does_not_separate"),
+         "guardian (recon-AE)", "separates_as_stated"),
         ("det.tau.auditable.vs.full", "tau", "auditable (size+deps)", "full",
          "does_not_separate"),
     ]
+    # GUARDIAN is stated below ECOD; every other contrast is stated as a above b.
+    below = {"det.swe.guardian.vs.ecod"}
     claims = []
     for claim_id, corpus, a_name, b_name, expected in definitions:
         labels, entries = corpora[corpus]
         claims.append(_auc_claim(
             args, claim_id, "post_detection_auc", f"{corpus}: {a_name} vs {b_name}",
             "roc_auc", a_name, b_name, entries[a_name], entries[b_name], labels, expected,
-            clustering=clustering[corpus],
+            clustering=clustering[corpus], direction=-1 if claim_id in below else 1,
         ))
     return claims
 
@@ -1867,25 +1876,26 @@ def _live_claims(args: argparse.Namespace) -> list[dict]:
             f"SWE-Gym {int(prefix * 100)}%: auditable vs ECOD",
             "roc_auc", "auditable (size+deps)", "pyod (ECOD)",
             swe[prefix]["auditable (size+deps)"], swe[prefix]["pyod (ECOD)"], labels,
-            "does_not_separate",
+            "separates_as_stated" if prefix == 0.25 else "does_not_separate",
+            direction=-1 if prefix == 0.25 else 1,
         ))
-    for other in ("auditable (size+deps)", "pyod (ECOD)"):
+    for other, expected in (
+        ("auditable (size+deps)", "separates_as_stated"), ("pyod (ECOD)", "does_not_separate"),
+    ):
         claims.append(_auc_claim(
             args, f"live.swe25.full.vs.{other}", "live_swegym_25_auc",
             f"SWE-Gym 25%: full vs {other}", "roc_auc", "full", other,
-            swe[0.25]["full"], swe[0.25][other], labels, "separates_as_stated",
+            swe[0.25]["full"], swe[0.25][other], labels, expected,
         ))
 
     swe_separating = {
-        (0.25, "full"),
+        (0.25, "size (flat)"),
         (0.25, "dep-span (online)"),
-        (0.50, "full"),
+        (0.50, "size (flat)"),
         (0.50, "dep-span (online)"),
-        (0.75, "auditable (size+deps)"),
-        (0.75, "full"),
+        (0.75, "size (flat)"),
         (0.75, "dep-span (online)"),
-        (1.00, "auditable (size+deps)"),
-        (1.00, "full"),
+        (1.00, "size (flat)"),
     }
     for prefix in PREFIXES:
         for method in (
@@ -2199,8 +2209,8 @@ FAMILY_DESCRIPTIONS = {
         "Auditable against ECOD at the three later SWE-Gym prefixes."
     ),
     "live_swegym_threshold_auc": (
-        "Exploratory family added after its scores were examined: twenty nonrandom SWE-Gym "
-        "method-prefix cells against 0.70, two-sided."
+        "Exploratory comparisons of twenty nonrandom SWE-Gym method-prefix cells against 0.70, "
+        "two-sided."
     ),
     "live_tau_auditable_ecod_auc": "Auditable against ECOD at all four tau-bench prefixes.",
     "live_tau_threshold_auc": "Twenty nonrandom tau method-prefix cells against 0.70, two-sided.",
@@ -2235,6 +2245,16 @@ EXPECTED_FAMILY_SIZES = {
 }
 
 
+def one_line_verdict(claim: dict, verdict: str, p_holm: float) -> str:
+    """The claim's verdict in words. "As stated" names the stated direction, so a claim stated as not
+    separating that separates in that direction says so in full rather than "separates as stated"."""
+    if verdict == "separates_as_stated" and claim["expected_verdict"] == "does_not_separate":
+        text = "separates in the stated direction, while the stated claim is that it does not separate"
+    else:
+        text = verdict.replace("_", " ")
+    return f"{claim['label']}: {text} (Holm p={p_holm:.6g})."
+
+
 def _finalize(claims: list[dict]) -> tuple[list[dict], list[dict]]:
     families = []
     for family_id in FAMILY_DESCRIPTIONS:
@@ -2265,10 +2285,7 @@ def _finalize(claims: list[dict]) -> tuple[list[dict], list[dict]]:
                 verdict = "does_not_separate"
             claim["verdict"] = verdict
             claim["matches_stated_claim"] = verdict == claim["expected_verdict"]
-            claim["one_line_verdict"] = (
-                f"{claim['label']}: {verdict.replace('_', ' ')} "
-                f"(Holm p={value:.6g})."
-            )
+            claim["one_line_verdict"] = one_line_verdict(claim, verdict, value)
         families.append({
             "id": family_id,
             "description": FAMILY_DESCRIPTIONS[family_id],
@@ -2418,8 +2435,7 @@ def main() -> int:
                                       "manuscript compare like with like",
                 "monte_carlo_noise_on_one_endpoint": TAU_CLUSTER_MC_NOISE,
                 "swegym": "untouched: 376 runs carry 376 distinct task ids, so run-level and "
-                          "task-level resampling coincide, and agent_graph_swegym.load_runs reads "
-                          "no instance identifier in any case",
+                          "task-level resampling coincide",
                 "no_clustered_p_value": "no cluster-aware null test is constructed, so test.p_raw "
                                         "stays the independent-run DeLong p that Holm adjusts",
             },

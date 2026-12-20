@@ -36,8 +36,8 @@ JUDGE_NAMES = ("gpt62sol", "claudeopus55", "gemini4neon", "gptoss120b", "mistral
 BASE = ("R0", "R-dep", "R2a", "R2b")
 TOL = 1.1e-4          # stored results are rounded to 4 decimals; allow one unit in the last place
 
-SLICE_NOTE = ("Slice of experiments/catchbench-impact/r3/extra_numbers.json: item a (judge minus R-repo on "
-              "SWE-Gym, judge minus R2b and R5 on tau-bench).")
+SLICE_NOTE = ("Slice of experiments/catchbench-impact/results/balanced/r3/extra_numbers.json (repository-balanced "
+              "SWE-Gym board): item a (judge minus R-repo on SWE-Gym, judge minus R2b and R5 on tau-bench).")
 
 
 def rnd(o, nd=4):

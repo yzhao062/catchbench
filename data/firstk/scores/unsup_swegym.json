@@ -10,80 +10,82 @@
   },
   "pyod-flatten (ECOD)": {
    "rows": 1,
-   "pooled_auc": 0.765377,
-   "seconds": 0.6
+   "pooled_auc": 0.732529,
+   "seconds": 1.1
   },
   "pygod (graph AD)": {
    "rows": 1,
-   "pooled_auc": 0.546627,
-   "seconds": 10.3
+   "pooled_auc": 0.780189,
+   "seconds": 20.2
   },
   "guardian (recon-AE)": {
    "rows": 1,
-   "pooled_auc": 0.766537,
-   "seconds": 4.7
+   "pooled_auc": 0.574482,
+   "seconds": 7.8
   },
   "pyod-iforest": {
    "rows": 1,
-   "pooled_auc": 0.57096,
+   "pooled_auc": 0.713091,
    "seconds": 0.1
   },
   "pyod-knn": {
    "rows": 1,
-   "pooled_auc": 0.446214,
+   "pooled_auc": 0.558794,
    "seconds": 0.0
   },
   "pyod-lof": {
    "rows": 1,
-   "pooled_auc": 0.582419,
+   "pooled_auc": 0.532099,
    "seconds": 0.0
   },
   "pyod-copod": {
    "rows": 1,
-   "pooled_auc": 0.625071,
+   "pooled_auc": 0.709243,
    "seconds": 0.0
   },
   "pyod-hbos": {
    "rows": 1,
-   "pooled_auc": 0.318979,
-   "seconds": 1.3
+   "pooled_auc": 0.610443,
+   "seconds": 1.9
   },
   "pygod-conad": {
    "rows": 1,
-   "pooled_auc": 0.749972,
-   "seconds": 17.6
+   "pooled_auc": 0.81813,
+   "seconds": 27.8
   },
   "pygod-anomalydae": {
    "rows": 1,
-   "pooled_auc": 0.592321,
-   "seconds": 14.8
+   "pooled_auc": 0.561114,
+   "seconds": 22.7
   },
   "pygod-gaan": {
    "rows": 1,
-   "pooled_auc": 0.850356,
-   "seconds": 180.8
+   "pooled_auc": 0.613654,
+   "seconds": 249.7
   }
  },
  "live": {
   "25": {
-   "ecod_pooled": 0.755701,
-   "depspan_pooled": 0.363753,
+   "ecod_pooled": 0.727691,
+   "depspan_pooled": 0.489277,
    "random_pooled": 0.482617
   },
   "50": {
-   "ecod_pooled": 0.761968,
-   "depspan_pooled": 0.534037,
+   "ecod_pooled": 0.726842,
+   "depspan_pooled": 0.580622,
    "random_pooled": 0.482617
   },
   "75": {
-   "ecod_pooled": 0.767103,
-   "depspan_pooled": 0.589492,
+   "ecod_pooled": 0.729035,
+   "depspan_pooled": 0.584767,
    "random_pooled": 0.482617
   },
   "100": {
-   "ecod_pooled": 0.765377,
-   "depspan_pooled": 0.648469,
+   "ecod_pooled": 0.732529,
+   "depspan_pooled": 0.617078,
    "random_pooled": 0.482617
   }
- }
+ },
+ "board": "balanced",
+ "board_identity": "2914f32623c75c9cf15a9105b64e24586350a059b33f9511629153c92ba9c759"
 }

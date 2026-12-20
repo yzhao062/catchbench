@@ -37,12 +37,13 @@ from catchbench import _reuse  # noqa: F401  side effect: sets sys.path for grad
 import numpy as np  # noqa: E402
 
 from grade import build_graph  # noqa: E402  GRADE's canonical graph builder
-import agent_graph_swegym as swegym  # noqa: E402  SWE-Gym step loader (resolved / unresolved)
 import agent_graph_tau_bench as tau  # noqa: E402  tau-bench step loader (db_match outcome)
 from agent_failure_detection import _cv, _layer_matrices  # noqa: E402  shared detection eval
 
 from catchbench import fold_injection as _fi  # noqa: E402  injectable outer folds; inactive unless installed
 from catchbench.gold import _inject, _load_clean_runs  # noqa: E402  reuse the stale-state injection
+from catchbench.swegym_board import BALANCED as SWEGYM_BALANCED  # noqa: E402
+from catchbench.swegym_board import load_swegym_runs, swegym_board_version  # noqa: E402
 
 _PREFIXES = (0.25, 0.5, 0.75, 1.0)
 _DETECT_BAR = 0.70  # ROC-AUC a prefix must clear to count as "detected" for time-to-detection
@@ -56,13 +57,13 @@ def _prefix_steps(steps: list, frac: float) -> list:
 _MIN_STEPS = 4  # a run needs enough steps for an early-versus-late prefix distinction
 
 
-def _load_runs(corpus: str):
+def _load_runs(corpus: str, swegym_board: str | None = None):
     """Per-run (steps, outcome label) for a LIVE corpus; label 1 = failed. Mirrors the POST detection
     loaders (so the 100% prefix matches that board) but keeps the raw step lists so a prefix can be
     taken at each fraction."""
     runs, labels = [], []
     if corpus == "swegym":
-        for rec in swegym.load_runs():  # balanced resolved / unresolved, already projected to steps
+        for rec in load_swegym_runs(board=swegym_board):
             steps = rec["steps"]
             if len(steps) >= _MIN_STEPS:
                 runs.append(steps)
@@ -89,18 +90,23 @@ class LiveStreaming:
     pillar = "LIVE"
     granularity = "run"
 
-    def __init__(self, corpus: str = "swegym", prefixes: Sequence[float] = _PREFIXES) -> None:
+    def __init__(self, corpus: str = "swegym", prefixes: Sequence[float] = _PREFIXES,
+                 *, swegym_board: str | None = None) -> None:
         if corpus not in ("swegym", "tau"):
             raise ValueError(f"unsupported LIVE corpus: {corpus!r}")
         self.corpus = corpus
         self.dataset = corpus
         self.prefixes = tuple(prefixes)
+        self._swegym_board = swegym_board_version(swegym_board) if swegym_board is not None else None
+        self.swegym_board = self._swegym_board
         self._loaded = False
 
     def setup(self) -> None:
         if self._loaded:
             return
-        runs, labels = _load_runs(self.corpus)
+        if self.corpus == "swegym":
+            self.swegym_board = swegym_board_version(self._swegym_board)
+        runs, labels = _load_runs(self.corpus, swegym_board=self.swegym_board)
         self.y = np.array(labels)
         self.runs = runs  # raw step lists, so an online method can score each run from its own prefix
         # One {layer: matrix} bundle per prefix fraction; rows aligned with self.y.
@@ -115,8 +121,10 @@ class LiveStreaming:
         self.setup()
         n, n_fail = len(self.y), int(self.y.sum())
         pcts = ", ".join(f"{int(p * 100)}%" for p in self.prefixes)
+        board = (f" SWE-Gym board: {self.swegym_board}." if self.corpus == "swegym"
+                 and self.swegym_board != SWEGYM_BALANCED else "")
         return (f"{self.dataset}: {n} runs (>={_MIN_STEPS} steps; {n_fail} failed, "
-                f"{n - n_fail} resolved), streaming prefixes [{pcts}], run-level outcome labels.")
+                f"{n - n_fail} resolved), streaming prefixes [{pcts}], run-level outcome labels.{board}")
 
 
 class _PrefixLayerAUC:
@@ -313,15 +321,21 @@ class LiveStaleState:
     granularity = "step"
     dataset = "swegym-gold"
 
-    def __init__(self, seed: int = 0, fprs: Sequence[float] = _FPR_LEVELS) -> None:
+    def __init__(self, seed: int = 0, fprs: Sequence[float] = _FPR_LEVELS,
+                 *, swegym_board: str | None = None) -> None:
         self.seed = seed
         self.fprs = tuple(fprs)
+        self._swegym_board = swegym_board_version(swegym_board) if swegym_board is not None else None
+        self.swegym_board = self._swegym_board
         self._loaded = False
 
     def setup(self) -> None:
         if self._loaded:
             return
-        injected, clean, targets, kinds = _inject(_load_clean_runs(), seed=self.seed)
+        self.swegym_board = swegym_board_version(self._swegym_board)
+        injected, clean, targets, kinds = _inject(
+            _load_clean_runs(board=self.swegym_board), seed=self.seed
+        )
         keep = [i for i, k in enumerate(kinds) if k == "stale"]  # the stale-state half only
         self.injected = [injected[i] for i in keep]
         self.clean = [clean[i] for i in keep]

@@ -96,7 +96,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from catchbench.llm_judge import (  # noqa: E402
     _METRIC_NAMES,
-    _rank_metrics,
+    _is_empty_prediction,
+    _judge_rank_metrics,
     _score_vector,
     load_cache,
     load_judge_runs,
@@ -197,15 +198,18 @@ def score_cache(preds: dict, runs, task, name: str) -> dict[str, float]:
     if missing:
         raise SystemExit("%s is missing %d of %d run keys" % (name, len(missing), len(runs)))
     chunks = [_score_vector(preds[run_key(r)], len(r["steps"])) for r in runs]
-    metrics = _rank_metrics(np.concatenate(chunks), task.groups, task.mistake_row)
+    empty = [_is_empty_prediction(preds[run_key(r)]) for r in runs]
+    metrics = _judge_rank_metrics(chunks, empty, task.groups, task.mistake_row)
     return dict(zip(_METRIC_NAMES, (float(v) for v in metrics)))
 
 
 def per_run_ranks(preds: dict, runs) -> np.ndarray:
     """The one-based rank of the gold mistake step in each run, under the declared definition.
 
-    The point estimates come from ``_rank_metrics``, which is the published code path. This exists
-    only to give the intervals something to be computed from.
+    An empty prediction (a complete parsing failure) gets rank infinity, so it counts toward no hit
+    and adds 0 to the MRR, as ``_judge_rank_metrics`` scores it. The point estimates come from
+    ``_judge_rank_metrics``, which is the published code path. This exists only to give the
+    intervals something to be computed from.
 
     The guard in ``collect`` compares **aggregate** quantities, the Top-1 and Top-3 hit counts and
     the MRR, and that is the whole of its contract. It does not compare run by run, so it cannot
@@ -213,8 +217,11 @@ def per_run_ranks(preds: dict, runs) -> np.ndarray:
     version of this docstring claimed more than that. What the guard does establish is the thing the
     intervals need: the proportion an interval is drawn around is the proportion the board reports.
     """
-    out = np.empty(len(runs), dtype=int)
+    out = np.empty(len(runs), dtype=float)
     for i, run in enumerate(runs):
+        if _is_empty_prediction(preds[run_key(run)]):
+            out[i] = np.inf
+            continue
         scores = _score_vector(preds[run_key(run)], len(run["steps"]))
         order = np.argsort(-scores, kind="stable")
         out[i] = int(np.where(order == run["mistake"])[0][0]) + 1
@@ -279,7 +286,7 @@ def collect(label: str, preds: dict, runs, task, source: str) -> dict:
                                      ("mrr", float(np.mean(1.0 / ranks)), metrics["mrr"])):
         if abs(derived - published) > 1e-9:
             raise SystemExit(
-                "%s: per-run %s %.12f disagrees with _rank_metrics %.12f; the interval would not "
+                "%s: per-run %s %.12f disagrees with _judge_rank_metrics %.12f; the interval would not "
                 "belong to the reported number" % (label, name, derived, published))
 
     top1_lo, top1_hi = wilson(top1_hits, n)

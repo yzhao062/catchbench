@@ -27,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GOLDEN = HERE / "golden"
 
-# The original wrote the R3 and M2 files for the judges in this order (the order of the file names it gave them).
+# The original wrote the R3, M2, and M3 files for the judges in this order (the order of the file names it gave them).
 JUDGE_ORDER = ("gpt62sol", "claudeopus55", "gemini4neon", "gptoss120b", "mistral2506", "qwen35_27b")
 OUTPUTS = ("r3_six_judges.json", "m2_six_judges.json", "m3_readers.json", "extra_numbers_d.json",
            "a1b_results.json", "extra_numbers_a.json", "f1_results.json")
@@ -55,7 +55,7 @@ def regenerate(log=print) -> dict[str, str]:
     out["a1b_results.json"] = json.dumps(a1b_res, indent=1) + "\n"
     log(f"a1b_results     {time.time() - t0:6.1f}s")
 
-    m3 = m3_readers.build(r3_loaded, json.loads(out["a1b_results.json"]))
+    m3 = m3_readers.build(r3_loaded, json.loads(out["a1b_results.json"]), JUDGE_ORDER)
     out["m3_readers.json"] = json.dumps(m3, indent=1) + "\n"
     log(f"m3_readers      {time.time() - t0:6.1f}s")
 

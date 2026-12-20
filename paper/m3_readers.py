@@ -54,7 +54,7 @@ def _check_diff_entry(label: str, mine: dict, saved: dict, bad: list[str]) -> No
             bad.append(f"{label}.{field}: mine={round(mine[field], 4)} vs saved={saved[field]}")
 
 
-def build(saved_r3_paper: dict, saved_a1b: dict) -> dict:
+def build(saved_r3_paper: dict, saved_a1b: dict, judges: tuple = tuple(run_r3.JUDGES)) -> dict:
     """The m3_readers result (rounded to 4 decimals). ``saved_r3_paper`` and ``saved_a1b`` are the R3 and
     a1b results of ``run_r3.build`` and ``a1b.build``, rounded and read back from JSON, the references the
     original took from r3_six_judges.json and r3/a1b_results.json."""
@@ -73,7 +73,8 @@ def build(saved_r3_paper: dict, saved_a1b: dict) -> dict:
             r = json.loads(line)
             r5[(r["corpus"], r["k"], r["run_key"])] = float(r["r5"])
 
-    answers_full = {name: run_r3.load_answers(path, "full")[0] for name, path in run_r3.JUDGES.items()}
+    # the original iterates the judges in the order its command line named them
+    answers_full = {name: run_r3.load_answers(run_r3.JUDGES[name], "full")[0] for name in judges}
     answers_c2 = {name: run_r3.load_answers(run_r3.JUDGES[name], "C2")[0] for name in FRONTIER}
 
     saved_r2c2 = json.loads((DATA / "r2_c2_results.json").read_text(encoding="utf-8"))["results"]

@@ -51,10 +51,8 @@ JUDGES = {
 }
 BASE = ("R0", "R-dep", "R2a", "R2b")
 CONTROL_POINTS = (4, 12, 24, POST)
-# SWE-Gym reference reader (added 2026-11-29 after the R5 inversion): the board keeps the first 188 failed
-# runs of one run_id in shard order, so every failed run is from getmoto or mypy. R-repo scores a run by its
-# repository's failure rate among the board runs of the other outer folds (add-one smoothing), the request
-# alone; the within-repository AUC (pairs share a repository) is the SWE-Gym counterpart of tau-bench's
+# SWE-Gym reference reader: R-repo scores a run by its repository's failure rate among the board runs of
+# the other outer folds (add-one smoothing), the request alone; the within-repository AUC (pairs share a repository) is the SWE-Gym counterpart of tau-bench's
 # within-agent-model AUC.
 REF = ("R-repo",)
 

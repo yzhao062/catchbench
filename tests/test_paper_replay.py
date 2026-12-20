@@ -152,3 +152,26 @@ def test_refetch_subset_run_leaves_the_shipped_results_alone(tmp_path):
     assert "Subset run: no results file written" in done.stdout
     assert shipped.read_bytes() == before
     assert not any(p.name.startswith("catchbench_pre_refetch_") for p in tmp_path.iterdir())
+
+
+def test_the_judge_exporter_refuses_a_truncated_answer(tmp_path):
+    """A judge answer cut off mid-line stops the export with its file and line, instead of leaving the
+    run out of the exported cache."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import export_paper_scores as eps
+
+    row = {"corpus": "swegym", "view": "full", "k": 4, "run_key": "a", "parsed": 0.5, "parse_status": "ok"}
+    src = tmp_path / "answers.jsonl"
+    src.write_text(json.dumps(row) + "\n" + json.dumps({**row, "run_key": "b"})[:40] + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"answers\.jsonl:2: invalid judge answer JSON"):
+        eps.export_judge(src)
+    src.write_text(json.dumps(row) + "\n" + json.dumps({k: v for k, v in row.items() if k != "corpus"}) + "\n",
+                   encoding="utf-8")
+    with pytest.raises(ValueError, match=r"answers\.jsonl:2: judge answer without corpus"):
+        eps.export_judge(src)
+    src.write_text(json.dumps(row) + "\n" + json.dumps({**row, "view": None}) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"answers\.jsonl:2: judge answer without view"):
+        eps.export_judge(src)
+    other = {**row, "corpus": "whoandwhen", "view": "cb-target-full"}
+    src.write_text(json.dumps(row) + "\n\n" + json.dumps(other) + "\n", encoding="utf-8")
+    assert eps.export_judge(src) == [["swegym", "full", 4, "a", 0.5, "ok"]]

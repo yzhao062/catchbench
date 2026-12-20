@@ -65,8 +65,8 @@ def test_the_glance_figure_is_not_stale_against_the_board():
 
 def test_a_moved_board_number_makes_the_live_figure_stale(tmp_path):
     text = checker.DEFAULT_BOARD.read_text(encoding="utf-8")
-    old = "  full                       0.813   0.816   0.826   0.819     25%"
-    new = "  full                       0.812   0.816   0.826   0.819     25%"
+    old = "  full                       0.759   0.768   0.766   0.758     25%"
+    new = "  full                       0.758   0.768   0.766   0.758     25%"
     assert text.count(old) == 1
     board = tmp_path / "board.txt"
     board.write_text(text.replace(old, new), encoding="utf-8")

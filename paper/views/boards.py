@@ -35,7 +35,7 @@ FOLDS_NAME = {SWEGYM: "swegym", TAUBENCH: "tau"}     # corpus names in folds.jso
 
 # Strict active counts (n_steps > k) at k = 4, 6, 8, 12, 16, 24, 32 recorded by the experiments.
 STRICT_ACTIVE = {
-    SWEGYM: dict(zip(KS, (376, 370, 318, 286, 272, 211, 159))),
+    SWEGYM: dict(zip(KS, (376, 375, 347, 328, 319, 252, 202))),
     TAUBENCH: dict(zip(KS, (660, 658, 657, 647, 617, 507, 274))),
 }
 

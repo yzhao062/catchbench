@@ -19,7 +19,8 @@ probabilities, from which the paper's paired run-level test follows. Neither is 
 the other: a split-seed interval describes redrawing the folds on these runs, and says nothing
 about other runs. Where the loader leaves a row identifier behind, the record carries that too, so
 a third interval that clusters repeated attempts at one task is computable without refitting. That
-holds on tau-bench and not on SWE-Gym, and ``run_identities`` in each corpus record says which case
+holds on tau-bench, and on SWE-Gym since the CatchBench loader keeps each run's instance identifier (one
+run per instance, so nothing repeats there); ``run_identities`` in each corpus record says which case
 applies and how it was established.
 
 Six of the eight contrasts are matched pairs, differing in one respect. Two are not, and they are
@@ -462,9 +463,12 @@ def _report(result: dict) -> None:
                           for layer in ("flat", "flatdep", "full"))
         print(f"  centered rank: {ranks}")
         identities = record["run_identities"]
-        if identities["available"]:
+        if identities["available"] and "n_distinct_task_clusters" in identities:
             print(f"  run identities: {identities['n_distinct_task_clusters']} task clusters, "
                   f"runs per cluster {identities['runs_per_task_cluster']}")
+        elif identities["available"]:
+            print(f"  run identities: {len(identities['instance_id'])} instance ids "
+                  f"({len(set(identities['instance_id']))} distinct)")
         else:
             print(f"  run identities: unavailable ({identities['reason']})")
 

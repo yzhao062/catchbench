@@ -71,11 +71,14 @@ def render(board_path: Path, stats_path: Path, output: Path) -> None:
                            s=72, linewidths=1.7, zorder=5)
         ax.axhline(threshold, color=fb.AB_NEAR_BLACK, linewidth=1.6,
                    linestyle=(0, (4, 3)), zorder=2)
-        ax.text(prefixes[-1], threshold + 0.012,
+        # The label sits above the line unless a curve crosses that band at the right end.
+        right = [v for method in SERIES for v in rows[method][-2:]]
+        above = not any(threshold <= v <= threshold + 0.05 for v in right)
+        ax.text(prefixes[-1], threshold + 0.012 if above else threshold - 0.012,
                 f"early-warning threshold: {threshold:.2f}", fontsize=12.5,
                 color=fb.AB_NEAR_BLACK,
-                ha="right", va="bottom", bbox={"facecolor": fb.WHITE, "edgecolor": "none",
-                                                "pad": 1.5})
+                ha="right", va="bottom" if above else "top",
+                bbox={"facecolor": fb.WHITE, "edgecolor": "none", "pad": 1.5})
 
         ax.set_title(titles[corpus], fontsize=18, fontweight="bold", loc="left", pad=12)
         ax.set_ylabel("Failure ROC-AUC", fontsize=15)

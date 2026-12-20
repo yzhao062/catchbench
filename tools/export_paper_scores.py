@@ -12,9 +12,10 @@ score files and reference check files hold scalars only and are copied as they a
 It needs the experiment directory, which is not part of this release:
 
     python tools/export_paper_scores.py --experiments /path/to/experiments/catchbench-impact \
-        --paper-snapshot /path/to/r3_five_judges.json
+        --paper-snapshot /path/to/r3_five_judges.json --output-dir first-draw-data
 
-and writes ``paper/data/``. Run once; the replay in ``paper/`` reads only what it writes.
+and writes the first draw's files to ``--output-dir``. ``paper/data/`` holds the redrawn board's files, which
+``tools/export_paper_balanced.py`` writes with this script's functions.
 
 ``--paper-snapshot`` (required) names the five-judge ``figure-src/data/r3_five_judges.json`` of the paper before the
 third frontier judge was added (paper commit ``8a7d6b4^``). The script also writes
@@ -33,7 +34,6 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "paper" / "data"
 
 JUDGE_FILES = {
     "gpt62sol": "results/r3/frontier_gpt62sol.jsonl",
@@ -70,12 +70,17 @@ def sha256(path: Path) -> str:
 def export_judge(src: Path) -> list[list]:
     rows, seen = [], set()
     with open(src, "rb") as fh:
-        for raw in fh:
+        for line_number, raw in enumerate(fh, 1):
+            if not raw.strip():
+                continue
             try:
                 r = json.loads(raw)
-            except ValueError:
-                continue
-            if r.get("corpus") not in CORPORA or r.get("view") not in VIEWS:
+            except ValueError as exc:  # a truncated answer must not shrink the export without a word
+                raise ValueError(f"{src}:{line_number}: invalid judge answer JSON") from exc
+            missing = [key for key in ("corpus", "view") if not r.get(key)]  # absent, null, or empty
+            if missing:
+                raise ValueError(f"{src}:{line_number}: judge answer without {', '.join(missing)}")
+            if r["corpus"] not in CORPORA or r["view"] not in VIEWS:  # another corpus, such as Who&When
                 continue
             key = (r["corpus"], r["view"], r["k"], r["run_key"])
             if key in seen:
@@ -139,10 +144,8 @@ WITHIN = {"swegym": "within_repo", "taubench": "within_agent_model"}
 PRE_GEMINI_R3 = "r3/r3_results_gpt62sol_claudeopus55_gptoss120b_mistral2506_qwen35_27b.json"
 
 
-def export_historical_refs(x: Path, snapshot: Path) -> dict:
-    """The stored values the original a1b and f1 cross-checks read, and nothing else."""
-    old = json.loads((x / PRE_GEMINI_R3).read_text(encoding="utf-8"))
-    snap = json.loads(snapshot.read_text(encoding="utf-8"))
+def pre_gemini_refs(old: dict) -> dict:
+    """The cells of a five-judge (pre-Gemini) R3 result that the original a1b checks compare against."""
     pre_gemini = {}
     for c in CORPORA:
         judges = sorted(old[c]["points"]["4"]["auc"])
@@ -154,6 +157,13 @@ def export_historical_refs(x: Path, snapshot: Path) -> dict:
                                                if j in ("gpt62sol", "claudeopus55")}}}
                        for p in POINTS},
         }
+    return pre_gemini
+
+
+def export_historical_refs(x: Path, snapshot: Path) -> dict:
+    """The stored values the original a1b and f1 cross-checks read, and nothing else."""
+    pre_gemini = pre_gemini_refs(json.loads((x / PRE_GEMINI_R3).read_text(encoding="utf-8")))
+    snap = json.loads(snapshot.read_text(encoding="utf-8"))
     snapshot_refs = {
         c: {"controls": {j: {p: snap[c]["controls"][j][p] for p in CONTROL_POINTS} for j in OPEN_JUDGES}}
         for c in CORPORA
@@ -177,14 +187,17 @@ def main() -> None:
     ap.add_argument("--experiments", required=True, type=Path)
     ap.add_argument("--paper-snapshot", required=True, type=Path,
                     help="r3_five_judges.json of the paper at 8a7d6b4^ (writes historical_refs.json)")
+    ap.add_argument("--output-dir", required=True, type=Path,
+                    help="where to write; paper/data holds the redrawn board's files (tools/export_paper_balanced.py)")
     args = ap.parse_args()
     x = args.experiments.resolve()
-    (OUT / "judges").mkdir(parents=True, exist_ok=True)
+    out = args.output_dir.resolve()
+    (out / "judges").mkdir(parents=True, exist_ok=True)
     manifest = {"schema": 1, "fields": ["corpus", "view", "k", "run_key", "parsed", "parse_status"],
                 "judges": {}, "copied": {}}
     for name, rel in JUDGE_FILES.items():
         rows = export_judge(x / rel)
-        dst = OUT / "judges" / f"{name}.json.gz"
+        dst = out / "judges" / f"{name}.json.gz"
         payload = json.dumps(rows, separators=(",", ":")).encode("utf-8")
         with gzip.GzipFile(dst, "wb", mtime=0) as fh:
             fh.write(payload)
@@ -192,10 +205,10 @@ def main() -> None:
                                     "payload_sha256": hashlib.sha256(payload).hexdigest()}
         print(f"{name}: {len(rows)} rows")
     for dst_name, rel in COPIED.items():
-        shutil.copyfile(x / rel, OUT / dst_name)
-        manifest["copied"][dst_name] = {"source": rel, "sha256": sha256(OUT / dst_name)}
+        shutil.copyfile(x / rel, out / dst_name)
+        manifest["copied"][dst_name] = {"source": rel, "sha256": sha256(out / dst_name)}
     c2_rows, manifest_shas, req_shas = export_c2_lengths(x)
-    c2_dst = OUT / "c2_lengths.json"
+    c2_dst = out / "c2_lengths.json"
     c2_payload = {"schema": 1, "fields": ["corpus", "run_key", "o200k_base", "chars"], "rows": c2_rows}
     c2_dst.write_text(json.dumps(c2_payload, separators=(",", ":")), encoding="utf-8")
     manifest["c2_lengths"] = {
@@ -212,11 +225,11 @@ def main() -> None:
     }
     print(f"c2_lengths: {len(c2_rows)} rows")
     refs = export_historical_refs(x, args.paper_snapshot.resolve())
-    dst = OUT / "historical_refs.json"
+    dst = out / "historical_refs.json"
     dst.write_text(json.dumps(refs, indent=1) + "\n", encoding="utf-8")
     manifest["historical_refs"] = {"file": dst.name, "sha256": sha256(dst), "sources": refs["sources"]}
     print("historical_refs: written")
-    (OUT / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

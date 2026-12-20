@@ -1,7 +1,7 @@
 r"""POST generalization audit: the endpoint size control, read on two further corpora.
 
-Contribution (2) rests on two corpora. SWE-Gym's structural increment changes sign once the size
-reference is allowed to bend, ``+0.142`` under linear models against ``-0.010`` under a fixed cubic
+Contribution (2) rests on two corpora. On the shard-order SWE-Gym board of 0.1.x, where this module's
+committed record was run, the structural increment changes sign once the size reference is allowed to bend, ``+0.142`` under linear models against ``-0.010`` under a fixed cubic
 spline over the same four size columns, and tau-bench's does not. Part A of the LIVE declaration
 extended that control to the prefixes of those same two corpora and found the SWE-Gym increment near
 zero at every one of them. Every cell of that finding still comes from the same two corpora. This
@@ -362,96 +362,36 @@ def _scienceworld_identities(labels: np.ndarray, step_counts: np.ndarray) -> dic
     }
 
 
-def swegym_issue_overlap(openhands_groups: Sequence[str]) -> dict:
+def swegym_issue_overlap(openhands_groups: Sequence[str], board: str | None = None) -> dict:
     """Section C's third measurement: which issues the scored SWE-Gym population shares with these.
 
     The overlap matters because contribution (2)'s existing evidence is SWE-Gym, and OpenHands runs
-    the same scaffold on a different issue collection. It is not reachable through GRADE's loader:
-    ``agent_graph_swegym.load_runs`` selects ``[messages, resolved, run_id]`` out of the parquet, so
-    ``instance_id`` is never read, and the records it returns carry only ``resolved`` and ``steps``.
-    ``detection._swegym_run_identities`` says exactly that and names the two routes past it. This is
-    the second of them: an out-of-tree replay that adds ``instance_id`` to the requested columns and
-    otherwise reproduces the loader's shard order, its ``len(steps) >= 2`` filter, its per-``run_id``
-    class balance, its ``balanced >= N_PER_CLASS`` break and its single-``run_id`` selection.
-
-    That route re-implements the selection rather than reading it, so its alignment has to be
-    re-established against the shipped rows every time the loader moves. It is, here: the replayed
-    ``resolved`` sequence and the replayed step counts must equal ``load_runs``'s own, exactly and
-    row for row, and a mismatch raises rather than returning an overlap nothing supports.
+    the same scaffold on a different issue collection. Reads ``run_id`` and ``instance_id`` directly
+    from ``catchbench.swegym_board.load_swegym_runs`` for the active (or specified) SWE-Gym board.
 
     **No row is dropped for an overlap.** Section C says the audit refits within each corpus, so a
     shared issue does not train across the old and new populations. Any nonzero overlap is disclosed
     in the appendix, and section I forbids a disjoint-issue-set claim unless this measures zero.
     """
-    import json
+    from catchbench.corpora import CORPUS_REVISIONS
+    from catchbench.swegym_board import (
+        load_swegym_runs,
+        swegym_board_identity,
+        swegym_board_version,
+    )
 
-    import agent_graph_swegym as swegym
-    from huggingface_hub import hf_hub_download
-    import pyarrow.parquet as pq
-
-    by_run: dict[object, dict[int, list]] = {}
-    shards_read = []
-    for shard in swegym._shards():
-        path = hf_hub_download(swegym.REPO, shard, repo_type="dataset")
-        parquet = pq.ParquetFile(path)
-        names = parquet.schema_arrow.names
-        trajectory = swegym._traj_col(names)
-        columns = [name for name in (trajectory, "resolved", "run_id") if name in names]
-        if "instance_id" not in names:
-            raise AssertionError(
-                f"{swegym.REPO}/{shard} has no instance_id column, so the overlap cannot be "
-                "measured through the raw shard"
-            )
-        shards_read.append(shard)
-        for batch in parquet.iter_batches(batch_size=64, columns=columns + ["instance_id"]):
-            rows = batch.to_pydict()
-            for index in range(len(rows[trajectory])):
-                raw = rows[trajectory][index]
-                if isinstance(raw, str):
-                    raw = json.loads(raw)
-                steps = swegym.to_steps(raw)
-                if len(steps) < MIN_STEPS:
-                    continue
-                resolved = int(rows["resolved"][index]) if "resolved" in rows else 0
-                run_id = rows["run_id"][index] if "run_id" in rows else "all"
-                slot = by_run.setdefault(run_id, {0: [], 1: []})
-                slot[resolved ^ 1].append({"resolved": resolved, "n_steps": len(steps),
-                                           "instance_id": str(rows["instance_id"][index])})
-        balanced = sum(min(len(entry[0]), len(entry[1])) for entry in by_run.values())
-        if balanced >= swegym.N_PER_CLASS:
-            break
-
-    chosen = max(by_run, key=lambda run_id: min(len(by_run[run_id][0]), len(by_run[run_id][1])))
-    slot = by_run[chosen]
-    keep = min(len(slot[0]), len(slot[1]))
-    replay = slot[0][:keep] + slot[1][:keep]
-
-    scored = swegym.load_runs()
-    if [row["resolved"] for row in replay] != [row["resolved"] for row in scored]:
-        raise AssertionError(
-            f"the SWE-Gym replay returns {len(replay)} rows whose resolved sequence is not "
-            f"load_runs's own over {len(scored)} rows; the recovered instance ids do not line up "
-            "with the scored population and the overlap would be measured against the wrong rows"
-        )
-    if [row["n_steps"] for row in replay] != [len(row["steps"]) for row in scored]:
-        raise AssertionError(
-            "the SWE-Gym replay's step counts are not load_runs's own, so the replay is not in the "
-            "order the scored rows are in"
-        )
-
-    scored_ids = [row["instance_id"] for row in replay]
+    resolved_board = swegym_board_version(board)
+    runs = load_swegym_runs(board=resolved_board)
+    repo = next(c.repo_id for c in CORPUS_REVISIONS if c.name == "SWE-Gym")
+    scored_ids = [str(row["instance_id"]) for row in runs]
+    run_ids = sorted({str(row["run_id"]) for row in runs})
     shared = sorted(set(scored_ids) & set(str(group) for group in openhands_groups))
     return {
-        "measured_through": "an out-of-tree replay of agent_graph_swegym.load_runs with "
-                            "instance_id added to the requested parquet columns",
-        "why_not_the_loader": "agent_graph_swegym.load_runs selects only [messages, resolved, "
-                              "run_id], so the SWE-bench instance_id column is never read and the "
-                              "records it returns carry only 'resolved' and 'steps'",
-        "alignment_verified": ["the replayed resolved sequence equals load_runs's own row for row",
-                               "the replayed step counts equal load_runs's own row for row"],
-        "repository": swegym.REPO,
-        "shards_read": shards_read,
-        "run_id_selected": str(chosen),
+        "measured_through": "catchbench.swegym_board.load_swegym_runs",
+        "board": resolved_board,
+        "board_identity": swegym_board_identity(resolved_board),
+        "repository": repo,
+        "run_id_selected": run_ids[0] if len(run_ids) == 1 else run_ids,
         "n_swegym_rows": len(scored_ids),
         "n_distinct_swegym_issues": len(set(scored_ids)),
         "n_distinct_openhands_issues": len(set(str(group) for group in openhands_groups)),

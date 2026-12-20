@@ -86,3 +86,30 @@ def test_cli_reporting_guard_rejects_verdicts(text):
 ])
 def test_cli_reporting_guard_allows_measurements_and_outcome_labels(text):
     assert not _adjudications(text)
+
+
+def test_the_reading_is_printed_only_for_the_board_it_describes(monkeypatch, capsys):
+    """The reading quotes the default SWE-Gym board's numbers, so another board gets a one-line notice."""
+    monkeypatch.setenv("CATCHBENCH_SWEGYM_BOARD", "shard-order")
+    cli._print_reading()
+    output = capsys.readouterr().out
+    assert output.startswith("\nReading: the notes are written for the default balanced SWE-Gym board")
+    assert "+0.202" not in output
+
+
+def test_the_reading_is_not_printed_under_an_installed_fold_assignment(monkeypatch, capsys):
+    """The reading quotes the board's own folds, so a run under the first-k folds gets a one-line notice."""
+    from pathlib import Path
+
+    from catchbench import fold_injection
+
+    monkeypatch.delenv("CATCHBENCH_SWEGYM_BOARD", raising=False)
+    folds = Path(__file__).resolve().parents[1] / "data" / "firstk" / "folds.json"
+    fold_injection.install(folds)
+    try:
+        cli._print_reading()
+    finally:
+        fold_injection.install(None)
+    output = capsys.readouterr().out
+    assert output.startswith("\nReading: the notes are written for the board's own folds")
+    assert "0.653" not in output and "+0.202" not in output

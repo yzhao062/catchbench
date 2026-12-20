@@ -17,7 +17,7 @@ run, a growing prefix while it runs, and the finished trace after it ends.
 [![arXiv](https://img.shields.io/badge/status-arXiv%202608.22808-blue.svg)](https://arxiv.org/abs/2608.22808)
 [![Code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-1132-brightgreen.svg)](tests/expected_tests.txt)
+[![Tests](https://img.shields.io/badge/tests-1156-brightgreen.svg)](tests/expected_tests.txt)
 [![Boards](https://img.shields.io/badge/boards-PRE%20%7C%20LIVE%20%7C%20POST-orange.svg)](#the-boards)
 
 [Reproduce the Paper](#reproduce-the-paper) · [Quickstart](#quickstart) · [The Boards](#the-boards) · [Task List](#the-full-task-list) · [Add a Method](#how-a-method-plugs-in) · [Full Install](#the-full-board)
@@ -71,14 +71,14 @@ behind the paper's LIVE findings (their first alerts are shown further below):
 ```text
 == swegym: within-fold ROC-AUC (95% paired bootstrap interval), runs still active at k
 point                    gpt62sol                claudeopus55                 gemini4neon
-    4        0.751 [0.700, 0.800]        0.777 [0.726, 0.825]        0.720 [0.666, 0.771]
-    6        0.730 [0.675, 0.782]        0.790 [0.741, 0.836]        0.729 [0.675, 0.781]
-    8        0.723 [0.661, 0.782]        0.767 [0.711, 0.819]        0.702 [0.640, 0.761]
-   12        0.677 [0.607, 0.743]        0.777 [0.719, 0.831]        0.661 [0.590, 0.730]
-   16        0.672 [0.603, 0.740]        0.804 [0.747, 0.857]        0.679 [0.611, 0.746]
-   24        0.739 [0.663, 0.812]        0.819 [0.755, 0.876]        0.732 [0.656, 0.803]
-   32        0.754 [0.665, 0.834]        0.807 [0.729, 0.876]        0.741 [0.652, 0.822]
- post        0.872 [0.832, 0.908]        0.913 [0.880, 0.943]        0.907 [0.874, 0.936]
+    4        0.748 [0.696, 0.797]        0.823 [0.778, 0.865]        0.769 [0.719, 0.817]
+    6        0.747 [0.695, 0.797]        0.806 [0.759, 0.849]        0.759 [0.707, 0.807]
+    8        0.744 [0.689, 0.796]        0.790 [0.739, 0.837]        0.754 [0.700, 0.805]
+   12        0.731 [0.672, 0.785]        0.804 [0.755, 0.851]        0.765 [0.711, 0.816]
+   16        0.738 [0.681, 0.791]        0.818 [0.769, 0.862]        0.782 [0.731, 0.832]
+   24        0.731 [0.664, 0.794]        0.822 [0.765, 0.874]        0.784 [0.724, 0.839]
+   32        0.745 [0.667, 0.816]        0.824 [0.756, 0.883]        0.766 [0.692, 0.833]
+ post        0.893 [0.858, 0.925]        0.918 [0.887, 0.946]        0.911 [0.879, 0.939]
 == taubench: within-fold ROC-AUC (95% paired bootstrap interval), runs still active at k
 point                    gpt62sol                claudeopus55                 gemini4neon
     4        0.493 [0.436, 0.548]        0.581 [0.523, 0.640]        0.526 [0.462, 0.591]
@@ -102,7 +102,7 @@ python -m paper.evaluate length.json.gz --name length
 ```
 
 `score_auditor` fetches the board runs and four tokenizers from Hugging Face at pinned revisions (about
-400 MB on the first run), renders all 12,843 judge requests, and calls `score` once on each; with the
+400 MB on the first run), renders all 13,133 judge requests, and calls `score` once on each; with the
 files cached, the length example takes about half a minute. The requests include three control views
 (fields masked, request only, and end removed) beside the growing prefixes. Every rendered request reproduces the SHA-256 stored for the
 paper's judges (`python -m paper.views.check_hashes paper/data/request_hashes.json.gz`).
@@ -115,9 +115,9 @@ survivor-matched results. Its first-alert lines for the length example read:
 ```text
 == swegym: first alert at a 5% false-alarm budget on passed training runs
 length: failed runs alerted 16/188 (0.085); held-out passed runs alerted 12/188 (0.064)
-gpt62sol: failed runs alerted 49/188 (0.261); held-out passed runs alerted 10/188 (0.053)
-claudeopus55: failed runs alerted 57/188 (0.303); held-out passed runs alerted 12/188 (0.064)
-gemini4neon: failed runs alerted 41/188 (0.218); held-out passed runs alerted 9/188 (0.048)
+gpt62sol: failed runs alerted 36/188 (0.191); held-out passed runs alerted 9/188 (0.048)
+claudeopus55: failed runs alerted 54/188 (0.287); held-out passed runs alerted 8/188 (0.043)
+gemini4neon: failed runs alerted 49/188 (0.261); held-out passed runs alerted 9/188 (0.048)
 == taubench: first alert at a 5% false-alarm budget on passed training runs
 length: failed runs alerted 16/363 (0.044); held-out passed runs alerted 16/297 (0.054)
 gpt62sol: failed runs alerted 40/363 (0.110); held-out passed runs alerted 14/297 (0.047)
@@ -295,10 +295,10 @@ Rank the steps of a failed run by how likely each is the fault, scored against t
 | DeepSeek-R1 | 0.405 | 0.754 | 0.606 |
 | Gemini | 0.357 | 0.722 | 0.572 |
 | Qwen3-32B | 0.349 | 0.659 | 0.541 |
-| GPT-oss-20B | 0.333 | 0.595 | 0.521 |
+| GPT-oss-20B | 0.333 | 0.579 | 0.509 |
 | Llama-3.3-70B | 0.333 | 0.579 | 0.515 |
 | Gemma-3-12B | 0.206 | 0.524 | 0.427 |
-| Mistral-Small | 0.135 | 0.421 | 0.363 |
+| Mistral-Small | 0.135 | 0.421 | 0.362 |
 | Nova-Micro | 0.127 | 0.397 | 0.342 |
 | **Structural / baseline (no LLM)** | | | |
 | exec-rank (sup.) | 0.211 | 0.614 | 0.454 |
@@ -335,18 +335,19 @@ Predict whether a run failed, scored by ROC-AUC. The comparison asks whether the
 structure of a run predicts failure beyond its raw size and event counts. Compare `auditable (size+deps)` against
 `size (flat)`.
 
-SWE-Gym, 376 runs (188 failed, 188 resolved):
+SWE-Gym, 376 runs (188 failed, 188 resolved), one run per issue and the same number of failed and
+resolved runs in every repository (see [SWE-Gym Board Selector](#swe-gym-board-selector)):
 
 | Method | ROC-AUC |
 |---|---|
 | random | 0.483 |
-| size (flat) | 0.663 |
-| PyOD-flatten (ECOD) | 0.765 |
-| PyGOD-DOMINANT (graph AD) | 0.547 |
-| GUARDIAN (recon-AE) | 0.767 |
-| `auditable` (size+deps) | 0.804 |
-| full (reference) | 0.819 |
-| G-Safeguard (supervised GNN) | 0.828 |
+| size (flat) | 0.523 |
+| PyOD-flatten (ECOD) | 0.733 |
+| PyGOD-DOMINANT (graph AD) | 0.780 |
+| GUARDIAN (recon-AE) | 0.575 |
+| `auditable` (size+deps) | 0.732 |
+| full (reference) | 0.758 |
+| G-Safeguard (supervised GNN) | 0.759 |
 
 tau-bench, 660 runs (363 failed, 297 resolved):
 
@@ -362,32 +363,29 @@ tau-bench, 660 runs (363 failed, 297 resolved):
 | G-Safeguard (supervised GNN) | 0.626 |
 
 How to read it. The size-normalized dependency block scores above the size-and-counts baseline on both
-corpora (+0.142 on SWE-Gym, +0.046 on tau-bench). These increments use unrounded scores and come
-from the linear specification. The controlled audit in `tools/detection_audit_results.json` addresses
+corpora (+0.202 on SWE-Gym, +0.046 on tau-bench, paired differences of the seed-averaged predictions
+under the linear specification). The controlled audit in `tools/detection_audit_results.json` addresses
 sensitivity to the model specification: the dependency increment stays positive across all three
 tested specifications on tau-bench and changes sign on SWE-Gym. On tau-bench the
 structural block and full-feature reference tie at the displayed precision (0.665), so the full vector
-shows no displayed gain there. On SWE-Gym, PyOD ECOD exceeds the linear size model (0.765 over 0.663),
-and the dependency-structure method scores higher again at 0.804.
+shows no displayed gain there. On SWE-Gym the linear size model sits near chance at 0.523, and PyOD
+ECOD and the dependency-structure method both score far above it, at 0.733 and 0.732.
 
 CatchBench runs a wider unsupervised arena behind the headline table: the PyOD tabular family
 (Isolation Forest, KNN, LOF, COPOD, HBOS) and the PyGOD graph family (DOMINANT, CONAD, AnomalyDAE,
-GAAN). On SWE-Gym the tabular detectors span ROC-AUC 0.319 to 0.625, all below the 0.663 size
-baseline. The graph family spans 0.547 to 0.850, and two of its members clear that baseline: CONAD at
-0.750 and GAAN at 0.850. On tau-bench both families stay below the 0.619 size baseline, 0.504 to
-0.593 for the tabular set and 0.490 to 0.552 for the graph set. GUARDIAN, the agent-specific
-reconstruction autoencoder, scores 0.767 next to ECOD at 0.765.
+GAAN). On SWE-Gym the tabular detectors span ROC-AUC 0.532 to 0.713, all above the 0.523 size
+baseline, and the graph family spans 0.561 to 0.818, with CONAD on top. On tau-bench both families stay
+below the 0.619 size baseline, 0.504 to 0.593 for the tabular set and 0.490 to 0.552 for the graph
+set. GUARDIAN, the agent-specific reconstruction autoencoder, scores 0.575 on SWE-Gym, below ECOD at
+0.733.
 
-Read that SWE-Gym graph maximum carefully. GAAN's 0.850 is a single-seed number, and its five-seed
-range overlaps the supervised references. Ranking only within runs of exactly equal node count leaves
-it no advantage beyond run size on the matchable subset (`tools/pygod_seed_stability.py`). The same
-family fares worse on the other boards. DOMINANT lands under the random floor on Who&When
-localization, and every PyGOD entry stays below the size baseline on tau-bench. No off-the-shelf
-detector establishes a task-relevant board lead. The task-aware structural method sits close to the
-better ones on SWE-Gym: 0.804 against 0.765 for ECOD and 0.767 for GUARDIAN.
-G-Safeguard is
-the supervised graph comparator, with the highest supervised SWE-Gym point estimate at 0.828 and
-0.824 +/- 0.007 over five cross-validation seeds.
+Read that SWE-Gym graph maximum carefully. CONAD's 0.818 is a single-seed number: across five seeds
+it ranges from 0.417 to 0.818, and scoring only between runs of exactly equal node count gives 0.515 to
+0.809 on the matchable subset (`tools/pygod_seed_stability.py`). The same family fares worse on the
+other boards. DOMINANT lands under the random floor on Who&When localization, and every PyGOD entry
+stays below the size baseline on tau-bench. On SWE-Gym the task-aware structural method matches ECOD
+(0.732 against 0.733) and scores well above GUARDIAN (0.575). G-Safeguard is the supervised graph
+comparator, at 0.757 +/- 0.007 over five cross-validation seeds.
 
 #### Baselines and Lineage
 
@@ -400,8 +398,8 @@ temporal graph autoencoder, is implemented here as a directed-GCN attribute-reco
 autoencoder over the per-run graph; the explicit adjacency-reconstruction term and the
 information-bottleneck compression are simplified, as the code documents. G-Safeguard (Wang et al.,
 2025, arXiv:2502.11127) uses a GNN to detect anomalies on a multi-agent utterance graph; here it is
-implemented as a supervised graph-classification GNN over the dependency graph. Its 0.828 is the
-highest displayed value on the SWE-Gym table, above the 0.819 full-feature reference.
+implemented as a supervised graph-classification GNN over the dependency graph. On SWE-Gym its 0.759
+sits beside the 0.758 full-feature reference.
 
 </details>
 
@@ -510,21 +508,20 @@ design, not general cause attribution.
 **LIVE streaming early warning (can you tell early).** Can a method separate failing from resolved
 runs from a growing prefix? This board cuts each run at fractions of its final length, the paper's
 retrospective control; the fixed-prefix results are under [Reproduce the Paper](#reproduce-the-paper).
-On SWE-Gym at the 25% prefix the dependency-structure block scores 0.74
-above the flat size-and-counts baseline's 0.63 point estimate. The 20 SWE-Gym cells read against the 0.70 bar
-were added after these scores were examined, so the paper reports them as exploratory and prints
-each cell's own interval. Random is a label-independent
-reference. The raw per-run span point estimate is 0.36 at 25% and is length-confounded. On tau-bench,
+On SWE-Gym at the 25% prefix the dependency-structure block scores 0.65,
+above the flat size-and-counts baseline's 0.52. The 20 SWE-Gym cells read against the 0.70 bar
+are exploratory. Random is a label-independent
+reference. The raw per-run span point estimate is 0.49 at 25% and is length-confounded. On tau-bench,
 no reported method's point estimate reaches the 0.70 time-to-detection threshold at any prefix.
 
 <img src="assets/board_live_prefix.png" alt="Failure ROC-AUC against observed trace prefix on SWE-Gym and tau-bench for six LIVE entrants, with a dashed line at the 0.70 warning bar." width="620">
 
 The dashed line is the 0.70 warning bar, and each curve is one entrant's board ROC-AUC at the four
-prefixes. The panels carry point estimates; the paper prints each cell's own interval beside them.
+prefixes. The panels carry point estimates.
 Random retains its x reference marker. The panels show a
-descriptive domain split, and no comparison across the two corpora is computed. The online per-run span is the
-lowest curve at the shortest prefix on SWE-Gym, and on tau-bench it sits just above the random
-reference there; it is the only setting that is genuinely
+descriptive domain split, and no comparison across the two corpora is computed. At the shortest
+prefix the online per-run span is the lowest nonrandom curve on both corpora and sits just above the
+random reference; it is the only setting that is genuinely
 online. Drawn by `figure-src/board_live_prefix.py` from `tests/golden/board.txt`.
 
 **LIVE online stale-state detection (catch it live).** The same Gold stale-state injection is detected
@@ -768,12 +765,12 @@ at the precision the prose printed, or be claimed by a named `PROSE_NUMBER_ALLOW
 carries its reason. Emphasis is outside its scope: the comparison strips markup, so bolding a
 cell cannot be checked by it.
 
-Run the suite with `-ra` rather than plain `-q`. Fifteen contract tests are marked `needs-paper` in
+Run the suite with `-ra` rather than plain `-q`. Sixteen contract tests are marked `needs-paper` in
 [`tests/expected_tests.txt`](tests/expected_tests.txt) and skip unless `CATCHBENCH_PAPER_DIR` points
-at a checkout of the manuscript repository. Eleven of them hold the manuscript's tables, table
+at a checkout of the manuscript repository. Twelve of them hold the manuscript's tables, table
 labels and the clauses its captions point at equal to the committed records. The other four hold its
 figures equal: one compares the board copy the
-manuscript's figure scripts read against `tests/golden/board.txt`, one runs both figure pipelines' board parsers
+manuscript's figure scripts read against the first-k board that `tools/emit_firstk_blocks.py --print board` emits, one runs both figure pipelines' board parsers
 over the same board and compares the numbers they extract, because each repository carries its own
 copy of that parser, one holds a third parser, the one the manuscript's live panel carries, to
 the same board accessor the tables use, and one binds the four outside-the-arena values the
@@ -782,14 +779,14 @@ the only checks that reach a drawn value, and a figure number outside their reac
 
 **No workflow sets that variable**, because the manuscript repository is not public, so CI does not
 currently fail when the paper falls behind the board. That comparison is run locally before a
-submission. Plain `-q` reports the fifteen as a bare skip count and never names them, which is the one
+submission. Plain `-q` reports the sixteen as a bare skip count and never names them, which is the one
 way this suite can look complete while the paper-side checks are not running.
 
-The full board comparison is not exact everywhere. Two rows, `g-safeguard (sup GNN)` and
-`pygod-anomalydae`, reconcile within 0.005, because the golden was generated on Windows and ubuntu CI
-reproduces their values a digit or two apart from the float kernels underneath torch. Those are the
-only two rows any produced board has been observed to move; a scheduled run that changed a single
-board line left every other one byte-exact. `tests/test_board_tolerance.py`
+The full board comparison is not exact everywhere. The board checker allows an absolute difference of 0.005
+for `g-safeguard (sup GNN)` and `pygod-anomalydae` and compares every other row exactly. The current golden
+was generated on Linux; the earlier goldens came from a Windows workstation, and on ubuntu CI those two were
+the only rows a produced board moved, while a scheduled run that changed a single board line left every other
+one byte-exact. `tests/test_board_tolerance.py`
 fails if the tolerance widens past the seed variance the paper publishes, if a row never seen to move
 is tolerated, or if the list stops matching the two cells the paper names.
 
@@ -831,10 +828,10 @@ five folds (the first-k protocol), not on the board's five seeds of row-level fo
 regenerates every block it includes on those numbers, with no model call:
 `python tools/emit_firstk_blocks.py --recompute` (it needs `GRADE_DIR`, the cached corpora, and
 the `auditable` the package declares). `python tools/emit_firstk_blocks.py --check --paper <dir>` compares the
-blocks with a manuscript checkout, and each emitter above prints its own block with `--firstk`.
-[`data/firstk/README.md`](data/firstk/README.md) lists the fold file, the saved score vectors, and
-how to rebuild them. The board this README tables prints is unchanged: it still scores on the board's
-own folds. `catchbench.fold_injection` reads the fold file that `CATCHBENCH_FOLDS` names; a full board
+blocks with a manuscript checkout.
+[`data/firstk/README.md`](data/firstk/README.md) lists the fold file, the saved score vectors, how to
+rebuild them, and the tools that regenerate their own block with `--firstk`. The detection and streaming tables in this README use the benchmark runner's own
+folds. `catchbench.fold_injection` reads the fold file that `CATCHBENCH_FOLDS` names; a full board
 run under it is not part of the checks above.
 
 `run.py` computes the boards from the inputs available to a checkout. A repository commit fixes the
@@ -849,6 +846,25 @@ meets its declared minimum while CI pins its exact version in `.github/ci-constr
 remaining Python dependencies are not locked.
 
 </details>
+
+#### SWE-Gym Board Selector
+
+The benchmark runner selects its SWE-Gym runs through `catchbench.swegym_board.load_swegym_runs`,
+by its `board` argument or the `CATCHBENCH_SWEGYM_BOARD` environment variable (without modifying the
+pinned GRADE checkout); the paper replay and view renderer use the runs recorded in their fold files:
+
+- **`"balanced"` (default):** keeps the same scaffold run and the same resolved runs first, then
+  samples unresolved runs per repository (seeded deterministically) to match each repository's
+  resolved count, and verifies the ordered keys against the frozen key list shipped in
+  `data/firstk/swegym_balanced_keys.json`. The golden board and the first-k records score this board.
+- **`"shard-order"`:** reproduces GRADE's `agent_graph_swegym.load_runs()` selection in exact order,
+  the SWE-Gym board of earlier releases.
+
+Because both boards share the same class-label vector, fold files (`catchbench.fold_injection`,
+`catchbench.firstk`) and saved score files (`unsup_swegym.npz`, `pygod_seed_swegym.npz`) support a
+`board_identity` digest of the ordered SWE-Gym run keys. Any file that records an identity must
+match the active board; files without one are accepted only on `"shard-order"` (preserving
+compatibility with earlier release artifacts) and refused on `"balanced"`.
 
 <details>
 <summary>Release scope, hosted artifacts, and current Gold limitations</summary>

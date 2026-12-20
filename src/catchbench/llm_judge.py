@@ -157,6 +157,45 @@ def _score_vector(pred: dict, n_steps: int) -> np.ndarray:
     return scores
 
 
+def _is_empty_prediction(pred: Mapping) -> bool:
+    """A complete parsing failure: the reply named no decisive step and ranked no step."""
+    return pred.get("top") is None and not (pred.get("ranking") or [])
+
+
+def _run_rank_rows(score_chunks, empty, groups, mistake_row) -> np.ndarray:
+    """Per-run (Top-1, Top-3, reciprocal rank) of the gold step, one row per run in run order.
+
+    Each run's steps are ordered as GRADE's ``_rank_metrics`` orders them, by a stable descending
+    sort of the step scores. A run whose prediction is empty scores 0 on all three, as
+    ``parse_prediction`` documents: its all-zero score vector would otherwise sort into the run's
+    own step order and credit the gold step by its position. With no empty prediction the mean of
+    these rows is ``_rank_metrics``.
+    """
+    groups = np.asarray(groups)
+    if len(empty) != len(score_chunks) or sum(len(c) for c in score_chunks) != len(groups):
+        raise ValueError("score chunks, empty flags, and pooled groups do not align")
+    rows_out = np.zeros((len(score_chunks), 3), dtype=float)
+    start = 0
+    for i, chunk in enumerate(score_chunks):
+        rows = np.arange(start, start + len(chunk))
+        start += len(chunk)
+        run_id = int(groups[rows[0]])
+        if not np.array_equal(np.where(groups == run_id)[0], rows):
+            raise ValueError(f"run {i}: its steps are not exactly one pooled group")
+        if empty[i]:
+            continue
+        scores = np.asarray(chunk, dtype=float)
+        order = rows[np.argsort(-scores, kind="stable")]
+        rank = int(np.where(order == mistake_row[run_id])[0][0]) + 1
+        rows_out[i] = (rank == 1, rank <= 3, 1.0 / rank)
+    return rows_out
+
+
+def _judge_rank_metrics(score_chunks, empty, groups, mistake_row) -> np.ndarray:
+    """Top-1, Top-3, and MRR over runs for one ranked prediction set (an empty prediction scores 0)."""
+    return _run_rank_rows(score_chunks, empty, groups, mistake_row).mean(axis=0)
+
+
 # --- query protocols: how the trace is shown and how many calls per run -----------
 # Who&When defines three. all-at-once shows the whole trace once. step-by-step walks the prefix and
 # stops at the first step judged to be the mistake. binary-search halves the suspect interval each
@@ -281,7 +320,7 @@ _PROTOCOLS: Mapping[str, Callable] = {
 }
 
 # step-by-step and binary-search name ONE step, so the board credits Top-1 == Top-3 == MRR for them
-# (no ranked shortlist); all_at_once returns a ranking scored by GRADE's _rank_metrics.
+# (no ranked shortlist); all_at_once returns a ranking scored by _judge_rank_metrics.
 _SINGLE_STEP_PROTOCOLS = frozenset({"step_by_step", "binary_search"})
 
 
@@ -339,7 +378,8 @@ def load_cache(method: str, model: str) -> Optional[dict]:
 
 class LLMJudgeLocalization:
     """Score a cached LLM-judge run set on the POST localization board. Deterministic: reads the
-    committed prediction cache and scores it with GRADE's ``_rank_metrics``. If the cache is missing,
+    committed prediction cache and ranks steps as GRADE's ``_rank_metrics`` does, with an empty
+    prediction scoring 0 (``_run_rank_rows``). If the cache is missing,
     ``evaluate`` raises, and ``run.py`` skips the method with a note rather than making live calls."""
 
     supports = {"post_localization"}
@@ -417,11 +457,12 @@ class LLMJudgeLocalization:
             # _rank_metrics would let zero-scored steps fill ranks 2..n and inflate Top-3 / MRR.
             hit = float(np.mean([float(preds[run_key(r)]["top"] == r["mistake"]) for r in runs]))
             return dict(zip(_METRIC_NAMES, (hit, hit, hit)))
-        score_chunks = []
+        score_chunks, empty = [], []
         for run in runs:  # same order as PostLocalization, so pooled scores align
-            score_chunks.append(_score_vector(preds[run_key(run)], len(run["steps"])))
-        scores = np.concatenate(score_chunks)
-        metrics = _rank_metrics(scores, task.groups, task.mistake_row)
+            pred = preds[run_key(run)]
+            score_chunks.append(_score_vector(pred, len(run["steps"])))
+            empty.append(_is_empty_prediction(pred))
+        metrics = _judge_rank_metrics(score_chunks, empty, task.groups, task.mistake_row)
         return dict(zip(_METRIC_NAMES, (float(v) for v in metrics)))
 
 

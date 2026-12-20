@@ -40,8 +40,8 @@ probabilities to JSON.
 dataset (the same Task contract over a different corpus), which is the dataset-as-the-asset point.
 
 Datasets:
-  - swegym : SWE-Gym OpenHands-sampled trajectories (balanced resolved / unresolved); GRADE's
-             cited detection corpus (ROC-AUC ~0.805 for the dependency signal).
+  - swegym : SWE-Gym OpenHands-sampled trajectories, by default the repository-balanced board (equal
+             failed and resolved runs in every repository); the corpus GRADE cites for detection.
   - tau    : tau-bench retail / airline trajectories (MIT), labelled by db_match outcome.
 Both load from HuggingFace through the GRADE loaders on first use.
 """
@@ -71,11 +71,32 @@ from agent_failure_detection import (  # noqa: E402  GRADE's verified detection 
     _cv,
     _gain,
     _layer_matrices,
-    load_swegym,
     load_tau,
 )
 
-_LOADERS = {"swegym": load_swegym, "tau": load_tau}
+from catchbench.swegym_board import (  # noqa: E402
+    BALANCED as SWEGYM_BALANCED,
+    load_swegym_runs,
+    swegym_board_identity,
+    swegym_board_version,
+)
+
+
+def _load_swegym(board: str | None = None):
+    """Build GRADE dependency graphs and failure labels from the CatchBench SWE-Gym selector."""
+    from grade import build_graph
+
+    graphs, labels = [], []
+    for rec in load_swegym_runs(board=board):
+        steps = rec["steps"]
+        if len(steps) < 2:
+            continue
+        graphs.append(build_graph(steps, dependency="explicit", shared_resource=False))
+        labels.append(0 if rec["resolved"] else 1)
+    return graphs, labels
+
+
+_LOADERS = {"swegym": _load_swegym, "tau": load_tau}
 
 
 class PostDetection:
@@ -85,17 +106,26 @@ class PostDetection:
     pillar = "POST"
     granularity = "run"
 
-    def __init__(self, corpus: str = "swegym") -> None:
+    def __init__(self, corpus: str = "swegym", *, swegym_board: str | None = None) -> None:
         if corpus not in _LOADERS:
             raise ValueError(f"unsupported detection corpus: {corpus!r}")
         self.corpus = corpus
         self.dataset = corpus
+        self._swegym_board = swegym_board_version(swegym_board) if swegym_board is not None else None
+        self.swegym_board = self._swegym_board
         self._loaded = False
 
     def setup(self) -> None:
         if self._loaded:
             return
-        graphs, labels = _LOADERS[self.corpus]()  # downloads from HuggingFace on first call
+        if self.corpus == "swegym":
+            self.swegym_board = swegym_board_version(self._swegym_board)
+            if self._swegym_board is not None:
+                graphs, labels = _load_swegym(board=self.swegym_board)
+            else:
+                graphs, labels = _LOADERS[self.corpus]()
+        else:
+            graphs, labels = _LOADERS[self.corpus]()  # downloads from HuggingFace on first call
         self.graphs = graphs  # typed networkx graphs, for the graph-AD baseline
         self.y = np.array(labels)
         self.layers = _layer_matrices(graphs)  # {layer_name: feature matrix}
@@ -104,8 +134,10 @@ class PostDetection:
     def corpus_line(self) -> str:
         self.setup()
         n, n_fail = len(self.y), int(self.y.sum())
+        board = (f" SWE-Gym board: {self.swegym_board}." if self.corpus == "swegym"
+                 and self.swegym_board != SWEGYM_BALANCED else "")
         return (f"{self.dataset}: {n} runs ({n_fail} failed, {n - n_fail} resolved), "
-                f"run-level outcome labels.")
+                f"run-level outcome labels.{board}")
 
 
 def _mean_run_auc(y, score_matrix) -> float:
@@ -737,53 +769,61 @@ def _tau_run_identities(task: PostDetection) -> dict:
     }
 
 
-def _swegym_run_identities(task: PostDetection) -> dict:
-    """Why SWE-Gym rows carry no identifier, checked against the loader source rather than asserted.
+def _swegym_run_identities(task) -> dict:
+    """Row identifiers for the SWE-Gym corpus, read from the CatchBench selector and verified.
 
-    ``agent_graph_swegym.load_runs`` reads three columns out of the parquet, ``messages``,
-    ``resolved`` and ``run_id``, and the SWE-bench ``instance_id`` column is not among them, so no
-    instance identifier is ever read. ``run_id`` is read but is used only to pick and balance one
-    scaffold; the records the loader returns hold ``resolved`` and ``steps`` and nothing else, so it
-    stops there too. Nothing identifying reaches ``load_swegym``, the graphs, or the feature
-    matrices.
-
-    That is a statement about this boundary, not about the corpus. ``instance_id`` is in the parquet
-    and two routes reach it. One is a GRADE-side change that carries it through ``load_runs`` into
-    the record, after which this function would record it the way it records the tau-bench
-    identifiers. The other is an out-of-tree replay that adds ``instance_id`` to the requested
-    columns and otherwise reproduces the loader's balancing and single-scaffold selection exactly,
-    which recovers the identifiers without touching GRADE but re-implements the selection rather
-    than reading it, so its alignment has to be re-established against the shipped matrices every
-    time the loader moves. Neither route is taken here, and the tau-bench branch is the only one
-    whose identifiers this artifact carries.
-
-    The source is hashed and scanned so this record cannot go stale silently: if the loader later
-    starts selecting an identifier column, ``selects_an_instance_identifier`` turns true and the
-    hash moves, which is the signal to revisit this and record real identifiers.
+    ``catchbench.swegym_board.load_swegym_runs`` carries ``run_id`` and ``instance_id`` on every
+    selected row for both ``"shard-order"`` and ``"balanced"`` boards. Alignment against ``task``
+    is verified row for row on labels and step counts (supporting both ``PostDetection`` and
+    ``LiveStreaming`` tasks).
     """
-    from hashlib import sha256
-    from inspect import getsource
+    from grade import feature_vector
 
-    import agent_graph_swegym as swegym
+    task.setup()
+    board = swegym_board_version(getattr(task, "swegym_board", None))
+    is_live = getattr(task, "task_id", None) == "live_streaming"
+    min_steps = 4 if is_live else 2
+    records = [rec for rec in load_swegym_runs(board=board) if len(rec["steps"]) >= min_steps]
 
-    source = getsource(swegym.load_runs)
+    labels = np.array([0 if rec["resolved"] else 1 for rec in records])
+    if not np.array_equal(labels, np.asarray(task.y)):
+        raise AssertionError(
+            f"{task.dataset}: the SWE-Gym labels no longer match the scored labels "
+            f"({len(labels)} against {len(task.y)}); identifiers cannot be trusted to align"
+        )
+    replayed_steps = np.array([float(len(rec["steps"])) for rec in records])
+    if is_live:
+        task_steps = np.array([float(len(s)) for s in task.runs])
+    else:
+        names = feature_vector(task.graphs[0], layer="flat")[0]
+        task_steps = task.layers["flat"][:, names.index("n_steps")]
+    if not np.array_equal(replayed_steps, task_steps):
+        raise AssertionError(
+            f"{task.dataset}: the SWE-Gym step counts do not match the task step counts"
+        )
+
+    run_ids = [str(rec["run_id"]) for rec in records]
+    instance_ids = [str(rec["instance_id"]) for rec in records]
+    keys = [f"{rid}|{iid}" for rid, iid in zip(run_ids, instance_ids)]
+    if len(set(keys)) != len(keys):
+        raise AssertionError(f"{task.dataset}: the SWE-Gym run key is not unique across rows")
+
     return {
-        "available": False,
-        "reason": "agent_graph_swegym.load_runs selects only [messages, resolved, run_id] from the "
-                  "parquet, so the SWE-bench instance_id column is never read, and the records it "
-                  "returns carry only 'resolved' and 'steps', so run_id stops there as well. No "
-                  "run or instance identifier reaches the feature matrices.",
-        "loader": "agent_graph_swegym.load_runs",
-        "loader_source_sha256": sha256(source.encode("utf-8")).hexdigest(),
-        "selects_an_instance_identifier": "instance_id" in source,
-        "what_would_change_this": [
-            "a GRADE-side change that carries an identifier through load_runs into the record, "
-            "after which this audit records it the way it records the tau-bench identifiers",
-            "an out-of-tree replay that adds instance_id to the requested parquet columns and "
-            "reproduces the balancing and single-scaffold selection exactly; that recovers the "
-            "identifiers without touching GRADE, but it re-implements the selection rather than "
-            "reading it, so the row alignment needs re-establishing whenever the loader moves",
+        "available": True,
+        "board": board,
+        "board_identity": swegym_board_identity(board),
+        "loader": "catchbench.swegym_board.load_swegym_runs",
+        "selects_an_instance_identifier": True,
+        "alignment_verified": [
+            "labels equal task.y row for row",
+            "step counts equal the task step counts row for row",
+            "the run key is unique across rows",
         ],
+        "run_key": keys,
+        "run_key_fields": ["run_id", "instance_id"],
+        "run_id": run_ids,
+        "instance_id": instance_ids,
+        "n_distinct_issues": len(set(instance_ids)),
     }
 
 

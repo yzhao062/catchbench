@@ -13,7 +13,8 @@ Run from the repository root; GRADE's experiment modules come from ``GRADE_DIR``
 The default output is ``data/firstk/firstk_values.json``; ``--out`` writes elsewhere (``--check`` compares
 a fresh computation with the committed record instead of writing, and exits 1 on a difference above
 ``--tolerance``; exit 3 when GRADE or the cached corpora are absent). About a minute after the corpora are
-cached.
+cached. ``--corpora swegym`` recomputes one corpus and splices its sub-records into the committed record, so the
+other corpus (and its machine-sensitive G-Safeguard fit) comes back unchanged.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ import torch  # noqa: E402,F401  (macOS OpenMP: import torch before numpy and sc
 
 import argparse  # noqa: E402
 import json  # noqa: E402
+import math  # noqa: E402
 import warnings  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -50,19 +52,30 @@ def _leaves(o, prefix=""):
     elif isinstance(o, list):
         for i, v in enumerate(o):
             yield from _leaves(v, f"{prefix}[{i}]")
-    elif isinstance(o, (int, float)) and not isinstance(o, bool):
-        yield prefix, float(o)
+    else:
+        yield prefix, o
+
+
+def _number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def compare(new: dict, old: dict, tolerance: float) -> list[str]:
-    """The numeric leaves of the two records that differ by more than ``tolerance`` (run times excluded)."""
+    """The leaves of the two records that differ (run times and the numpy version excluded): a number by more
+    than ``tolerance`` or by being nonfinite, and every other leaf (a name, a flag, the board and fold identity)
+    by any change."""
     skip = ("/meta/seconds", "/meta/numpy")
     a = {k: v for k, v in _leaves(new) if not k.startswith(skip)}
     b = {k: v for k, v in _leaves(old) if not k.startswith(skip)}
     out = [f"only in the fresh record: {k}" for k in sorted(set(a) - set(b))]
     out += [f"only in the committed record: {k}" for k in sorted(set(b) - set(a))]
-    out += [f"{k}: fresh {a[k]:.9f}, committed {b[k]:.9f}" for k in sorted(set(a) & set(b))
-            if abs(a[k] - b[k]) > tolerance]
+    for k in sorted(set(a) & set(b)):
+        x, y = a[k], b[k]
+        if _number(x) and _number(y):
+            if not (math.isfinite(x) and math.isfinite(y)) or abs(x - y) > tolerance:
+                out.append(f"{k}: fresh {x:.9f}, committed {y:.9f}")
+        elif type(x) is not type(y) or x != y:  # a flag stored as 1 is not the flag True
+            out.append(f"{k}: fresh {x!r}, committed {y!r}")
     return out
 
 
@@ -75,14 +88,25 @@ def main() -> int:
                         help="recompute and compare with the committed record instead of writing")
     parser.add_argument("--tolerance", type=float, default=5e-7,
                         help="largest accepted difference of a numeric leaf with --check")
+    parser.add_argument("--corpora", nargs="+", choices=firstk.CORPORA, default=list(firstk.CORPORA),
+                        help="recompute only these corpora and splice them into the committed record")
     args = parser.parse_args()
     import catchbench
 
     print(f"catchbench from {Path(catchbench.__file__).resolve()}", flush=True)
     try:
-        values = firstk.compute_values(args.scores)
-    except (ImportError, OSError, RuntimeError) as error:
-        if args.check:  # GRADE, the cached corpora, or the graph stack is absent: say so, and do not call it a mismatch
+        values = firstk.compute_values(args.scores, corpora=tuple(args.corpora))
+        if set(args.corpora) != set(firstk.CORPORA):
+            values = firstk.splice_values(firstk.load_values(), values, tuple(args.corpora))
+    except (ImportError, OSError) as error:
+        # GRADE, the cached corpora, or the graph stack is absent: say so, and do not call it a mismatch. A board,
+        # label, step-count, or fold mismatch raises RuntimeError and is not caught here, so it fails the check,
+        # and so does an error reading the shipped or supplied score archive, folds, or record.
+        name = getattr(error, "filename", None)
+        ours = (Path(args.scores or firstk.scores_dir()).resolve(), firstk.data_dir().resolve())
+        if name and any(Path(name).resolve().is_relative_to(d) for d in ours):
+            raise
+        if args.check:
             print(f"cannot recompute offline: {type(error).__name__}: {str(error)[:200]}")
             return 3
         raise

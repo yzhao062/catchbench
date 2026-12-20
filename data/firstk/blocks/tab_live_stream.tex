@@ -4,7 +4,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{\textbf{Across trace fractions on SWE-Gym, full, \texttt{auditable}, and ECOD have higher AUC point estimates than size (flat), and dep-span has lower ones. The highest estimate shown on tau-bench is 0.649.}
+\caption{\textbf{Across trace fractions on SWE-Gym, full, \texttt{auditable}, and ECOD have higher AUC point estimates than size (flat), whose interval contains 0.5 at every fraction. The highest estimate shown on tau-bench is 0.649.}
 Cells give the within-fold ROC-AUC; for random, the mean of five random score vectors.
 Table~\ref{tab:all-contrasts} gives four contrasts at the first SWE-Gym fraction with their intervals.}
 \label{tab:live-stream}\label{tab:live-stream-tau}
@@ -13,12 +13,12 @@ Table~\ref{tab:all-contrasts} gives four contrasts at the first SWE-Gym fraction
 Method & 25\% & 50\% & 75\% & 100\% \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{SWE-Gym}} \\
-random & 0.481 & 0.481 & 0.481 & 0.481 \\
-size (flat) & 0.625 & 0.657 & 0.668 & 0.653 \\
-\texttt{auditable} (size+deps) & 0.745 & 0.773 & 0.804 & 0.806 \\
-full & 0.814 & 0.818 & 0.828 & 0.822 \\
-PyOD (ECOD, unsup.) & 0.754 & 0.762 & 0.767 & 0.765 \\
-dep-span (online) & 0.363 & 0.535 & 0.589 & 0.649 \\
+random & 0.480 & 0.480 & 0.480 & 0.480 \\
+size (flat) & 0.520 & 0.531 & 0.517 & 0.517 \\
+\texttt{auditable} (size+deps) & 0.639 & 0.695 & 0.718 & 0.723 \\
+full & 0.766 & 0.748 & 0.768 & 0.756 \\
+PyOD (ECOD, unsup.) & 0.728 & 0.727 & 0.732 & 0.733 \\
+dep-span (online) & 0.488 & 0.584 & 0.584 & 0.615 \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{tau-bench}} \\
 random & 0.497 & 0.497 & 0.497 & 0.497 \\

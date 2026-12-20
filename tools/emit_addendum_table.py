@@ -145,7 +145,7 @@ def _provenance(arms: list[dict], n_runs: int) -> list[str]:
         "%% data/llm_judge/ through load_cache for the %s published arms, whose keys need the "
         "legacy map." % _word(n_published),
         "% Scored by tools/score_judge_addendum.py, which calls the _score_vector and "
-        "_rank_metrics of src/catchbench/llm_judge.py,",
+        "_judge_rank_metrics of src/catchbench/llm_judge.py,",
         "% the same two calls LLMJudgeLocalization.evaluate makes for the published board. This "
         "file computes no score of its own.",
         "% Top-1 outcome: rank == 1 after np.argsort(-scores, kind='stable') over the per-step "

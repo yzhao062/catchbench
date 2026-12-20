@@ -1455,7 +1455,7 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
     ProseNumberAllowance("paper-fixed-prefixes", "the first k = 4, 6, 8, 12, 16, 24, or 32",
                          ("4", "6", "8", "12", "16", "24", "32"),
                          "Fixed prefix lengths, in steps, at which the paper scores its LIVE readers."),
-    ProseNumberAllowance("paper-judge-requests", "renders all 12,843 judge", ("12", "843"),
+    ProseNumberAllowance("paper-judge-requests", "renders all 13,133 judge", ("13", "133"),
                          "Count of judge requests paper/score_auditor.py renders, split at its comma."),
     ProseNumberAllowance("views-download-size", "400 MB on the first run", ("400",),
                          "Approximate first-run download of the board runs and tokenizers, in megabytes."),
@@ -1531,17 +1531,21 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
                          ("660", "363", "297"),
                          "tau-bench total, failed, and resolved run counts."),
     ProseNumberAllowance("detection-differences", "corpora (+",
-                         ("0.142", "0.046"),
-                         "Paired ROC-AUC point-estimate differences, each rounded from the exact "
-                         "difference rather than taken between the displayed cells. Subtracting "
-                         "the two displayed SWE-Gym cells gives 0.141; the exact difference is "
-                         "0.141625. Section 5 of the paper prints the same 0.142."),
+                         ("0.202", "0.046"),
+                         "Paired ROC-AUC point-estimate differences on seed-averaged predictions "
+                         "(det.swe.auditable.vs.size and det.tau.auditable.vs.size), each rounded "
+                         "from the exact difference rather than taken between the displayed cells. "
+                         "Subtracting the two displayed SWE-Gym cells gives 0.209; the exact "
+                         "difference is 0.2024."),
     # The four Holm-adjusted p-value allowances that stood here are gone. Under this benchmark's
     # reporting policy no printed p-value is a board number the README may carry with a reason: the
     # p-values live in tools/statistical_tests_results.json. The matching README prose has been
     # removed; reintroducing it fails both the numeral and adjudication checks.
-    ProseNumberAllowance("gsafeguard-seed-mean", "cross-validation seeds", ("0.824",),
+    ProseNumberAllowance("gsafeguard-seed-mean", "cross-validation seeds", ("0.757",),
                          "Five-seed mean reported in the golden reading notes."),
+    ProseNumberAllowance("conad-seed-ranges", "it ranges from 0.417 to 0.818", ("0.809",),
+                         "Top of CONAD's equal-node-count matched range, reported in the golden reading "
+                         "notes (tools/pygod_seed_stability.py)."),
     ProseNumberAllowance("dominant-publication-year", "Ding et al.", ("2019",),
                          "Publication year."),
     ProseNumberAllowance("guardian-citation", "GUARDIAN (Zhou et al.",
@@ -1620,8 +1624,9 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
     ProseNumberAllowance("source-label-kappa", "Label origin per column", ("0.666",),
                          "Inter-rater agreement statistic."),
     ProseNumberAllowance("injecagent-shortcut-counts", "all 340 injecagent configurations",
-                         ("340", "510", "0.106"),
-                         "Corpus construction diagnostic counts and cross-source score."),
+                         ("340", "510", "0.446", "0.106"),
+                         "Corpus construction diagnostic counts and the position rule's F1 on crewai and "
+                         "n8n (reported_quantities.pre.declaration_order_leak)."),
     ProseNumberAllowance("mcp-oracle-f1", "where the mean excess ratio is", ("0.084",),
                          "Per-source oracle F1 not emitted as a mapped scoring-board cell."),
     ProseNumberAllowance("judge-answer-count", "all 1187", ("1187",),
@@ -1771,10 +1776,9 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
         orderings=(
             BoardOrdering(_det_swe("auditable (size+deps)"), _det_swe("size (flat)")),
             BoardOrdering(_det_tau("auditable (size+deps)"), _det_tau("size (flat)")),
-            # "PyOD ECOD exceeds the linear size model (0.765 over 0.663)", and the dependency
-            # method "scores higher again at 0.804".
+            # "PyOD ECOD and the dependency-structure method both score far above it, at 0.733 and
+            # 0.732": both above the size model, neither ranked over the other.
             BoardOrdering(_det_swe("pyod-flatten (ECOD)"), _det_swe("size (flat)")),
-            BoardOrdering(_det_swe("auditable (size+deps)"), _det_swe("pyod-flatten (ECOD)")),
         ),
         differences=(
             RecordedDifference("det.swe.auditable.vs.size", A_ABOVE_B),
@@ -1783,53 +1787,42 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
             # and the recorded difference is -0.002. Ordering them either way is what this
             # registration refuses.
             RecordedDifference("det.tau.auditable.vs.full"),
-            RecordedDifference("det.swe.auditable.vs.ecod", A_ABOVE_B),
+            RecordedDifference("det.swe.auditable.vs.ecod"),
         ),
     ),
     BoardClaim(
         "unsupervised arena spans",
         "wider unsupervised arena behind the headline table",
         orderings=(
-            # "the tabular detectors span 0.319 to 0.625, all below the 0.663 size baseline": the
-            # top of that span is the cell that would break the statement.
-            BoardOrdering(_det_swe("size (flat)"), _det_swe("pyod-copod")),
-            # "two of its members clear that baseline: CONAD at 0.750 and GAAN at 0.850".
-            BoardOrdering(_det_swe("pygod-conad"), _det_swe("size (flat)")),
-            BoardOrdering(_det_swe("pygod-gaan"), _det_swe("size (flat)")),
+            # "the tabular detectors span 0.532 to 0.713, all above the 0.523 size baseline": the
+            # bottom of that span is the cell that would break the statement.
+            BoardOrdering(_det_swe("pyod-lof"), _det_swe("size (flat)")),
+            # "the graph family spans 0.561 to 0.818, with CONAD on top", over the next member down.
+            BoardOrdering(_det_swe("pygod-conad"), _det_swe("pygod (graph AD)")),
             # "On tau-bench both families stay below the 0.619 size baseline", again at the top of
             # each span.
             BoardOrdering(_det_tau("size (flat)"), _det_tau("pyod-copod")),
             BoardOrdering(_det_tau("size (flat)"), _det_tau("pygod-conad")),
         ),
-        # GUARDIAN "scores 0.767 next to ECOD at 0.765", which prints both and ranks neither.
-        differences=(RecordedDifference("det.swe.guardian.vs.ecod"),),
+        # GUARDIAN "scores 0.575 on SWE-Gym, below ECOD at 0.733".
+        differences=(RecordedDifference("det.swe.guardian.vs.ecod", B_ABOVE_A),),
     ),
     BoardClaim(
         "SWE-Gym graph maximum",
-        "GAAN's 0.850 is a single-seed number",
+        "CONAD's 0.818 is a single-seed number",
         orderings=(
             # "DOMINANT lands under the random floor on Who&When localization".
             BoardOrdering(_loc("random"), _loc("pygod (graph AD)")),
             # "every PyGOD entry stays below the size baseline on tau-bench", at the family top.
             BoardOrdering(_det_tau("size (flat)"), _det_tau("pygod-conad")),
-            # "the highest supervised SWE-Gym point estimate at 0.828".
-            BoardOrdering(_det_swe("g-safeguard (sup GNN)"), _det_swe("full")),
+            # The structural method "scores well above GUARDIAN (0.575)".
+            BoardOrdering(_det_swe("auditable (size+deps)"), _det_swe("guardian (recon-AE)")),
         ),
         differences=(
+            # "matches ECOD (0.732 against 0.733)", which ranks neither.
             RecordedDifference("det.swe.auditable.vs.ecod"),
-            RecordedDifference("det.swe.auditable.vs.guardian"),
+            RecordedDifference("det.swe.auditable.vs.guardian", A_ABOVE_B),
         ),
-    ),
-    BoardClaim(
-        "detection baselines and lineage",
-        "The graph-AD baselines are ports of published methods",
-        orderings=(
-            # "Its 0.828 is the highest displayed value on the SWE-Gym table".
-            BoardOrdering(_det_swe("g-safeguard (sup GNN)"), _det_swe("full")),
-        ),
-        # The paragraph cites the paired comparison with the full-feature reference and orders
-        # neither arm through it; the displayed maximum above carries the ordering it does state.
-        differences=(RecordedDifference("det.swe.gsafeguard.vs.full"),),
     ),
     BoardClaim(
         "Gold displayed floor comparisons",
@@ -1906,9 +1899,9 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
     ),
     BoardClaim(
         "LIVE early warning",
-        "dependency-structure block scores 0.74",
+        "dependency-structure block scores 0.65",
         orderings=(
-            # The dependency block's 0.74 is above the flat baseline's 0.63 at the 25% prefix.
+            # The dependency block's 0.65 is above the flat baseline's 0.52 at the 25% prefix.
             BoardOrdering(_prefix(_LIVE_PREFIX_SWE, "auditable (size+deps)", "25"),
                           _prefix(_LIVE_PREFIX_SWE, "size (flat)", "25")),
         ),
@@ -1919,11 +1912,14 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
         "LIVE prefix figure",
         "Drawn by `figure-src/board_live_prefix.py`",
         orderings=(
-            # "the lowest curve at the shortest prefix on SWE-Gym", against the reference it is
-            # below there.
-            BoardOrdering(_prefix(_LIVE_PREFIX_SWE, "random", "25"),
+            # "the lowest nonrandom curve on both corpora", against the next curve up, "and sits
+            # just above the random reference".
+            BoardOrdering(_prefix(_LIVE_PREFIX_SWE, "size (flat)", "25"),
                           _prefix(_LIVE_PREFIX_SWE, "dep-span (online)", "25")),
-            # "on tau-bench it sits just above the random reference there".
+            BoardOrdering(_prefix(_LIVE_PREFIX_SWE, "dep-span (online)", "25"),
+                          _prefix(_LIVE_PREFIX_SWE, "random", "25")),
+            BoardOrdering(_prefix(_LIVE_PREFIX_TAU, "pyod (ECOD)", "25"),
+                          _prefix(_LIVE_PREFIX_TAU, "dep-span (online)", "25")),
             BoardOrdering(_prefix(_LIVE_PREFIX_TAU, "dep-span (online)", "25"),
                           _prefix(_LIVE_PREFIX_TAU, "random", "25")),
         ),

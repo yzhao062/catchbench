@@ -57,33 +57,32 @@ from catchbench import _reuse  # noqa: F401  side effect: sets sys.path for grad
 
 import numpy as np  # noqa: E402
 
-import agent_graph_swegym as swegym  # noqa: E402  SWE-Gym step loader (resolved / unresolved)
-
 from catchbench.graph_ad import pygod_node_scores  # noqa: E402
+from catchbench.swegym_board import load_swegym_runs, swegym_board_version  # noqa: E402
 
 _METRIC_NAMES = ("top1", "top3", "mrr")
 Graph = Tuple[np.ndarray, np.ndarray]  # (node features [n, d], edge_index [2, m])
 
 
-_CLEAN_CACHE: List[list] | None = None
+_CLEAN_CACHE: dict[str, List[list]] = {}
 
 
-def _load_clean_runs() -> List[list]:
-    """Resolved (clean) SWE-Gym runs as step lists, keeping only runs with deps to corrupt. Cached so
-    a multi-seed sweep re-injects without reloading the corpus; ``_inject`` copies each run before
-    mutating, so the cached lists stay clean."""
-    global _CLEAN_CACHE
-    if _CLEAN_CACHE is None:
+def _load_clean_runs(board: str | None = None) -> List[list]:
+    """Resolved (clean) SWE-Gym runs as step lists, keeping only runs with deps to corrupt. Cached
+    per board version so a multi-seed sweep re-injects without reloading the corpus; ``_inject``
+    copies each run before mutating, so the cached lists stay clean."""
+    resolved = swegym_board_version(board)
+    if resolved not in _CLEAN_CACHE:
         runs = []
-        for rec in swegym.load_runs():
+        for rec in load_swegym_runs(board=resolved):
             if not rec.get("resolved"):
                 continue
             steps = rec["steps"]
             if len(steps) < 4 or not any(s.get("deps") for s in steps):
                 continue
             runs.append(steps)
-        _CLEAN_CACHE = runs
-    return _CLEAN_CACHE
+        _CLEAN_CACHE[resolved] = runs
+    return _CLEAN_CACHE[resolved]
 
 
 def _step_graph(steps: list) -> Graph:
@@ -167,14 +166,17 @@ class GoldLocalization:
     granularity = "step"
     dataset = "swegym-gold"
 
-    def __init__(self, seed: int = 0) -> None:
+    def __init__(self, seed: int = 0, *, swegym_board: str | None = None) -> None:
         self.seed = seed
+        self._swegym_board = swegym_board_version(swegym_board) if swegym_board is not None else None
+        self.swegym_board = self._swegym_board
         self._loaded = False
 
     def setup(self) -> None:
         if self._loaded:
             return
-        clean = _load_clean_runs()
+        self.swegym_board = swegym_board_version(self._swegym_board)
+        clean = _load_clean_runs(board=self.swegym_board)
         self.steps, self.clean_steps, self.targets, self.kinds = _inject(clean, seed=self.seed)
         self.graphs = [_step_graph(s) for s in self.steps]  # injected step graphs
         groups, injected_row, offset = [], {}, 0
@@ -554,14 +556,18 @@ class GoldAttribution:
     granularity = "run"
     dataset = "swegym-gold"
 
-    def __init__(self, seed: int = 0) -> None:
+    def __init__(self, seed: int = 0, *, swegym_board: str | None = None) -> None:
         self.seed = seed
+        self._swegym_board = swegym_board_version(swegym_board) if swegym_board is not None else None
+        self.swegym_board = self._swegym_board
         self._loaded = False
 
     def setup(self) -> None:
         if self._loaded:
             return
-        stale_steps, dropped_steps = _inject_paired(_load_clean_runs(), seed=self.seed)
+        self.swegym_board = swegym_board_version(self._swegym_board)
+        stale_steps, dropped_steps = _inject_paired(_load_clean_runs(board=self.swegym_board),
+                                                    seed=self.seed)
         self.runs = stale_steps + dropped_steps
         self.y = np.array([1] * len(stale_steps) + [0] * len(dropped_steps))  # 1 = stale-state
         self.n_pairs = len(stale_steps)

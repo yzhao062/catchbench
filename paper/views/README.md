@@ -10,12 +10,12 @@ python paper/score_auditor.py paper/examples/length_auditor.py --out length_audi
 sources at the pinned revisions, renders every request (view `full` at k = 4, 6, 8, 12, 16, 24, 32 where
 `n_steps > k` and at `post`; controls `C1` at k = 4, 12, 24, `post`; `C2` with k = null; `C3` at `post`), calls your
 `score(messages) -> float` once per request, and writes `[corpus, view, k, run_key, parsed, parse_status]` rows as a
-gzip JSON list in the format of `paper/data/judges/*.json.gz` (12,843 rows).
+gzip JSON list in the format of `paper/data/judges/*.json.gz` (13,133 rows).
 
 Reproduce the acceptance check (every rendered request's `request_sha256` against a stored answer file):
 
 ```bash
-python -m paper.views.check_hashes paper/data/request_hashes.json.gz   # all 12,843 requests
+python -m paper.views.check_hashes paper/data/request_hashes.json.gz   # all 13,133 requests
 pytest tests/test_paper_views.py                                       # a sample of runs, every view
 ```
 

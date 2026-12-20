@@ -276,7 +276,7 @@ def test_the_stats_record_changes_only_the_fold_based_claims():
     import emit_stats_table as es
 
     old = {c["id"]: c for c in es.load()["claims"]}
-    new = {c["id"]: c for c in efb.stats_record()["claims"]}
+    new = {c["id"]: c for c in json.loads(efb.stats_json_text())["claims"]}
     assert old.keys() == new.keys()
     moved = {cid for cid in old if old[cid] != new[cid]}
     assert all(new[cid].get("firstk") is True for cid in moved)
@@ -327,7 +327,7 @@ def test_a_synthetic_manuscript_made_of_the_blocks_passes_the_check_and_a_moved_
     appendix = "\n".join([blocks["all_contrasts"], blocks["core_contrasts"], blocks["live_stream"], blocks["det"]])
     (tmp_path / "09_appendix.tex").write_text(appendix, encoding="utf-8")
     assert efb.check(tmp_path) == 0
-    moved = appendix.replace("SWE-Gym & Linear & $+0.153$", "SWE-Gym & Linear & $+0.154$")
+    moved = appendix.replace("SWE-Gym & Linear & $+0.206$", "SWE-Gym & Linear & $+0.207$")
     assert moved != appendix
     (tmp_path / "09_appendix.tex").write_text(moved, encoding="utf-8")
     assert efb.check(tmp_path, ["core_contrasts"]) == 1
@@ -399,3 +399,138 @@ def test_the_committed_values_record_is_what_the_code_computes_from_the_corpora(
     if done.returncode == 3:
         pytest.skip("GRADE, torch, or the cached corpora are absent: " + done.stdout.strip().splitlines()[-1][:160])
     assert done.returncode == 0, done.stdout[-1500:] + done.stderr[-1500:]
+
+
+def test_the_seed_packer_refuses_swegym_vectors_scored_on_another_board(tmp_path):
+    """A resumed sweep keeps its SWE-Gym vectors under the board identity, so ``pack`` cannot label vectors
+    left by a sweep of the other board, which has the same labels and shapes, as the active board's.
+
+    A subprocess, because the tool loads torch before numpy and this module imports numpy first.
+    """
+    if importlib.util.find_spec("torch") is None:
+        pytest.skip("The seed packer imports torch")
+    script = (
+        "import sys, numpy as np\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, sys.argv[2])\n"
+        "import firstk_scores as fs\n"
+        "out = Path(sys.argv[1])\n"
+        "(out / 'pygod_seed').mkdir(parents=True)\n"
+        "for d in fs.DETECTORS:\n"
+        "    for s in fs.SEEDS:\n"
+        "        np.save(out / 'pygod_seed' / (fs.seed_name('swegym', d, s) + '.npy'), np.zeros(376))\n"
+        "try:\n"
+        "    fs.pack(out, ('swegym',))\n"
+        "except SystemExit as e:\n"
+        "    print('refused', e)\n"
+        "    sys.exit(0)\n"
+        "sys.exit(1)\n"
+    )
+    env = dict(os.environ)
+    env.setdefault("HF_HUB_OFFLINE", "1")
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT / "src"), env.get("PYTHONPATH", "")]))
+    done = subprocess.run([sys.executable, "-c", script, str(tmp_path), str(TOOLS)], capture_output=True,
+                          text=True, env=env, check=False, timeout=300)
+    assert done.returncode == 0, done.stdout[-1500:] + done.stderr[-1500:]
+    assert "refused missing" in done.stdout
+    assert not (tmp_path / "pygod_seed_swegym.npz").exists()
+
+
+def test_a_tau_only_splice_keeps_the_base_board_and_needs_its_fold_file():
+    """A splice that leaves SWE-Gym untouched must not relabel the base record's SWE-Gym results with the partial
+    record's board, and must refuse a partial record computed on another fold file."""
+    from catchbench.firstk import splice_values
+
+    def record(board, digest, value):
+        return {"meta": {"numpy": "x", "folds_sha256": digest, "swegym_board": board,
+                         "swegym_board_identity": board + "-id", "seconds": {"gsafeguard_tau": value}},
+                "post": {"swegym": value, "tau": value}, "live": {"swegym": value, "tau": value},
+                "core_contrasts": {"swegym": value, "tau": value}, "claims": {"det.tau.a": value}}
+
+    base = record("shard-order", "folds-a", 1)
+    out = splice_values(base, record("balanced", "folds-a", 2), ("tau",))
+    assert out["meta"]["swegym_board"] == "shard-order"
+    assert out["meta"]["swegym_board_identity"] == "shard-order-id"
+    assert out["post"] == {"swegym": 1, "tau": 2}
+    with pytest.raises(ValueError, match="fold file"):
+        splice_values(base, record("balanced", "folds-b", 2), ("tau",))
+
+
+def test_first_k_claims_keep_no_field_of_the_earlier_test():
+    """A first-k claim holds its own estimate and interval; the earlier record's verdict, Holm p, clustered
+    interval, and reproduction diagnostic describe another estimand and are dropped."""
+    earlier = efb.EARLIER_TEST_FIELDS
+    claims = [c for c in efb.stats_record()["claims"] if c.get("firstk")]
+    assert claims and any(c["id"].startswith("det.tau.") for c in claims)
+    for c in claims:
+        assert c["test"] is None and not any(k in c for k in earlier), c["id"]
+
+
+def test_the_record_check_compares_the_board_and_fold_identity():
+    """A record relabelled with the other board's name, identity, or fold digest differs from the committed one,
+    though every number agrees, and so does a flipped interval decision or a nonfinite difference.
+
+    A subprocess, because the tool loads torch before numpy and this module imports numpy first.
+    """
+    if importlib.util.find_spec("torch") is None:
+        pytest.skip("tools/firstk_values.py imports torch")
+    script = (
+        "import json, sys\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "import firstk_values as fv\n"
+        "committed = json.loads(open(sys.argv[2], encoding='utf-8').read())\n"
+        "assert fv.compare(committed, committed, 0.0) == []\n"
+        "for key in ('swegym_board', 'swegym_board_identity', 'folds_sha256'):\n"
+        "    relabelled = {**committed, 'meta': {**committed['meta'], key: 'something else'}}\n"
+        "    assert fv.compare(relabelled, committed, 0.0) == [\n"
+        "        f\"/meta/{key}: fresh 'something else', committed {committed['meta'][key]!r}\"], key\n"
+        "claim = committed['claims']['det.swe.auditable.vs.size']\n"
+        "for field, value in (('ci_excludes_0', not claim['ci_excludes_0']), ('ci_excludes_0', int(claim['ci_excludes_0'])),\n"
+        "                     ('diff', float('nan'))):\n"
+        "    changed = json.loads(json.dumps(committed))\n"
+        "    changed['claims']['det.swe.auditable.vs.size'][field] = value\n"
+        "    assert fv.compare(changed, committed, 1.0), field\n"
+    )
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT / "src"), env.get("PYTHONPATH", "")]))
+    done = subprocess.run([sys.executable, "-c", script, str(TOOLS), str(ROOT / "data" / "firstk" / "firstk_values.json")],
+                          capture_output=True, text=True, env=env, check=False, timeout=300)
+    assert done.returncode == 0, done.stdout[-1500:] + done.stderr[-1500:]
+
+
+def test_the_first_k_record_names_its_own_schema():
+    """The shipped first-k record declares the first-k schema, and each claim meets the branch of that schema it
+    falls in: a first-k claim has the first-k fields and none of the earlier test's, every other claim the
+    ordering-claim audit's required fields."""
+    schema = efb.firstk_json_schema()
+    record = json.loads((ROOT / "data" / "firstk" / "blocks" / "statistical_tests_results.json")
+                        .read_text(encoding="utf-8"))
+    assert record["schema_version"] == schema["properties"]["schema_version"]["const"] == efb.FIRSTK_SCHEMA_VERSION
+    assert set(schema["required"]) <= set(record)
+    items = schema["properties"]["claims"]["items"]
+    firstk, earlier = items["then"], items["else"]
+    assert earlier["properties"]["verdict"] and "verdict" in earlier["required"]
+    n_firstk = 0
+    for c in record["claims"]:
+        if "firstk" in c:
+            n_firstk += 1
+            assert set(firstk["required"]) <= set(c) and c["firstk"] is True and c["test"] is None, c["id"]
+            assert not any(set(alt["required"]) <= set(c) for alt in firstk["not"]["anyOf"]), c["id"]
+        else:
+            assert set(earlier["required"]) <= set(c), c["id"]
+            assert c["verdict"] in earlier["properties"]["verdict"]["enum"], c["id"]
+    assert n_firstk == sum(1 for c in efb.stats_record()["claims"] if c.get("firstk"))
+    by_id = {c["id"]: c for c in record["claims"]}
+    allowed = schema["properties"]["comparison_families"]["items"]["properties"]["correction"]["enum"]
+    for family in record["comparison_families"]:
+        members_firstk = [bool(by_id[cid].get("firstk")) for cid in family["claim_ids"]]
+        assert family["correction"] in allowed, family["id"]
+        assert (family["correction"] is None) == all(members_firstk), family["id"]
+    meta = json.loads((ROOT / "data" / "firstk" / "firstk_values.json").read_text(encoding="utf-8"))["meta"]
+    assert record["settings"]["firstk"]["bootstrap_seed"] == meta["seed"]
+    assert "tau_task_clustering" not in record["settings"] and "swegym_board_splice" not in record
+    assert record["settings"]["firstk"]["numpy"] == meta["numpy"] and "package_versions" not in record["settings"]
+    tau_units = {json.dumps(c["variance_axes"]["run_sampling"]["n_clusters"]) for c in record["claims"]
+                 if c.get("firstk") and c["id"].startswith(("det.tau.", "live.tau."))}
+    assert tau_units == {"165"}
+    assert not {"holm_monotonicity", "clustered_endpoint_proximity"} & {e["id"] for e in record["audit_corrections"]}

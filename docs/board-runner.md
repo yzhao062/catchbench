@@ -48,11 +48,12 @@ sudo ./svc.sh install
 sudo ./svc.sh start
 ```
 
-## The golden reconciles across platforms, within a two-row tolerance
+## How the board checker compares scores
 
-`tests/golden/board.txt` is generated on the maintainer's Windows workstation with a CUDA build of
-PyTorch, and ubuntu CI reproduces it. Three CI runs settled how far: two torch-backed rows reconcile
-within a 0.005 tolerance, and every other value on the board is compared exactly. The paragraphs
+The 0.2.0 `tests/golden/board.txt` was generated on Linux x86-64; the earlier goldens came from the
+maintainer's Windows workstation with a CUDA build of PyTorch, and ubuntu CI reproduced them. Three CI runs
+settled the rule: the checker allows an absolute difference of 0.005 for two torch-backed rows and compares
+every other value on the board exactly. The paragraphs
 below carry that history and the reasoning behind the bound.
 
 Linux ARM64 is the platform still untested, because no runner has ever been registered there. The
@@ -63,9 +64,9 @@ using the regeneration procedure below and explaining the numerical diff.
 
 Do not respond by widening `check_board.py`'s tolerance. Exact comparison is what makes the check
 worth having; a tolerance hides the small real movements it exists to catch. One narrow exception is
-already in place and should stay narrow: the two rows named in `TORCH_ROW_PREFIXES` reconcile within
-`NEURAL_TOLERANCE`, because the golden was generated on Windows and ubuntu CI reproduces those two
-values a digit or two apart from the float kernels underneath torch. That list named three model
+already in place and should stay narrow: the checker allows the two rows named in `TORCH_ROW_PREFIXES` an
+absolute difference of `NEURAL_TOLERANCE`, because on ubuntu CI the float kernels underneath torch gave those two values a
+digit or two apart from the golden. That list named three model
 families until 2026-09-08, which covered seventeen board lines and forty of the board's 653 values
 while only two rows had ever been seen to move. It now names those two rows and nothing else.
 

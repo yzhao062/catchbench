@@ -25,10 +25,10 @@
     {
       "affected_values": [
         {
-          "claim_id": "det.swe.guardian.vs.ecod",
+          "claim_id": "det.tau.auditable.vs.full",
           "correct_holm_p": 1.0,
-          "nonmonotone_product": 0.9696138739067038,
-          "raw_p": 0.9696138739067038
+          "nonmonotone_product": 0.8756715438411917,
+          "raw_p": 0.8756715438411917
         }
       ],
       "family": "post_detection_auc",
@@ -2940,8 +2940,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.07995557944771399,
-          0.21273766410140338
+          0.12864913422363064,
+          0.27821058736985066
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
@@ -2950,62 +2950,62 @@
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8025690357627886,
+        "a": 0.7248189225894069,
         "a_name": "auditable (size+deps)",
-        "b": 0.6551324128564961,
+        "b": 0.5224083295608872,
         "b_name": "size (flat)",
-        "difference_a_minus_b": 0.14743662290629245
+        "difference_a_minus_b": 0.20241059302851971
       },
       "expected_verdict": "separates_as_stated",
       "family": "post_detection_auc",
       "id": "det.swe.auditable.vs.size",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.2144312137913923,
+        "high": 0.2765834059295479,
         "level": 0.95,
-        "low": 0.08044203202119261,
+        "low": 0.12823778012749154,
         "method": "paired DeLong"
       },
       "label": "swegym: auditable (size+deps) vs size (flat)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "swegym: auditable (size+deps) vs size (flat): separates as stated (Holm p=0.000112564).",
+      "one_line_verdict": "swegym: auditable (size+deps) vs size (flat): separates as stated (Holm p=6.2061e-07).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.00011256440013977781,
-        "p_raw": 1.608062859139683e-05,
+        "p_adjusted_holm": 6.20609874109734e-07,
+        "p_raw": 8.865855344424772e-08,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.0341815418107397,
-          "z": 4.3133403321194965
+          "se": 0.03784396728005915,
+          "z": 5.348556390259181
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8042535749045444,
+          "a": 0.7318087893988172,
           "axis": "board scoring convention",
-          "b": 0.6626285842629334,
-          "difference": 0.14162499064161105
+          "b": 0.5231507823613086,
+          "difference": 0.20865800703750859
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.14928127573556949,
-          "mean": 0.14162499064161105,
+          "max": 0.2152597888747474,
+          "mean": 0.20865800703750842,
           "mean_t_interval_95": [
-            0.13454944309869662,
-            0.14870053818452547
+            0.20143587523754397,
+            0.21588013883747287
           ],
-          "min": 0.13662686231938304,
+          "min": 0.19933929774649994,
           "positive_count": 5,
-          "sd_population": 0.005096839501467723,
+          "sd_population": 0.005202430825262034,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.14614247211200104,
-            0.14928127573556949,
-            0.13829827056973842,
-            0.13777607247136325,
-            0.13662686231938304
+            0.21080706745526678,
+            0.19933929774649994,
+            0.20869207157295788,
+            0.20919180953807004,
+            0.2152597888747474
           ]
         },
         "run_sampling": {
@@ -3074,36 +3074,36 @@
         "method": "task-clustered stratified percentile bootstrap"
       },
       "label": "tau: auditable (size+deps) vs size (flat)",
-      "matches_stated_claim": true,
+      "matches_stated_claim": false,
       "metric": "roc_auc",
-      "one_line_verdict": "tau: auditable (size+deps) vs size (flat): does not separate (Holm p=0.0680249).",
+      "one_line_verdict": "tau: auditable (size+deps) vs size (flat): separates in the stated direction, while the stated claim is that it does not separate (Holm p=0.0453499).",
       "reproduction_diagnostic": {
         "axis": "run-level sampling",
         "interval_95": [
-          0.01046056940926926,
+          0.010460569409269267,
           0.0821273854376387
         ],
         "method": "paired DeLong",
         "note": "tau-bench's 660 runs are 165 task instances each attempted by four agent models, so this interval treats repeated attempts at one task as separate observations and is narrower than the printed task-clustered interval. It reproduces the earlier record and is not a reported uncertainty.",
-        "p_raw": 0.011337482835663801,
+        "p_raw": 0.011337482835663782,
         "role": "reproduction diagnostic under the independence assumption",
         "statistic": {
           "n_negative": 297,
           "n_positive": 363,
-          "se": 0.018282686976308787,
-          "z": 2.5321210981429045
+          "se": 0.018282686976308783,
+          "z": 2.532121098142905
         }
       },
       "test": {
         "assumes_independent_runs": true,
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.06802489701398282,
-        "p_raw": 0.011337482835663801,
+        "p_adjusted_holm": 0.04534993134265513,
+        "p_raw": 0.011337482835663782,
         "statistic": {
           "n_negative": 297,
           "n_positive": 363,
-          "se": 0.018282686976308787,
-          "z": 2.5321210981429045
+          "se": 0.018282686976308783,
+          "z": 2.532121098142905
         }
       },
       "variance_axes": {
@@ -3139,35 +3139,35 @@
           "statistic": "DeLong covariance of seed-averaged OOF or deterministic run scores"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "crosscheck": {
         "interval_95": [
-          -0.020258742643730194,
-          0.02433227704843821
+          -0.042639486192847444,
+          0.027897945903123566
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.8747125287471252
+        "two_sided_tail_p": 0.6941305869413059
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8157254413761883,
+        "a": 0.7475950656405613,
         "a_name": "g-safeguard (sup GNN)",
-        "b": 0.8138014938886374,
+        "b": 0.7543854685377999,
         "b_name": "full",
-        "difference_a_minus_b": 0.00192394748755087
+        "difference_a_minus_b": -0.006790402897238534
       },
       "expected_verdict": "does_not_separate",
       "family": "post_detection_auc",
       "id": "det.swe.gsafeguard.vs.full",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.023419343969784498,
+        "high": 0.028612112333753964,
         "level": 0.95,
-        "low": -0.019571448994682758,
+        "low": -0.04219291812823103,
         "method": "paired DeLong"
       },
       "label": "swegym: g-safeguard (sup GNN) vs full",
@@ -3177,37 +3177,37 @@
       "test": {
         "name": "paired DeLong z test",
         "p_adjusted_holm": 1.0,
-        "p_raw": 0.8607443142951066,
+        "p_raw": 0.7069673079431666,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.010967240547166465,
-          "z": 0.17542676111430308
+          "se": 0.018062839679832396,
+          "z": -0.3759321910397171
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8278979810835768,
+          "a": 0.7592510793341819,
           "axis": "board scoring convention",
-          "b": 0.8186228194953958,
-          "difference": 0.00927516158818098
+          "b": 0.7577925432357566,
+          "difference": 0.0014585360984252782
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.00982069326944679,
-          "mean": 0.006280726710089575,
+          "max": 0.006167178258591033,
+          "mean": -0.0010818297521898446,
           "mean_t_interval_95": [
-            -0.005641955262291993,
-            0.018203408682471143
+            -0.016926415515040212,
+            0.014762756010660523
           ],
-          "min": 0.000817923186344216,
-          "positive_count": 3,
-          "sd_population": 0.003918796055424399,
+          "min": -0.005834019615183039,
+          "positive_count": 1,
+          "sd_population": 0.005207863493392229,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.00982069326944679,
-            0.000817923186344216,
-            0.00820356367447772
+            -0.0035786478999775273,
+            -0.005834019615183039,
+            0.006167178258591033
           ]
         },
         "run_sampling": {
@@ -3221,53 +3221,53 @@
     {
       "crosscheck": {
         "interval_95": [
-          -0.05795997906292436,
-          0.060307619397917574
+          -0.21877864701222277,
+          -0.09738569488456317
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.9553044695530447
+        "two_sided_tail_p": 0.00019998000199980003
       },
-      "direction": 1,
+      "direction": -1,
       "estimate": {
-        "a": 0.7665374603893165,
+        "a": 0.5745954051607062,
         "a_name": "guardian (recon-AE)",
-        "b": 0.7653774332277048,
+        "b": 0.7325288592123133,
         "b_name": "pyod-flatten (ECOD)",
-        "difference_a_minus_b": 0.0011600271616116764
+        "difference_a_minus_b": -0.15793345405160708
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "post_detection_auc",
       "id": "det.swe.guardian.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.060846505496768205,
+        "high": -0.0971317132590325,
         "level": 0.95,
-        "low": -0.05852645117354485,
+        "low": -0.21873519484418166,
         "method": "paired DeLong"
       },
       "label": "swegym: guardian (recon-AE) vs pyod-flatten (ECOD)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "swegym: guardian (recon-AE) vs pyod-flatten (ECOD): does not separate (Holm p=1).",
+      "one_line_verdict": "swegym: guardian (recon-AE) vs pyod-flatten (ECOD): separates as stated (Holm p=2.13667e-06).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 1.0,
-        "p_raw": 0.9696138739067038,
+        "p_adjusted_holm": 2.1366687178303533e-06,
+        "p_raw": 3.561114529717255e-07,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.03045284444303868,
-          "z": 0.038092571739282995
+          "se": 0.03102186635681623,
+          "z": -5.091036504220688
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.7665374603893165,
+          "a": 0.5745954051607062,
           "axis": "board scoring convention",
-          "b": 0.7653774332277048,
-          "difference": 0.0011600271616116764
+          "b": 0.7325288592123133,
+          "difference": -0.15793345405160708
         },
         "run_sampling": {
           "axis": "paired labeled runs",
@@ -3275,77 +3275,77 @@
           "statistic": "DeLong covariance of seed-averaged OOF or deterministic run scores"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "crosscheck": {
         "interval_95": [
-          -0.008304450543232316,
-          0.08104664157990044
+          -0.034589322091444184,
+          0.017414554096876422
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.10578942105789421
+        "two_sided_tail_p": 0.5685431456854314
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8025690357627886,
+        "a": 0.7248189225894069,
         "a_name": "auditable (size+deps)",
-        "b": 0.7653774332277048,
+        "b": 0.7325288592123133,
         "b_name": "pyod-flatten (ECOD)",
-        "difference_a_minus_b": 0.0371916025350838
+        "difference_a_minus_b": -0.00770993662290631
       },
       "expected_verdict": "does_not_separate",
       "family": "post_detection_auc",
       "id": "det.swe.auditable.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.08163411702107874,
+        "high": 0.018274802553963576,
         "level": 0.95,
-        "low": -0.00725091195091114,
+        "low": -0.0336946757997762,
         "method": "paired DeLong"
       },
       "label": "swegym: auditable (size+deps) vs pyod-flatten (ECOD)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "swegym: auditable (size+deps) vs pyod-flatten (ECOD): does not separate (Holm p=0.403862).",
+      "one_line_verdict": "swegym: auditable (size+deps) vs pyod-flatten (ECOD): does not separate (Holm p=1).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.4038620418113032,
-        "p_raw": 0.1009655104528258,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.5608757150196897,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02267516895032349,
-          "z": 1.6401907574123376
+          "se": 0.013257763602716272,
+          "z": -0.5815412654760782
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8042535749045444,
+          "a": 0.7318087893988172,
           "axis": "board scoring convention",
-          "b": 0.7653774332277048,
-          "difference": 0.038876141676839615
+          "b": 0.7325288592123133,
+          "difference": -0.0007200698134960382
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.045629903749161205,
-          "mean": 0.038876141676839594,
+          "max": 0.00400816257401615,
+          "mean": -0.0007200698134961492,
           "mean_t_interval_95": [
-            0.03392095382186573,
-            0.04383132953181346
+            -0.005701487271827568,
+            0.00426134764483527
           ],
-          "min": 0.03612178066763083,
-          "positive_count": 5,
-          "sd_population": 0.003569447741428229,
+          "min": -0.006540613348721136,
+          "positive_count": 2,
+          "sd_population": 0.0035883421206532686,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.045629903749161205,
-            0.036668310577041896,
-            0.03612178066763083,
-            0.03939908844632378,
-            0.03656162494404025
+            -0.001801525230131662,
+            -0.006540613348721136,
+            0.0018856799806191704,
+            0.00400816257401615,
+            -0.001152053043263268
           ]
         },
         "run_sampling": {
@@ -3359,72 +3359,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          -0.004331711181530163,
-          0.0762367728610231
+          0.08195061396559536,
+          0.22029269465821633
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.07979202079792021
+        "two_sided_tail_p": 0.00019998000199980003
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8025690357627886,
+        "a": 0.7248189225894069,
         "a_name": "auditable (size+deps)",
-        "b": 0.7665374603893165,
+        "b": 0.5745954051607062,
         "b_name": "guardian (recon-AE)",
-        "difference_a_minus_b": 0.036031575373472124
+        "difference_a_minus_b": 0.15022351742870077
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "post_detection_auc",
       "id": "det.swe.auditable.vs.guardian",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.075731384699457,
+        "high": 0.21985085860339287,
         "level": 0.95,
-        "low": -0.003668233952512749,
+        "low": 0.08059617625400867,
         "method": "paired DeLong"
       },
       "label": "swegym: auditable (size+deps) vs guardian (recon-AE)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "swegym: auditable (size+deps) vs guardian (recon-AE): does not separate (Holm p=0.37631).",
+      "one_line_verdict": "swegym: auditable (size+deps) vs guardian (recon-AE): separates as stated (Holm p=0.000117526).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.37630972028380694,
-        "p_raw": 0.07526194405676138,
+        "p_adjusted_holm": 0.00011752616219936264,
+        "p_raw": 2.3505232439872528e-05,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02025537695546036,
-          "z": 1.778864715907392
+          "se": 0.03552480643721195,
+          "z": 4.22869348195358
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8042535749045444,
+          "a": 0.7318087893988172,
           "axis": "board scoring convention",
-          "b": 0.7665374603893165,
-          "difference": 0.03771611451522794
+          "b": 0.5745954051607062,
+          "difference": 0.15721338423811104
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.04446987658754953,
-          "mean": 0.03771611451522792,
+          "max": 0.16194161662562323,
+          "mean": 0.15721338423811093,
           "mean_t_interval_95": [
-            0.032760926660254056,
-            0.04267130237020178
+            0.15223196677977952,
+            0.16219480169644235
           ],
-          "min": 0.034961753506019155,
+          "min": 0.15139284070288594,
           "positive_count": 5,
-          "sd_population": 0.003569447741428229,
+          "sd_population": 0.0035883421206532686,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.04446987658754953,
-            0.03550828341543022,
-            0.034961753506019155,
-            0.038239061284712106,
-            0.03540159778242857
+            0.15613192882147542,
+            0.15139284070288594,
+            0.15981913403222625,
+            0.16194161662562323,
+            0.1567814010083438
           ]
         },
         "run_sampling": {
@@ -3433,7 +3433,7 @@
           "statistic": "DeLong covariance of seed-averaged OOF or deterministic run scores"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "clustered_interval": {
@@ -3499,30 +3499,30 @@
       "reproduction_diagnostic": {
         "axis": "run-level sampling",
         "interval_95": [
-          -0.030238266931886634,
-          0.025767480091953895
+          -0.030238266931886672,
+          0.025767480091953933
         ],
         "method": "paired DeLong",
         "note": "tau-bench's 660 runs are 165 task instances each attempted by four agent models, so this interval treats repeated attempts at one task as separate observations and is narrower than the printed task-clustered interval. It reproduces the earlier record and is not a reported uncertainty.",
-        "p_raw": 0.8756715438411916,
+        "p_raw": 0.8756715438411917,
         "role": "reproduction diagnostic under the independence assumption",
         "statistic": {
           "n_negative": 297,
           "n_positive": 363,
-          "se": 0.014287442898340663,
-          "z": -0.15645860745494122
+          "se": 0.014287442898340682,
+          "z": -0.156458607454941
         }
       },
       "test": {
         "assumes_independent_runs": true,
         "name": "paired DeLong z test",
         "p_adjusted_holm": 1.0,
-        "p_raw": 0.8756715438411916,
+        "p_raw": 0.8756715438411917,
         "statistic": {
           "n_negative": 297,
           "n_positive": 363,
-          "se": 0.014287442898340663,
-          "z": -0.15645860745494122
+          "se": 0.014287442898340682,
+          "z": -0.156458607454941
         }
       },
       "variance_axes": {
@@ -3563,72 +3563,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.04083826109099139,
-          0.16111751641014035
+          0.05709243435943868,
+          0.19460233703033047
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.0015998400159984002
+        "two_sided_tail_p": 0.00019998000199980003
       },
       "direction": 1,
       "estimate": {
-        "a": 0.7380036215482119,
+        "a": 0.6482005432322318,
         "a_name": "auditable (size+deps)",
-        "b": 0.6367558850158442,
+        "b": 0.5224932095971028,
         "b_name": "size (flat)",
-        "difference_a_minus_b": 0.10124773653236763
+        "difference_a_minus_b": 0.12570733363512898
       },
       "expected_verdict": "separates_as_stated",
       "family": "live_swegym_25_auc",
       "id": "live.swe25.auditable.vs.size",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.16149364131322835,
+        "high": 0.19275251075304237,
         "level": 0.95,
-        "low": 0.0410018317515069,
+        "low": 0.0586621565172156,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 25%: auditable vs size",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: auditable vs size: separates as stated (Holm p=0.00337094).",
+      "one_line_verdict": "SWE-Gym 25%: auditable vs size: separates as stated (Holm p=0.000713931).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.003370944965631012,
-        "p_raw": 0.0009881971435932047,
+        "p_adjusted_holm": 0.0007139309873473226,
+        "p_raw": 0.00023797699578244087,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.03073827134379649,
-          "z": 3.2938656634248615
+          "se": 0.034207351587456296,
+          "z": 3.6748630864841747
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.741857453020888,
+          "a": 0.6530699258815602,
           "axis": "board scoring convention",
-          "b": 0.6294377479973048,
-          "difference": 0.11241970502358323
+          "b": 0.5229991764617803,
+          "difference": 0.13007074941977992
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.12101519802350824,
-          "mean": 0.11241970502358319,
+          "max": 0.136175787976342,
+          "mean": 0.1300707494197799,
           "mean_t_interval_95": [
-            0.1057338817550812,
-            0.11910552829208518
+            0.12410611804345621,
+            0.13603538079610356
           ],
-          "min": 0.1080950063637045,
+          "min": 0.12485400913378752,
           "positive_count": 5,
-          "sd_population": 0.004816103337311041,
+          "sd_population": 0.004296595934965375,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.11435015347757738,
-            0.1088530358613462,
-            0.12101519802350824,
-            0.1080950063637045,
-            0.10978513139177959
+            0.12485400913378752,
+            0.12815190536797183,
+            0.13402148686082205,
+            0.12715055775997608,
+            0.136175787976342
           ]
         },
         "run_sampling": {
@@ -3642,72 +3642,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          -0.0716963982571299,
-          0.03721989588048891
+          -0.13271453429153454,
+          -0.027582475101856133
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.5177482251774822
+        "two_sided_tail_p": 0.0037996200379962005
       },
-      "direction": 1,
+      "direction": -1,
       "estimate": {
-        "a": 0.7380036215482119,
+        "a": 0.6482005432322318,
         "a_name": "auditable (size+deps)",
-        "b": 0.7557011090991399,
+        "b": 0.7276906971480308,
         "b_name": "pyod (ECOD)",
-        "difference_a_minus_b": -0.017697487550928037
+        "difference_a_minus_b": -0.07949015391579906
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "live_swegym_25_auc",
       "id": "live.swe.25.auditable.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.03645204398103688,
+        "high": -0.026664940003785213,
         "level": 0.95,
-        "low": -0.07184701908289295,
+        "low": -0.1323153678278129,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 25%: auditable vs ECOD",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: auditable vs ECOD: does not separate (Holm p=0.521804).",
+      "one_line_verdict": "SWE-Gym 25%: auditable vs ECOD: separates as stated (Holm p=0.00636972).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.5218036225892684,
-        "p_raw": 0.5218036225892684,
+        "p_adjusted_holm": 0.006369722960014056,
+        "p_raw": 0.003184861480007028,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.027627819673774374,
-          "z": -0.640567651008933
+          "se": 0.026952135002832906,
+          "z": -2.9493082424618287
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.741857453020888,
+          "a": 0.6530699258815602,
           "axis": "board scoring convention",
-          "b": 0.7557011090991399,
-          "difference": -0.013843656078251887
+          "b": 0.7276906971480308,
+          "difference": -0.0746207712664706
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": -0.00875007218965429,
-          "mean": -0.013843656078251932,
+          "max": -0.06919515174112811,
+          "mean": -0.0746207712664706,
           "mean_t_interval_95": [
-            -0.018674447921361872,
-            -0.009012864235141992
+            -0.08216741476521887,
+            -0.06707412776772233
           ],
-          "min": -0.01761246643986003,
+          "min": -0.0835752520630566,
           "positive_count": 0,
-          "sd_population": 0.0034798396223042175,
+          "sd_population": 0.005436191397856327,
           "statistic": "within-seed board AUC difference",
           "values": [
-            -0.011263735437389455,
-            -0.014046920284286113,
-            -0.00875007218965429,
-            -0.01761246643986003,
-            -0.01754508604006977
+            -0.0779564753916484,
+            -0.07250240636417216,
+            -0.06987457077234771,
+            -0.0835752520630566,
+            -0.06919515174112811
           ]
         },
         "run_sampling": {
@@ -3716,77 +3716,77 @@
           "statistic": "DeLong covariance of seed-averaged OOF or deterministic run scores"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "crosscheck": {
         "interval_95": [
-          -0.05646113909008609,
-          0.058427880262562217
+          -0.06318010129017657,
+          0.02318745755998193
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.9615038496150385
+        "two_sided_tail_p": 0.39116088391160886
       },
       "direction": 1,
       "estimate": {
-        "a": 0.7630432322317791,
+        "a": 0.708267315527388,
         "a_name": "auditable (size+deps)",
-        "b": 0.761968085106383,
+        "b": 0.726841896785876,
         "b_name": "pyod (ECOD)",
-        "difference_a_minus_b": 0.0010751471253960254
+        "difference_a_minus_b": -0.018574581258487988
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_auditable_ecod_later_auc",
       "id": "live.swe.50.auditable.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.05804804848508751,
+        "high": 0.02388493669838565,
         "level": 0.95,
-        "low": -0.05589775423429546,
+        "low": -0.061034099215361626,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 50%: auditable vs ECOD",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: auditable vs ECOD: does not separate (Holm p=0.970495).",
+      "one_line_verdict": "SWE-Gym 50%: auditable vs ECOD: does not separate (Holm p=1).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.9704954699333544,
-        "p_raw": 0.9704954699333544,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.3912144962038898,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02906834095375551,
-          "z": 0.03698687610367804
+          "se": 0.02166341743613092,
+          "z": -0.8574169478684709
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.7657516657932172,
+          "a": 0.711239799356143,
           "axis": "board scoring convention",
-          "b": 0.7619680851063829,
-          "difference": 0.0037835806868342647
+          "b": 0.7268418967858761,
+          "difference": -0.015602097429733064
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.00868775078491002,
-          "mean": 0.0037835806868341095,
+          "max": -0.008347848721190987,
+          "mean": -0.01560209742973324,
           "mean_t_interval_95": [
-            -0.0007083420918752737,
-            0.008275503465543493
+            -0.021153472467943545,
+            -0.010050722391522937
           ],
-          "min": -0.00021207702073489099,
-          "positive_count": 4,
-          "sd_population": 0.0032357367846387727,
+          "min": -0.01988487050752008,
+          "positive_count": 0,
+          "sd_population": 0.003998908552391368,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.00868775078491002,
-            0.002821912647603786,
-            0.0014218976741815492,
-            0.0061984193482100824,
-            -0.00021207702073489099
+            -0.014850057300961894,
+            -0.01832763460125375,
+            -0.016600076017739496,
+            -0.01988487050752008,
+            -0.008347848721190987
           ]
         },
         "run_sampling": {
@@ -3800,72 +3800,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          -0.010810179945676741,
-          0.07724189395654142
+          -0.034152897238569485,
+          0.022394536555002186
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.136986301369863
+        "two_sided_tail_p": 0.7261273872612739
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8003055681303758,
+        "a": 0.7241681756450883,
         "a_name": "auditable (size+deps)",
-        "b": 0.7671033272974197,
+        "b": 0.729034631054776,
         "b_name": "pyod (ECOD)",
-        "difference_a_minus_b": 0.03320224083295609
+        "difference_a_minus_b": -0.0048664554096876644
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_auditable_ecod_later_auc",
       "id": "live.swe.75.auditable.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.07713518448481754,
+        "high": 0.023221961018946694,
         "level": 0.95,
-        "low": -0.010730702818905369,
+        "low": -0.03295487183832202,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 75%: auditable vs ECOD",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: auditable vs ECOD: does not separate (Holm p=0.302897).",
+      "one_line_verdict": "SWE-Gym 75%: auditable vs ECOD: does not separate (Holm p=1).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.3028965313584774,
-        "p_raw": 0.13854285631927776,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.7341778591655566,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.022415179053492263,
-          "z": 1.4812391528848041
+          "se": 0.014331088045592778,
+          "z": -0.3395733383400878
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8038066182526016,
+          "a": 0.7263981432956502,
           "axis": "board scoring convention",
-          "b": 0.7671033272974197,
-          "difference": 0.03670329095518188
+          "b": 0.7290346310547758,
+          "difference": -0.0026364877591256164
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.04450294656647191,
-          "mean": 0.0367032909551819,
+          "max": 0.0053555763271213586,
+          "mean": -0.0026364877591255943,
           "mean_t_interval_95": [
-            0.03097592835927806,
-            0.04243065355108574
+            -0.01039843678549346,
+            0.005125461267242273
           ],
-          "min": 0.03315122087956601,
-          "positive_count": 5,
-          "sd_population": 0.004125680414269039,
+          "min": -0.012137124129568133,
+          "positive_count": 1,
+          "sd_population": 0.005591285786156329,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.04450294656647191,
-            0.03705741238963578,
-            0.03371646756669644,
-            0.035088407373539354,
-            0.03315122087956601
+            -0.012137124129568133,
+            -0.003089433779938533,
+            -0.0018110778616935441,
+            0.0053555763271213586,
+            -0.0015003793515491193
           ]
         },
         "run_sampling": {
@@ -3879,72 +3879,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          -0.007582616568583059,
-          0.08181020823902219
+          -0.03423565527387964,
+          0.018263708125848824
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.09979002099790021
+        "two_sided_tail_p": 0.5795420457954205
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8025690357627886,
+        "a": 0.7248189225894069,
         "a_name": "auditable (size+deps)",
-        "b": 0.7653774332277048,
+        "b": 0.7325288592123133,
         "b_name": "pyod (ECOD)",
-        "difference_a_minus_b": 0.0371916025350838
+        "difference_a_minus_b": -0.00770993662290631
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_auditable_ecod_later_auc",
       "id": "live.swe.100.auditable.vs.ecod",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.08163411702107874,
+        "high": 0.018274802553963576,
         "level": 0.95,
-        "low": -0.00725091195091114,
+        "low": -0.0336946757997762,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 100%: auditable vs ECOD",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: auditable vs ECOD: does not separate (Holm p=0.302897).",
+      "one_line_verdict": "SWE-Gym 100%: auditable vs ECOD: does not separate (Holm p=1).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.3028965313584774,
-        "p_raw": 0.1009655104528258,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.5608757150196897,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02267516895032349,
-          "z": 1.6401907574123376
+          "se": 0.013257763602716272,
+          "z": -0.5815412654760782
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8042535749045444,
+          "a": 0.7318087893988172,
           "axis": "board scoring convention",
-          "b": 0.7653774332277048,
-          "difference": 0.038876141676839615
+          "b": 0.7325288592123133,
+          "difference": -0.0007200698134960382
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.045629903749161205,
-          "mean": 0.038876141676839594,
+          "max": 0.00400816257401615,
+          "mean": -0.0007200698134961492,
           "mean_t_interval_95": [
-            0.03392095382186573,
-            0.04383132953181346
+            -0.005701487271827568,
+            0.00426134764483527
           ],
-          "min": 0.03612178066763083,
-          "positive_count": 5,
-          "sd_population": 0.003569447741428229,
+          "min": -0.006540613348721136,
+          "positive_count": 2,
+          "sd_population": 0.0035883421206532686,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.045629903749161205,
-            0.036668310577041896,
-            0.03612178066763083,
-            0.03939908844632378,
-            0.03656162494404025
+            -0.001801525230131662,
+            -0.006540613348721136,
+            0.0018856799806191704,
+            0.00400816257401615,
+            -0.001152053043263268
           ]
         },
         "run_sampling": {
@@ -3958,72 +3958,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.028999971706654564,
-          0.11198576844726117
+          0.06213006450882746,
+          0.15341005545495695
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.0017998200179982
+        "two_sided_tail_p": 0.00019998000199980003
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8083408782254414,
+        "a": 0.7553474422815754,
         "a_name": "full",
-        "b": 0.7380036215482119,
+        "b": 0.6482005432322318,
         "b_name": "auditable (size+deps)",
-        "difference_a_minus_b": 0.07033725667722956
+        "difference_a_minus_b": 0.1071468990493436
       },
       "expected_verdict": "separates_as_stated",
       "family": "live_swegym_25_auc",
       "id": "live.swe25.full.vs.auditable (size+deps)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.11163249520900187,
+        "high": 0.15321605223704635,
         "level": 0.95,
-        "low": 0.029042018145457267,
+        "low": 0.061077745861640866,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 25%: full vs auditable (size+deps)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: full vs auditable (size+deps): separates as stated (Holm p=0.00337094).",
+      "one_line_verdict": "SWE-Gym 25%: full vs auditable (size+deps): separates as stated (Holm p=2.06127e-05).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.003370944965631012,
-        "p_raw": 0.000842736241407753,
+        "p_adjusted_holm": 2.0612730910918878e-05,
+        "p_raw": 5.1531827277297195e-06,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.021069386405823714,
-          "z": 3.338362841823808
+          "se": 0.023505101905489253,
+          "z": 4.558452861858093
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8130860223103992,
+          "a": 0.7594968930148985,
           "axis": "board scoring convention",
-          "b": 0.741857453020888,
-          "difference": 0.07122856928951116
+          "b": 0.6530699258815602,
+          "difference": 0.10642696713333832
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.07741446432582177,
-          "mean": 0.07122856928951107,
+          "max": 0.12338099872725905,
+          "mean": 0.10642696713333835,
           "mean_t_interval_95": [
-            0.06620672414838619,
-            0.07625041443063596
+            0.09425119691885792,
+            0.11860273734781879
           ],
-          "min": 0.06782585910009731,
+          "min": 0.09976791195627754,
           "positive_count": 5,
-          "sd_population": 0.0036174640238508353,
+          "sd_population": 0.008770762434082436,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.06782585910009731,
-            0.06854458336452773,
-            0.06913229018492184,
-            0.07322564947218668,
-            0.07741446432582177
+            0.10570861720446212,
+            0.103438272067081,
+            0.09983903571161201,
+            0.12338099872725905,
+            0.09976791195627754
           ]
         },
         "run_sampling": {
@@ -4037,72 +4037,72 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.019522054662743305,
-          0.08585651029877778
+          -0.0034379951335445466,
+          0.05958720009053866
         ],
         "method": "stratified paired bootstrap",
         "replicates": 10000,
         "statistic": "ROC-AUC difference",
-        "two_sided_tail_p": 0.0011998800119988001
+        "two_sided_tail_p": 0.0831916808319168
       },
       "direction": 1,
       "estimate": {
-        "a": 0.8083408782254414,
+        "a": 0.7553474422815754,
         "a_name": "full",
-        "b": 0.7557011090991399,
+        "b": 0.7276906971480308,
         "b_name": "pyod (ECOD)",
-        "difference_a_minus_b": 0.05263976912630153
+        "difference_a_minus_b": 0.027656745133544547
       },
-      "expected_verdict": "separates_as_stated",
+      "expected_verdict": "does_not_separate",
       "family": "live_swegym_25_auc",
       "id": "live.swe25.full.vs.pyod (ECOD)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.0858837264682328,
+        "high": 0.05883698567267084,
         "level": 0.95,
-        "low": 0.019395811784370262,
+        "low": -0.0035234954055817433,
         "method": "paired DeLong"
       },
       "label": "SWE-Gym 25%: full vs pyod (ECOD)",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: full vs pyod (ECOD): separates as stated (Holm p=0.00382515).",
+      "one_line_verdict": "SWE-Gym 25%: full vs pyod (ECOD): does not separate (Holm p=0.0821263).",
       "test": {
         "name": "paired DeLong z test",
-        "p_adjusted_holm": 0.0038251463243870647,
-        "p_raw": 0.0019125731621935324,
+        "p_adjusted_holm": 0.08212627219191304,
+        "p_raw": 0.08212627219191304,
         "statistic": {
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.01696151439728248,
-          "z": 3.103482854970503
+          "se": 0.01590857831320986,
+          "z": 1.738479994191528
         }
       },
       "variance_axes": {
         "board_point_estimates": {
-          "a": 0.8130860223103992,
+          "a": 0.7594968930148985,
           "axis": "board scoring convention",
-          "b": 0.7557011090991399,
-          "difference": 0.05738491321125927
+          "b": 0.7276906971480308,
+          "difference": 0.031806195866867726
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.06038221799526755,
-          "mean": 0.05738491321125914,
+          "max": 0.039805746664202446,
+          "mean": 0.03180619586686775,
           "mean_t_interval_95": [
-            0.05414059068584569,
-            0.06062923573667259
+            0.02604552461294255,
+            0.03756686712079294
           ],
-          "min": 0.05449766308024162,
+          "min": 0.027752141812813713,
           "positive_count": 5,
-          "sd_population": 0.002337033438435172,
+          "sd_population": 0.004149674159334627,
           "statistic": "within-seed board AUC difference",
           "values": [
-            0.05656212366270785,
-            0.05449766308024162,
-            0.06038221799526755,
-            0.05561318303232665,
-            0.059869378285752006
+            0.027752141812813713,
+            0.03093586570290885,
+            0.0299644649392643,
+            0.039805746664202446,
+            0.03057276021514943
           ]
         },
         "run_sampling": {
@@ -4111,13 +4111,13 @@
           "statistic": "DeLong covariance of seed-averaged OOF or deterministic run scores"
         }
       },
-      "verdict": "separates_as_stated"
+      "verdict": "does_not_separate"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.5772075882752377,
-          0.6952244369624265
+          0.4618881564056134,
+          0.5838331824354912
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4125,60 +4125,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.6367558850158442,
+        "a": 0.5224932095971028,
         "a_name": "size (flat)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.06324411498415572
+        "difference_a_minus_b": -0.17750679040289719
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.25.size (flat)",
       "interval": {
         "axis": "run-level sampling",
-        "high": -0.0038925172963983276,
+        "high": -0.11637126270937695,
         "level": 0.95,
-        "low": -0.1225957126719131,
+        "low": -0.23864231809641742,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 25%: size (flat) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: size (flat) vs 0.70: does not separate (Holm p=0.221959).",
+      "one_line_verdict": "SWE-Gym 25%: size (flat) vs 0.70: separates as stated (Holm p=2.40319e-07).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.22195877530755773,
-        "p_raw": 0.03675218479290633,
+        "p_adjusted_holm": 2.4031892544211895e-07,
+        "p_raw": 1.264836449695363e-08,
         "statistic": {
-          "log_p_raw": -3.30355760494327,
+          "log_p_raw": -18.185737918909766,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.030281983830272,
-          "z": -2.0885063323008732
+          "se": 0.03119216892542388,
+          "z": -5.690748560232895
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.6294377479973048
+          "value": 0.5229991764617803
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": -0.06719884704649237,
-          "mean": -0.07056225200269517,
+          "max": -0.17296361458411313,
+          "mean": -0.17700082353821964,
           "mean_t_interval_95": [
-            -0.07369390908251103,
-            -0.06743059492287931
+            -0.18170214001301296,
+            -0.1722995070634263
           ],
-          "min": -0.07406416111402259,
-          "sd_population": 0.002255875381042517,
+          "min": -0.18303511267500183,
+          "sd_population": 0.0033865726111364344,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            -0.06991277981582689,
-            -0.06719884704649237,
-            -0.07406416111402259,
-            -0.07000636370442459,
-            -0.07162910833270941
+            -0.17511978737740508,
+            -0.17296361458411313,
+            -0.1762053604851389,
+            -0.18303511267500183,
+            -0.17768024256943926
           ]
         },
         "run_sampling": {
@@ -4187,13 +4187,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.6868478383884111,
-          0.7874610966500679
+          0.5913273822996831,
+          0.7032028066998642
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4201,60 +4201,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.7380036215482119,
+        "a": 0.6482005432322318,
         "a_name": "auditable (size+deps)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.03800362154821191
+        "difference_a_minus_b": -0.051799456767768204
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.25.auditable (size+deps)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.08888324561177689,
+        "high": 0.004251972646325368,
         "level": 0.95,
-        "low": -0.012876002515353077,
+        "low": -0.10785088618186178,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 25%: auditable (size+deps) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: auditable (size+deps) vs 0.70: does not separate (Holm p=0.548669).",
+      "one_line_verdict": "SWE-Gym 25%: auditable (size+deps) vs 0.70: does not separate (Holm p=0.560775).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.5486685276925903,
-        "p_raw": 0.14320490435161157,
+        "p_adjusted_holm": 0.560774934913643,
+        "p_raw": 0.07009686686420538,
         "statistic": {
-          "log_p_raw": -1.9434787767766064,
+          "log_p_raw": -2.6578771811729025,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.0259594688804983,
-          "z": 1.4639599031535508
+          "se": 0.02859819356693291,
+          "z": -1.8112842213804057
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.741857453020888
+          "value": 0.6530699258815602
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.046951036909485655,
-          "mean": 0.041857453020888016,
+          "max": -0.04150445459309726,
+          "mean": -0.046930074118439746,
           "mean_t_interval_95": [
-            0.03702666117777807,
-            0.04668824486399796
+            -0.054476717617188024,
+            -0.03938343061969147
           ],
-          "min": 0.038088642659279914,
-          "sd_population": 0.0034798396223042175,
+          "min": -0.05588455491502575,
+          "sd_population": 0.005436191397856327,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.04443737366175049,
-            0.04165418881485383,
-            0.046951036909485655,
-            0.038088642659279914,
-            0.03815602305907018
+            -0.050265778243617554,
+            -0.044811709216141304,
+            -0.04218387362431686,
+            -0.05588455491502575,
+            -0.04150445459309726
           ]
         },
         "run_sampling": {
@@ -4268,8 +4268,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.7621364305115437,
-          0.8521962709370756
+          0.7040777784065188,
+          0.802823675871435
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4277,60 +4277,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.8083408782254414,
+        "a": 0.7553474422815754,
         "a_name": "full",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.10834087822544147
+        "difference_a_minus_b": 0.0553474422815754
       },
-      "expected_verdict": "separates_as_stated",
+      "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.25.full",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.15422603691786974,
+        "high": 0.1047759113798006,
         "level": 0.95,
-        "low": 0.062455719533013224,
+        "low": 0.005918973183350204,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 25%: full vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: full vs 0.70: separates as stated (Holm p=5.54538e-05).",
+      "one_line_verdict": "SWE-Gym 25%: full vs 0.70: does not separate (Holm p=0.281875).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 5.545378549422787e-05,
-        "p_raw": 3.6969190329485246e-06,
+        "p_adjusted_holm": 0.2818754655824252,
+        "p_raw": 0.02818754655824252,
         "statistic": {
-          "log_p_raw": -12.50801077899385,
+          "log_p_raw": -3.568875009986945,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02341122543800015,
-          "z": 4.627732047276217
+          "se": 0.02521907008909891,
+          "z": 2.194666261921357
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.8130860223103992
+          "value": 0.7594968930148985
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.1160833270944075,
-          "mean": 0.11308602231039908,
+          "max": 0.0674964438122333,
+          "mean": 0.0594968930148986,
           "mean_t_interval_95": [
-            0.10984169978498562,
-            0.11633034483581253
+            0.0537362217609734,
+            0.0652575642688238
           ],
-          "min": 0.11019877217938157,
-          "sd_population": 0.002337033438435172,
+          "min": 0.055442838960844565,
+          "sd_population": 0.004149674159334627,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.1122632327618478,
-            0.11019877217938157,
-            0.1160833270944075,
-            0.1113142921314666,
-            0.11557048738489195
+            0.055442838960844565,
+            0.0586265628509397,
+            0.05765516208729515,
+            0.0674964438122333,
+            0.05826345736318028
           ]
         },
         "run_sampling": {
@@ -4339,13 +4339,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "separates_as_stated"
+      "verdict": "does_not_separate"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.7045888269578995,
-          0.8052590255771842
+          0.6752765674513355,
+          0.7789165063377094
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4353,42 +4353,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.7557011090991399,
+        "a": 0.7276906971480308,
         "a_name": "pyod (ECOD)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.055701109099139945
+        "difference_a_minus_b": 0.02769069714803085
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.25.pyod (ECOD)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.10652454438380261,
+        "high": 0.0798809046734591,
         "level": 0.95,
-        "low": 0.004877673814477276,
+        "low": -0.0244995103773974,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 25%: pyod (ECOD) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: pyod (ECOD) vs 0.70: does not separate (Holm p=0.221959).",
+      "one_line_verdict": "SWE-Gym 25%: pyod (ECOD) vs 0.70: does not separate (Holm p=1).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.22195877530755773,
-        "p_raw": 0.03170839647250825,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.29838482841775815,
         "statistic": {
-          "log_p_raw": -3.451173760221762,
+          "log_p_raw": -1.2093712550491134,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.025930800609374173,
-          "z": 2.1480674637945265
+          "se": 0.026628146199163837,
+          "z": 1.0399033016012351
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.7557011090991399
+          "value": 0.7276906971480308
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -4401,8 +4401,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.3088218650973291,
-          0.4184306388637392
+          0.43121852365323676,
+          0.5477750820507017
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4410,42 +4410,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.3637533952014486,
+        "a": 0.4892768220914441,
         "a_name": "dep-span (online)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.33624660479855134
+        "difference_a_minus_b": -0.21072317790855588
       },
       "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.25.dep-span (online)",
       "interval": {
         "axis": "run-level sampling",
-        "high": -0.2812240630702167,
+        "high": -0.15240480575663728,
         "level": 0.95,
-        "low": -0.391269146526886,
+        "low": -0.2690415500604745,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 25%: dep-span (online) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 25%: dep-span (online) vs 0.70: separates as stated (Holm p=9.32598e-32).",
+      "one_line_verdict": "SWE-Gym 25%: dep-span (online) vs 0.70: separates as stated (Holm p=2.84208e-11).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 9.325975676656372e-32,
-        "p_raw": 4.662987838328186e-33,
+        "p_adjusted_holm": 2.84207993451215e-11,
+        "p_raw": 1.421039967256075e-12,
         "statistic": {
-          "log_p_raw": -74.4456516591025,
+          "log_p_raw": -27.27963214106128,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.028073241223994634,
-          "z": -11.977477132606838
+          "se": 0.029754818257848852,
+          "z": -7.081985044656437
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.36375339520144867
+          "value": 0.4892768220914441
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -4458,8 +4458,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.6002995557944771,
-          0.7173211860570394
+          0.46285013014938886,
+          0.5857571299230421
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4467,60 +4467,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.6587681077410593,
+        "a": 0.5247283838841105,
         "a_name": "size (flat)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.04123189225894064
+        "difference_a_minus_b": -0.17527161611588948
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.50.size (flat)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.018053670427913386,
+        "high": -0.113907504122673,
         "level": 0.95,
-        "low": -0.10051745494579467,
+        "low": -0.23663572810910596,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 50%: size (flat) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: size (flat) vs 0.70: does not separate (Holm p=0.548669).",
+      "one_line_verdict": "SWE-Gym 50%: size (flat) vs 0.70: separates as stated (Holm p=3.46624e-07).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.5486685276925903,
-        "p_raw": 0.17284635481202013,
+        "p_adjusted_holm": 3.466240554893038e-07,
+        "p_raw": 2.1664003468081487e-08,
         "statistic": {
-          "log_p_raw": -1.7553522015726557,
+          "log_p_raw": -17.647613780131557,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.030248291884183067,
-          "z": -1.3631147311329976
+          "se": 0.031308795711170595,
+          "z": -5.59815898806209
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.6631227071947293
+          "value": 0.5250913378752713
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": -0.028825709365875585,
-          "mean": -0.03687729280527061,
+          "max": -0.17174515235457066,
+          "mean": -0.17490866212472858,
           "mean_t_interval_95": [
-            -0.0446535036332946,
-            -0.029101081977246625
+            -0.178401252026486,
+            -0.17141607222297117
           ],
-          "min": -0.044877217938159686,
-          "sd_population": 0.005601559212149462,
+          "min": -0.17887998802126215,
+          "sd_population": 0.002515871749251521,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            -0.044877217938159686,
-            -0.03257093658755705,
-            -0.0389571011454668,
-            -0.028825709365875585,
-            -0.039155498989293935
+            -0.17887998802126215,
+            -0.1727801901624616,
+            -0.17174515235457066,
+            -0.17605188290783857,
+            -0.1750860971775099
           ]
         },
         "run_sampling": {
@@ -4529,13 +4529,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "does_not_separate"
+      "verdict": "separates_as_stated"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.7110117700316886,
-          0.8125007073336351
+          0.655498811679493,
+          0.7604996604798551
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4543,60 +4543,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.7630432322317791,
+        "a": 0.708267315527388,
         "a_name": "auditable (size+deps)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.0630432322317791
+        "difference_a_minus_b": 0.00826731552738802
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.50.auditable (size+deps)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.11453889583293324,
+        "high": 0.062049986115727235,
         "level": 0.95,
-        "low": 0.011547568630624963,
+        "low": -0.045515355060951196,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 50%: auditable (size+deps) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: auditable (size+deps) vs 0.70: does not separate (Holm p=0.131647).",
+      "one_line_verdict": "SWE-Gym 50%: auditable (size+deps) vs 0.70: does not separate (Holm p=1).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.13164738663399703,
-        "p_raw": 0.016418681720312314,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.763201023299143,
         "statistic": {
-          "log_p_raw": -4.109335463180118,
+          "log_p_raw": -0.27023381804819524,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.026273780542573927,
-          "z": 2.3994731983706763
+          "se": 0.027440642283516465,
+          "z": 0.3012799570057505
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.7657516657932172
+          "value": 0.711239799356143
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.07065583589129298,
-          "mean": 0.06575166579321708,
+          "max": 0.01849404806468513,
+          "mean": 0.011239799356142877,
           "mean_t_interval_95": [
-            0.06125974301450769,
-            0.07024358857192646
+            0.0056884243179325744,
+            0.01679117439435318
           ],
-          "min": 0.06175600808564807,
-          "sd_population": 0.0032357367846387727,
+          "min": 0.006957026278356038,
+          "sd_population": 0.003998908552391368,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.07065583589129298,
-            0.06478999775398675,
-            0.06338998278056451,
-            0.06816650445459305,
-            0.06175600808564807
+            0.011991839484914224,
+            0.008514262184622368,
+            0.010241820768136622,
+            0.006957026278356038,
+            0.01849404806468513
           ]
         },
         "run_sampling": {
@@ -4610,8 +4610,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.762872764825713,
-          0.8540353383884111
+          0.7131337709370756,
+          0.8091903859212313
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4619,60 +4619,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.8098970122227253,
+        "a": 0.7630998189225894,
         "a_name": "full",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.1098970122227253
+        "difference_a_minus_b": 0.06309981892258942
       },
-      "expected_verdict": "separates_as_stated",
+      "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.50.full",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.15600058581772616,
+        "high": 0.11121228526883822,
         "level": 0.95,
-        "low": 0.06379343862772444,
+        "low": 0.014987352576340617,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 50%: full vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: full vs 0.70: separates as stated (Holm p=4.77336e-05).",
+      "one_line_verdict": "SWE-Gym 50%: full vs 0.70: does not separate (Holm p=0.12186).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 4.7733573950186184e-05,
-        "p_raw": 2.9833483718866365e-06,
+        "p_adjusted_holm": 0.12186016087280169,
+        "p_raw": 0.010155013406066808,
         "statistic": {
-          "log_p_raw": -12.72246427350247,
+          "log_p_raw": -4.589787763806219,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.023522663660485586,
-          "z": 4.671962912403291
+          "se": 0.024547627775690677,
+          "z": 2.5705057734774956
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.8157898480197648
+          "value": 0.7680291233061315
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.1211799056674403,
-          "mean": 0.11578984801976497,
+          "max": 0.07509732724414175,
+          "mean": 0.06802912330613167,
           "mean_t_interval_95": [
-            0.10796366337945258,
-            0.12361603266007735
+            0.05697100452569549,
+            0.07908724208656785
           ],
-          "min": 0.10668001796810678,
-          "sd_population": 0.005637557627673569,
+          "min": 0.05261473384742088,
+          "sd_population": 0.007965667147341926,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.1211799056674403,
-            0.12103017144568406,
-            0.1120086845848619,
-            0.11805046043273182,
-            0.10668001796810678
+            0.07132589653365273,
+            0.05261473384742088,
+            0.07229729729729739,
+            0.06881036160814558,
+            0.07509732724414175
           ]
         },
         "run_sampling": {
@@ -4681,13 +4681,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "separates_as_stated"
+      "verdict": "does_not_separate"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.7107550079221366,
-          0.8108165459483929
+          0.6744567677682209,
+          0.777798565527388
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4695,42 +4695,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.761968085106383,
+        "a": 0.726841896785876,
         "a_name": "pyod (ECOD)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.061968085106383075
+        "difference_a_minus_b": 0.026841896785876007
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.50.pyod (ECOD)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.11171478372904925,
+        "high": 0.07917990210358777,
         "level": 0.95,
-        "low": 0.0122213864837169,
+        "low": -0.02549610853183576,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 50%: pyod (ECOD) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: pyod (ECOD) vs 0.70: does not separate (Holm p=0.131647).",
+      "one_line_verdict": "SWE-Gym 50%: pyod (ECOD) vs 0.70: does not separate (Holm p=1).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.13164738663399703,
-        "p_raw": 0.014627487403777449,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.3148098637485502,
         "statistic": {
-          "log_p_raw": -4.224852821435226,
+          "log_p_raw": -1.1557864295480975,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.025381435074859432,
-          "z": 2.44147286879626
+          "se": 0.02670355462169064,
+          "z": 1.0051806647521373
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.7619680851063829
+          "value": 0.7268418967858761
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -4743,8 +4743,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.47562457559981897,
-          0.5919961662516976
+          0.5228889627659574,
+          0.6375364276822091
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4752,42 +4752,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.5340368945224083,
+        "a": 0.5806218877320054,
         "a_name": "dep-span (online)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.16596310547759163
+        "difference_a_minus_b": -0.11937811226799455
       },
       "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.50.dep-span (online)",
       "interval": {
         "axis": "run-level sampling",
-        "high": -0.10728816993894363,
+        "high": -0.06173954557798976,
         "level": 0.95,
-        "low": -0.22463804101623963,
+        "low": -0.17701667895799933,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 50%: dep-span (online) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 50%: dep-span (online) vs 0.70: separates as stated (Holm p=5.62378e-07).",
+      "one_line_verdict": "SWE-Gym 50%: dep-span (online) vs 0.70: separates as stated (Holm p=0.00073805).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 5.623778923493922e-07,
-        "p_raw": 2.9598836439441692e-08,
+        "p_adjusted_holm": 0.000738050213868851,
+        "p_raw": 4.920334759125673e-05,
         "statistic": {
-          "log_p_raw": -17.335530785867356,
+          "log_p_raw": -9.919548896307962,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.029936741696004833,
-          "z": -5.54379321446796
+          "se": 0.029407972363089552,
+          "z": -4.05937923206933
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.5340368945224083
+          "value": 0.5806218877320054
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -4800,8 +4800,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.6131443809416025,
-          0.7280160706201901
+          0.46324694431869623,
+          0.5849387449071978
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4809,60 +4809,136 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.6712313263920326,
+        "a": 0.5237381167949299,
         "a_name": "size (flat)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.02876867360796731
+        "difference_a_minus_b": -0.17626188320507008
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.75.size (flat)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.02949120495608419,
+        "high": -0.11497702584189101,
         "level": 0.95,
-        "low": -0.08702855217201881,
+        "low": -0.23754674056824915,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 75%: size (flat) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: size (flat) vs 0.70: does not separate (Holm p=0.548669).",
+      "one_line_verdict": "SWE-Gym 75%: size (flat) vs 0.70: separates as stated (Holm p=2.94048e-07).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.5486685276925903,
-        "p_raw": 0.3331300853943016,
+        "p_adjusted_holm": 2.9404773812122843e-07,
+        "p_raw": 1.7296925771836967e-08,
         "statistic": {
-          "log_p_raw": -1.0992222184545657,
+          "log_p_raw": -17.872737052283266,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02972497404217526,
-          "z": -0.9678283845479191
+          "se": 0.03126835893240192,
+          "z": -5.637068564619112
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.6734888073669236
+          "value": 0.5241109530583214
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": -0.022170023208804235,
-          "mean": -0.0265111926330762,
+          "max": -0.16732612113498535,
+          "mean": -0.17588904694167848,
           "mean_t_interval_95": [
-            -0.03044694939924507,
-            -0.02257543586690733
+            -0.18526698811329603,
+            -0.16651110577006092
           ],
-          "min": -0.0290259788874746,
-          "sd_population": 0.002835105047674614,
+          "min": -0.18592311147712803,
+          "sd_population": 0.006755358608791567,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            -0.02854121434453838,
-            -0.0290259788874746,
-            -0.028741483866137507,
-            -0.022170023208804235,
-            -0.024077262858426263
+            -0.18592311147712803,
+            -0.17291495096204235,
+            -0.16732612113498535,
+            -0.17193980684285393,
+            -0.18134124429138276
+          ]
+        },
+        "run_sampling": {
+          "axis": "labeled runs",
+          "n": 376,
+          "statistic": "single-curve DeLong variance"
+        }
+      },
+      "verdict": "separates_as_stated"
+    },
+    {
+      "crosscheck": {
+        "interval_95": [
+          0.6713989644635581,
+          0.7752680794477138
+        ],
+        "method": "stratified bootstrap",
+        "replicates": 10000,
+        "statistic": "ROC-AUC"
+      },
+      "direction": 0,
+      "estimate": {
+        "a": 0.7241681756450883,
+        "a_name": "auditable (size+deps)",
+        "b": 0.7,
+        "b_name": "fixed bar",
+        "difference_a_minus_b": 0.02416817564508833
+      },
+      "expected_verdict": "does_not_separate",
+      "family": "live_swegym_threshold_auc",
+      "id": "live.swe.bar.75.auditable (size+deps)",
+      "interval": {
+        "axis": "run-level sampling",
+        "high": 0.07665925123862628,
+        "level": 0.95,
+        "low": -0.028322899948449623,
+        "method": "single-curve DeLong"
+      },
+      "label": "SWE-Gym 75%: auditable (size+deps) vs 0.70",
+      "matches_stated_claim": true,
+      "metric": "roc_auc",
+      "one_line_verdict": "SWE-Gym 75%: auditable (size+deps) vs 0.70: does not separate (Holm p=1).",
+      "test": {
+        "name": "two-sided DeLong z test against 0.70",
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.36683625499950306,
+        "statistic": {
+          "log_p_raw": -1.002839702155239,
+          "n_negative": 188,
+          "n_positive": 188,
+          "se": 0.026781653136272333,
+          "z": 0.902415378248463
+        }
+      },
+      "variance_axes": {
+        "board_point_estimate": {
+          "axis": "board scoring convention",
+          "value": 0.7263981432956502
+        },
+        "cv_seed": {
+          "axis": "cross-validation split seed",
+          "max": 0.03439020738189724,
+          "mean": 0.026398143295650288,
+          "mean_t_interval_95": [
+            0.018636194269282425,
+            0.03416009232201815
+          ],
+          "min": 0.01689750692520775,
+          "sd_population": 0.005591285786156328,
+          "statistic": "per-seed board AUC minus 0.70",
+          "values": [
+            0.01689750692520775,
+            0.02594519727483735,
+            0.02722355319308234,
+            0.03439020738189724,
+            0.027534251703226764
           ]
         },
         "run_sampling": {
@@ -4876,8 +4952,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.751923947487551,
-          0.8462256677229516
+          0.7124264373019465,
+          0.8095291987324581
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -4885,136 +4961,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.8003055681303758,
-        "a_name": "auditable (size+deps)",
-        "b": 0.7,
-        "b_name": "fixed bar",
-        "difference_a_minus_b": 0.10030556813037583
-      },
-      "expected_verdict": "separates_as_stated",
-      "family": "live_swegym_threshold_auc",
-      "id": "live.swe.bar.75.auditable (size+deps)",
-      "interval": {
-        "axis": "run-level sampling",
-        "high": 0.147837755241746,
-        "level": 0.95,
-        "low": 0.05277338101900567,
-        "method": "single-curve DeLong"
-      },
-      "label": "SWE-Gym 75%: auditable (size+deps) vs 0.70",
-      "matches_stated_claim": true,
-      "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: auditable (size+deps) vs 0.70: separates as stated (Holm p=0.000459344).",
-      "test": {
-        "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.0004593442865018291,
-        "p_raw": 3.5334175884756084e-05,
-        "statistic": {
-          "log_p_raw": -10.25065990700964,
-          "n_negative": 188,
-          "n_positive": 188,
-          "se": 0.02425156150128165,
-          "z": 4.136045760396701
-        }
-      },
-      "variance_axes": {
-        "board_point_estimate": {
-          "axis": "board scoring convention",
-          "value": 0.8038066182526016
-        },
-        "cv_seed": {
-          "axis": "cross-validation split seed",
-          "max": 0.11160627386389166,
-          "mean": 0.10380661825260165,
-          "mean_t_interval_95": [
-            0.09807925565669781,
-            0.10953398084850549
-          ],
-          "min": 0.10025454817698576,
-          "sd_population": 0.004125680414269039,
-          "statistic": "per-seed board AUC minus 0.70",
-          "values": [
-            0.11160627386389166,
-            0.10416073968705553,
-            0.10081979486411619,
-            0.1021917346709591,
-            0.10025454817698576
-          ]
-        },
-        "run_sampling": {
-          "axis": "labeled runs",
-          "n": 376,
-          "statistic": "single-curve DeLong variance"
-        }
-      },
-      "verdict": "separates_as_stated"
-    },
-    {
-      "crosscheck": {
-        "interval_95": [
-          0.7754901822091443,
-          0.8641077693526482
-        ],
-        "method": "stratified bootstrap",
-        "replicates": 10000,
-        "statistic": "ROC-AUC"
-      },
-      "direction": 0,
-      "estimate": {
-        "a": 0.8207616568583069,
+        "a": 0.7617134449977365,
         "a_name": "full",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.12076165685830698
+        "difference_a_minus_b": 0.061713444997736566
       },
-      "expected_verdict": "separates_as_stated",
+      "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.75.full",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.16480587231044128,
+        "high": 0.11074548784876122,
         "level": 0.95,
-        "low": 0.07671744140617268,
+        "low": 0.012681402146711915,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 75%: full vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: full vs 0.70: separates as stated (Holm p=1.38705e-06).",
+      "one_line_verdict": "SWE-Gym 75%: full vs 0.70: does not separate (Holm p=0.149926).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 1.3870531025266795e-06,
-        "p_raw": 7.705850569592664e-08,
+        "p_adjusted_holm": 0.1499259377524692,
+        "p_raw": 0.013629630704769927,
         "statistic": {
-          "log_p_raw": -16.378700889372613,
+          "log_p_raw": -4.295509127934962,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.022471951423367706,
-          "z": 5.373883851169758
+          "se": 0.025016808083099053,
+          "z": 2.4668792594459386
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.8255832147937412
+          "value": 0.7661484614808713
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.13350864715130661,
-          "mean": 0.12558321479374118,
+          "max": 0.07050048663622077,
+          "mean": 0.06614846148087153,
           "mean_t_interval_95": [
-            0.11888099064840857,
-            0.1322854389390738
+            0.0612968713807961,
+            0.07100005158094697
           ],
-          "min": 0.11985662948266818,
-          "sd_population": 0.004827917636682499,
+          "min": 0.060644231489106915,
+          "sd_population": 0.0034948215550833334,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.13350864715130661,
-            0.12829040952309667,
-            0.12401736916972372,
-            0.11985662948266818,
-            0.12224301864191078
+            0.060644231489106915,
+            0.06405068503406453,
+            0.07050048663622077,
+            0.06881036160814569,
+            0.06673654263681972
           ]
         },
         "run_sampling": {
@@ -5023,13 +5023,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "separates_as_stated"
+      "verdict": "does_not_separate"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.7165257893843369,
-          0.8142991031009507
+          0.6754866455409687,
+          0.7801628282028067
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5037,42 +5037,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.7671033272974197,
+        "a": 0.729034631054776,
         "a_name": "pyod (ECOD)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.06710332729741975
+        "difference_a_minus_b": 0.029034631054775994
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.75.pyod (ECOD)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.11612972387418835,
+        "high": 0.08097450705473186,
         "level": 0.95,
-        "low": 0.01807693072065114,
+        "low": -0.022905244945179863,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 75%: pyod (ECOD) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: pyod (ECOD) vs 0.70: does not separate (Holm p=0.0803483).",
+      "one_line_verdict": "SWE-Gym 75%: pyod (ECOD) vs 0.70: does not separate (Holm p=1).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.08034826106775453,
-        "p_raw": 0.007304387369795866,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.2732411925380386,
         "statistic": {
-          "log_p_raw": -4.919280101800629,
+          "log_p_raw": -1.2974003846936744,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02501392727799213,
-          "z": 2.682638617745519
+          "se": 0.026500423686175344,
+          "z": 1.0956289378091222
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.7671033272974197
+          "value": 0.7290346310547758
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -5085,8 +5085,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.5317589265504753,
-          0.6475925899728384
+          0.527244723291082,
+          0.642428700769579
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5094,42 +5094,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.5894918515165233,
+        "a": 0.5847668628338615,
         "a_name": "dep-span (online)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.11050814848347668
+        "difference_a_minus_b": -0.11523313716613848
       },
       "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.75.dep-span (online)",
       "interval": {
         "axis": "run-level sampling",
-        "high": -0.052311154462397584,
+        "high": -0.05734105490589937,
         "level": 0.95,
-        "low": -0.16870514250455576,
+        "low": -0.1731252194263776,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 75%: dep-span (online) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 75%: dep-span (online) vs 0.70: separates as stated (Holm p=0.00237459).",
+      "one_line_verdict": "SWE-Gym 75%: dep-span (online) vs 0.70: separates as stated (Holm p=0.00133964).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.002374593967726558,
-        "p_raw": 0.00019788283064387985,
+        "p_adjusted_holm": 0.0013396361009213138,
+        "p_raw": 9.568829292295099e-05,
         "statistic": {
-          "log_p_raw": -8.527835466856262,
+          "log_p_raw": -9.25441459799206,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.02969288950211818,
-          "z": -3.721704096046073
+          "se": 0.029537319418563027,
+          "z": -3.9012726758718346
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.5894918515165234
+          "value": 0.5847668628338614
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -5142,8 +5142,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.5962532537347216,
-          0.7139549852874604
+          0.4596812754640109,
+          0.5853907311000452
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5151,60 +5151,136 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.6551324128564961,
+        "a": 0.5224083295608872,
         "a_name": "size (flat)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.044867587143503807
+        "difference_a_minus_b": -0.17759167043911273
       },
-      "expected_verdict": "does_not_separate",
+      "expected_verdict": "separates_as_stated",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.100.size (flat)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.014293784817622654,
+        "high": -0.11605666937161349,
         "level": 0.95,
-        "low": -0.10402895910463027,
+        "low": -0.23912667150661196,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 100%: size (flat) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: size (flat) vs 0.70: does not separate (Holm p=0.548669).",
+      "one_line_verdict": "SWE-Gym 100%: size (flat) vs 0.70: separates as stated (Holm p=2.78069e-07).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.5486685276925903,
-        "p_raw": 0.13716713192314758,
+        "p_adjusted_holm": 2.7806943281696365e-07,
+        "p_raw": 1.5448301823164648e-08,
         "statistic": {
-          "log_p_raw": -1.986555155632574,
+          "log_p_raw": -17.985766754001958,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.030184928104691627,
-          "z": -1.4864235219606192
+          "se": 0.03139598561651105,
+          "z": -5.656508848243255
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.6626285842629334
+          "value": 0.5231507823613086
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": -0.03299955079733463,
-          "mean": -0.037371415737066614,
+          "max": -0.1726547877517406,
+          "mean": -0.17684921763869127,
           "mean_t_interval_95": [
-            -0.044421189527678887,
-            -0.030321641946454342
+            -0.18294331081518547,
+            -0.17075512446219707
           ],
-          "min": -0.04723553193082275,
-          "sd_population": 0.005078273492542219,
+          "min": -0.18388298270569736,
+          "sd_population": 0.004389853172378899,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            -0.035135135135135,
-            -0.04723553193082275,
-            -0.03679905667440275,
-            -0.03299955079733463,
-            -0.034687804147637946
+            -0.18007973347308515,
+            -0.17335105188290778,
+            -0.1742775323800254,
+            -0.1726547877517406,
+            -0.18388298270569736
+          ]
+        },
+        "run_sampling": {
+          "axis": "labeled runs",
+          "n": 376,
+          "statistic": "single-curve DeLong variance"
+        }
+      },
+      "verdict": "separates_as_stated"
+    },
+    {
+      "crosscheck": {
+        "interval_95": [
+          0.6716267258940697,
+          0.7756627716161159
+        ],
+        "method": "stratified bootstrap",
+        "replicates": 10000,
+        "statistic": "ROC-AUC"
+      },
+      "direction": 0,
+      "estimate": {
+        "a": 0.7248189225894069,
+        "a_name": "auditable (size+deps)",
+        "b": 0.7,
+        "b_name": "fixed bar",
+        "difference_a_minus_b": 0.02481892258940699
+      },
+      "expected_verdict": "does_not_separate",
+      "family": "live_swegym_threshold_auc",
+      "id": "live.swe.bar.100.auditable (size+deps)",
+      "interval": {
+        "axis": "run-level sampling",
+        "high": 0.07730991453614829,
+        "level": 0.95,
+        "low": -0.02767206935733431,
+        "method": "single-curve DeLong"
+      },
+      "label": "SWE-Gym 100%: auditable (size+deps) vs 0.70",
+      "matches_stated_claim": true,
+      "metric": "roc_auc",
+      "one_line_verdict": "SWE-Gym 100%: auditable (size+deps) vs 0.70: does not separate (Holm p=1).",
+      "test": {
+        "name": "two-sided DeLong z test against 0.70",
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.354074479773818,
+        "statistic": {
+          "log_p_raw": -1.0382479931369595,
+          "n_negative": 188,
+          "n_positive": 188,
+          "se": 0.02678161045855105,
+          "z": 0.9267150916043065
+        }
+      },
+      "variance_axes": {
+        "board_point_estimate": {
+          "axis": "board scoring convention",
+          "value": 0.7318087893988172
+        },
+        "cv_seed": {
+          "axis": "cross-validation split seed",
+          "max": 0.03653702178632945,
+          "mean": 0.03180878939881715,
+          "mean_t_interval_95": [
+            0.02682737194048573,
+            0.036790206857148566
+          ],
+          "min": 0.025988245863592163,
+          "sd_population": 0.0035883421206532686,
+          "statistic": "per-seed board AUC minus 0.70",
+          "values": [
+            0.030727333982181637,
+            0.025988245863592163,
+            0.03441453919293247,
+            0.03653702178632945,
+            0.03137680616905003
           ]
         },
         "run_sampling": {
@@ -5218,8 +5294,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.7546394013128113,
-          0.8492254696695337
+          0.7029474592575826,
+          0.8026822091444092
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5227,136 +5303,60 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.8025690357627886,
-        "a_name": "auditable (size+deps)",
-        "b": 0.7,
-        "b_name": "fixed bar",
-        "difference_a_minus_b": 0.10256903576278864
-      },
-      "expected_verdict": "separates_as_stated",
-      "family": "live_swegym_threshold_auc",
-      "id": "live.swe.bar.100.auditable (size+deps)",
-      "interval": {
-        "axis": "run-level sampling",
-        "high": 0.15016172315870227,
-        "level": 0.95,
-        "low": 0.05497634836687501,
-        "method": "single-curve DeLong"
-      },
-      "label": "SWE-Gym 100%: auditable (size+deps) vs 0.70",
-      "matches_stated_claim": true,
-      "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: auditable (size+deps) vs 0.70: separates as stated (Holm p=0.000336002).",
-      "test": {
-        "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.00033600239376890535,
-        "p_raw": 2.400017098349324e-05,
-        "statistic": {
-          "log_p_raw": -10.637449603329488,
-          "n_negative": 188,
-          "n_positive": 188,
-          "se": 0.0242824295606035,
-          "z": 4.224002194953323
-        }
-      },
-      "variance_axes": {
-        "board_point_estimate": {
-          "axis": "board scoring convention",
-          "value": 0.8042535749045444
-        },
-        "cv_seed": {
-          "axis": "cross-validation split seed",
-          "max": 0.11100733697686604,
-          "mean": 0.10425357490454443,
-          "mean_t_interval_95": [
-            0.09929838704957056,
-            0.1092087627595183
-          ],
-          "min": 0.10149921389533567,
-          "sd_population": 0.003569447741428229,
-          "statistic": "per-seed board AUC minus 0.70",
-          "values": [
-            0.11100733697686604,
-            0.10204574380474674,
-            0.10149921389533567,
-            0.10477652167402862,
-            0.10193905817174509
-          ]
-        },
-        "run_sampling": {
-          "axis": "labeled runs",
-          "n": 376,
-          "statistic": "single-curve DeLong variance"
-        }
-      },
-      "verdict": "separates_as_stated"
-    },
-    {
-      "crosscheck": {
-        "interval_95": [
-          0.768700486645541,
-          0.8565541534631055
-        ],
-        "method": "stratified bootstrap",
-        "replicates": 10000,
-        "statistic": "ROC-AUC"
-      },
-      "direction": 0,
-      "estimate": {
-        "a": 0.8138014938886374,
+        "a": 0.7543854685377999,
         "a_name": "full",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.11380149388863747
+        "difference_a_minus_b": 0.05438546853779991
       },
-      "expected_verdict": "separates_as_stated",
+      "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.100.full",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.15870100543225166,
+        "high": 0.10392528361362276,
         "level": 0.95,
-        "low": 0.06890198234502329,
+        "low": 0.004845653461977059,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 100%: full vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: full vs 0.70: separates as stated (Holm p=1.15184e-05).",
+      "one_line_verdict": "SWE-Gym 100%: full vs 0.70: does not separate (Holm p=0.282807).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 1.151841054531868e-05,
-        "p_raw": 6.775535614893341e-07,
+        "p_adjusted_holm": 0.28280695921363935,
+        "p_raw": 0.03142299546818215,
         "statistic": {
-          "log_p_raw": -14.204777229768606,
+          "log_p_raw": -3.4602153143468097,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.022908334998895795,
-          "z": 4.967689441162914
+          "se": 0.025275880305243664,
+          "z": 2.151674556178257
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.8186228194953958
+          "value": 0.7577925432357566
         },
         "cv_seed": {
           "axis": "cross-validation split seed",
-          "max": 0.1259320955304335,
-          "mean": 0.1186228194953957,
+          "max": 0.06377367672381529,
+          "mean": 0.057792543235756576,
           "mean_t_interval_95": [
-            0.11112104288268586,
-            0.12612459610810556
+            0.0479572984155459,
+            0.06762778805596725
           ],
-          "min": 0.11075840383319613,
-          "sd_population": 0.005403871734157999,
+          "min": 0.044190312195852455,
+          "sd_population": 0.00708477527742081,
           "statistic": "per-seed board AUC minus 0.70",
           "values": [
-            0.1259320955304335,
-            0.12320693269446736,
-            0.11571273489556055,
-            0.11075840383319613,
-            0.11750393052332098
+            0.06201617129594972,
+            0.061303062064834934,
+            0.05767949389833049,
+            0.06377367672381529,
+            0.044190312195852455
           ]
         },
         "run_sampling": {
@@ -5365,13 +5365,13 @@
           "statistic": "single-curve DeLong variance"
         }
       },
-      "verdict": "separates_as_stated"
+      "verdict": "does_not_separate"
     },
     {
       "crosscheck": {
         "interval_95": [
-          0.7142007837256676,
-          0.8142414554096876
+          0.6798420523992756,
+          0.7825659942281575
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5379,42 +5379,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.7653774332277048,
+        "a": 0.7325288592123133,
         "a_name": "pyod (ECOD)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": 0.06537743322770484
+        "difference_a_minus_b": 0.0325288592123133
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.100.pyod (ECOD)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.11458502704664059,
+        "high": 0.08431693487518466,
         "level": 0.95,
-        "low": 0.016169839408769086,
+        "low": -0.019259216450558052,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 100%: pyod (ECOD) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: pyod (ECOD) vs 0.70: does not separate (Holm p=0.0921382).",
+      "one_line_verdict": "SWE-Gym 100%: pyod (ECOD) vs 0.70: does not separate (Holm p=1).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.09213816631374631,
-        "p_raw": 0.009213816631374631,
+        "p_adjusted_holm": 1.0,
+        "p_raw": 0.21829201825019276,
         "statistic": {
-          "log_p_raw": -4.6870511137544995,
+          "log_p_raw": -1.5219215793095646,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.025106376549303446,
-          "z": 2.604017075077235
+          "se": 0.026422973111429132,
+          "z": 1.231082477930657
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.7653774332277048
+          "value": 0.7325288592123133
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -5427,8 +5427,8 @@
     {
       "crosscheck": {
         "interval_95": [
-          0.5907643447261204,
-          0.7048724677455863
+          0.5587921570846537,
+          0.673383035310095
         ],
         "method": "stratified bootstrap",
         "replicates": 10000,
@@ -5436,42 +5436,42 @@
       },
       "direction": 0,
       "estimate": {
-        "a": 0.6484693300135808,
+        "a": 0.617077863286555,
         "a_name": "dep-span (online)",
         "b": 0.7,
         "b_name": "fixed bar",
-        "difference_a_minus_b": -0.0515306699864192
+        "difference_a_minus_b": -0.08292213671344495
       },
       "expected_verdict": "does_not_separate",
       "family": "live_swegym_threshold_auc",
       "id": "live.swe.bar.100.dep-span (online)",
       "interval": {
         "axis": "run-level sampling",
-        "high": 0.005394824576956489,
+        "high": -0.025467673697201265,
         "level": 0.95,
-        "low": -0.10845616454979488,
+        "low": -0.14037659972968863,
         "method": "single-curve DeLong"
       },
       "label": "SWE-Gym 100%: dep-span (online) vs 0.70",
       "matches_stated_claim": true,
       "metric": "roc_auc",
-      "one_line_verdict": "SWE-Gym 100%: dep-span (online) vs 0.70: does not separate (Holm p=0.380135).",
+      "one_line_verdict": "SWE-Gym 100%: dep-span (online) vs 0.70: does not separate (Holm p=0.0607489).",
       "test": {
         "name": "two-sided DeLong z test against 0.70",
-        "p_adjusted_holm": 0.38013519697654125,
-        "p_raw": 0.07602703939530825,
+        "p_adjusted_holm": 0.06074894850012369,
+        "p_raw": 0.004672996038471053,
         "statistic": {
-          "log_p_raw": -2.5766662204538284,
+          "log_p_raw": -5.365954863012751,
           "n_negative": 188,
           "n_positive": 188,
-          "se": 0.029044153368325505,
-          "z": -1.7742183541358334
+          "se": 0.02931404019126737,
+          "z": -2.828751552921299
         }
       },
       "variance_axes": {
         "board_point_estimate": {
           "axis": "board scoring convention",
-          "value": 0.6484693300135808
+          "value": 0.6170778632865551
         },
         "run_sampling": {
           "axis": "labeled runs",
@@ -9993,7 +9993,7 @@
         "live.swe.bar.100.dep-span (online)"
       ],
       "correction": "Holm step-down with monotonicity enforcement",
-      "description": "Exploratory family added after its scores were examined: twenty nonrandom SWE-Gym method-prefix cells against 0.70, two-sided.",
+      "description": "Exploratory comparisons of twenty nonrandom SWE-Gym method-prefix cells against 0.70, two-sided.",
       "id": "live_swegym_threshold_auc",
       "size": 20
     },
@@ -10484,9 +10484,64 @@
       "seed": 20260907,
       "seed_is_fixed_here": "not taken from --seed, so a regenerated block and the manuscript compare like with like",
       "stratum": "tau-bench domain",
-      "swegym": "untouched: 376 runs carry 376 distinct task ids, so run-level and task-level resampling coincide, and agent_graph_swegym.load_runs reads no instance identifier in any case",
+      "swegym": "untouched: 376 runs carry 376 distinct task ids, so run-level and task-level resampling coincide",
       "unit": "tau-bench task instance; all four agent-model attempts travel together"
     }
   },
-  "stated_claim_mismatches": []
+  "stated_claim_mismatches": [
+    "det.tau.auditable.vs.size"
+  ],
+  "swegym_board_splice": {
+    "note": "SWE-Gym parts recomputed on the repository-balanced board (catchbench 0.2.0): the claims of post_detection_auc (whose Holm family also holds the two tau-bench detection contrasts, so the adjusted p of det.tau.auditable.vs.size moves with it) and of the three live_swegym families, and the Holm monotonicity audit. Every other claim and family is the committed record's. det.tau.auditable.vs.size keeps its stated claim, which matches the task-clustered intervals the paper prints; its run-level DeLong verdict treats the four attempts at one task as independent.",
+    "package_versions": {
+      "numpy": "2.5.5",
+      "pygod": "1.1.0",
+      "pyod": "3.6.10",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "torch": "2.12.1+cpu",
+      "torch-geometric": "2.8.1"
+    },
+    "python": "3.12.3",
+    "replaced_claims": [
+      "det.swe.auditable.vs.size",
+      "det.tau.auditable.vs.size",
+      "det.swe.gsafeguard.vs.full",
+      "det.swe.guardian.vs.ecod",
+      "det.swe.auditable.vs.ecod",
+      "det.swe.auditable.vs.guardian",
+      "det.tau.auditable.vs.full",
+      "live.swe25.auditable.vs.size",
+      "live.swe.25.auditable.vs.ecod",
+      "live.swe.50.auditable.vs.ecod",
+      "live.swe.75.auditable.vs.ecod",
+      "live.swe.100.auditable.vs.ecod",
+      "live.swe25.full.vs.auditable (size+deps)",
+      "live.swe25.full.vs.pyod (ECOD)",
+      "live.swe.bar.25.size (flat)",
+      "live.swe.bar.25.auditable (size+deps)",
+      "live.swe.bar.25.full",
+      "live.swe.bar.25.pyod (ECOD)",
+      "live.swe.bar.25.dep-span (online)",
+      "live.swe.bar.50.size (flat)",
+      "live.swe.bar.50.auditable (size+deps)",
+      "live.swe.bar.50.full",
+      "live.swe.bar.50.pyod (ECOD)",
+      "live.swe.bar.50.dep-span (online)",
+      "live.swe.bar.75.size (flat)",
+      "live.swe.bar.75.auditable (size+deps)",
+      "live.swe.bar.75.full",
+      "live.swe.bar.75.pyod (ECOD)",
+      "live.swe.bar.75.dep-span (online)",
+      "live.swe.bar.100.size (flat)",
+      "live.swe.bar.100.auditable (size+deps)",
+      "live.swe.bar.100.full",
+      "live.swe.bar.100.pyod (ECOD)",
+      "live.swe.bar.100.dep-span (online)"
+    ],
+    "sections_run": [
+      "detection",
+      "live"
+    ]
+  }
 }

@@ -272,7 +272,7 @@ def test_the_shipped_records_shift_the_worked_example_and_preserve_t2d():
     cells = elpt.intervals(record)
     assert len(cells) == 40
     assert cells["swe", "size (flat)", 25] == pytest.approx(
-        (0.6294377479973048, 0.6367558850158442, 0.5774042873280869, 0.6961074827036017),
+        (0.5229991764617803, 0.5224932095971028, 0.4613576819035825, 0.583628737290623),
         abs=1e-14, rel=0)
     rows = elpt._board_rows(board, record)
     for claim in record["claims"]:
@@ -289,7 +289,8 @@ def test_the_shipped_records_shift_the_worked_example_and_preserve_t2d():
     block = elpt.table(record, board)
     assert "random & 0.483 & 0.483 & 0.483 & 0.483 & none" in block
     assert "random & 0.498 & 0.498 & 0.498 & 0.498 & none" in block
-    assert block.splitlines().count(r"  & 25\% \\") == 3
+    assert block.splitlines().count(r"  & 25\% \\") == 2
+    assert block.splitlines().count(r"  & 50\% \\") == 1
     assert block.splitlines().count(r"  & none \\") == 7
 
 
@@ -305,7 +306,7 @@ def test_no_flags_print_both_complete_tables_without_a_paper(tmp_path):
 
 def test_check_cli_rejects_a_changed_board_score(tmp_path):
     generated = elpt.table(*elpt.load())
-    altered = generated.replace(r"\shortstack{B: 0.629", r"\shortstack{B: 0.937", 1)
+    altered = generated.replace(r"\shortstack{B: 0.523", r"\shortstack{B: 0.937", 1)
     assert altered != generated
     (tmp_path / "09_appendix.tex").write_text(altered, encoding="utf-8")
     done = subprocess.run([sys.executable, "-S", str(elpt.ROOT / "emit_live_prefix_table.py"),
@@ -313,8 +314,8 @@ def test_check_cli_rejects_a_changed_board_score(tmp_path):
                           cwd=tmp_path, capture_output=True, text=True)
     assert done.returncode == 1
     assert "STALE 09_appendix.tex: tab:live-stream differs" in done.stdout
-    assert r"-  & \shortstack{B: 0.937\\P: 0.637\\$[0.577, 0.696]$}" in done.stdout
-    assert r"+  & \shortstack{B: 0.629\\P: 0.637\\$[0.577, 0.696]$}" in done.stdout
+    assert r"-  & \shortstack{B: 0.937\\P: 0.522\\$[0.461, 0.584]$}" in done.stdout
+    assert r"+  & \shortstack{B: 0.523\\P: 0.522\\$[0.461, 0.584]$}" in done.stdout
     assert done.stderr == ""
 
 

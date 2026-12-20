@@ -154,7 +154,7 @@ def _published_prefix_cells(record: dict, corpus: str) -> dict:
 
     Each cell carries two different numbers and the audit is checked against both. ``estimate.a`` is
     the ROC-AUC of the seed-averaged out-of-fold probabilities, which is the estimand and the scale
-    the published ``+0.101`` contrast is on. ``variance_axes.board_point_estimate.value`` is the
+    the recorded ``+0.101`` contrast (shard-order board of 0.1.x) is on. ``variance_axes.board_point_estimate.value`` is the
     mean of the 25 fold AUCs, which is what the board prints. Checking only one of them would leave
     the other free to move.
     """
@@ -212,9 +212,7 @@ def _check_published_prefix_numbers(corpus: str, scored: dict, record: dict,
     Each cell carries two numbers and both are checked. ``estimate.a`` is the declared estimand.
     ``variance_axes.board_point_estimate.value`` is the mean of the 25 fold AUCs, which the
     statistical record computes through its own ``supervised_oof`` rather than through GRADE's
-    ``_cv``; the two paths score the same fitted models by ``predict_proba`` and by
-    ``decision_function`` respectively, so they can differ where the sigmoid ties two margins that
-    were distinct. ``_check_route_is_the_board`` is the comparison against the board's own path.
+    ``_cv``; both paths rank each held-out fold by the logistic decision function. ``_check_route_is_the_board`` is the comparison against the board's own path.
     """
     published = _published_prefix_cells(record, corpus)
     if not published:
@@ -260,8 +258,8 @@ def _check_published_linear_contrast(corpus: str, scored: dict, record: dict,
     """The published contrast itself, not only the two arms it is built from.
 
     Two arms can each be right while their difference is read on the wrong scale, which is the
-    mistake A5 names: the SWE-Gym 25 percent contrast is ``+0.101`` on seed-averaged out-of-fold
-    scores and about ``0.112`` on the displayed board numbers. Both are recomputed and both are
+    mistake A5 names: on the shard-order SWE-Gym board of 0.1.x the 25 percent contrast is
+    ``+0.101`` on seed-averaged out-of-fold scores and about ``0.112`` on the displayed board numbers. Both are recomputed and both are
     checked against the arms they came from, so the artifact carries the pair rather than one number
     a later reader could take for the other.
     """

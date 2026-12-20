@@ -35,9 +35,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import check_board  # noqa: E402
 
 
-# The two lines CI moved, verbatim from tests/golden/board.txt and from the CI log.
+# The two tolerated rows with a one-step move: the tau-bench AnomalyDAE pair is verbatim from the CI log; the
+# SWE-Gym G-Safeguard pair moves the balanced golden's cell by the 0.001 CI showed on the 0.1.x board (0.828 to 0.829).
 _CI_MOVED = (
-    ("g-safeguard (sup GNN)     0.828", "g-safeguard (sup GNN)     0.829"),
+    ("g-safeguard (sup GNN)     0.759", "g-safeguard (sup GNN)     0.760"),
     ("pygod-anomalydae          0.490", "pygod-anomalydae          0.487"),
 )
 
@@ -70,16 +71,16 @@ def test_the_exact_values_ci_produced_reconcile(golden_lines, old, new):
 
 
 def test_a_torch_row_beyond_the_tolerance_still_fails(golden_lines):
-    old = "g-safeguard (sup GNN)     0.828"
-    produced = _replace(golden_lines, old, "g-safeguard (sup GNN)     0.798")
+    old = "g-safeguard (sup GNN)     0.759"
+    produced = _replace(golden_lines, old, "g-safeguard (sup GNN)     0.729")
     merged, got, folded = check_board.reconcile_neural_rows(golden_lines, produced)
     assert merged != got and folded == 0
 
 
 def test_a_non_torch_row_fails_on_the_last_digit(golden_lines):
     """The tolerance must not leak onto the rule and size rows, which are exact by construction."""
-    old = "size (flat)               0.663"
-    produced = _replace(golden_lines, old, "size (flat)               0.664")
+    old = "size (flat)               0.523"
+    produced = _replace(golden_lines, old, "size (flat)               0.524")
     merged, got, folded = check_board.reconcile_neural_rows(golden_lines, produced)
     assert merged != got and folded == 0
 

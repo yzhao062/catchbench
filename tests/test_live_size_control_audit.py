@@ -75,7 +75,7 @@ def test_every_effect_recomputes_from_the_vectors_stored_beside_it(record):
 def test_the_estimand_is_not_the_board_number_and_not_the_mean_of_per_seed_aucs(record):
     """A5 keeps three quantities apart that the same arrays all support. This is that separation.
 
-    On SWE-Gym at 25 percent the published contrast is +0.101 on seed-averaged out-of-fold scores and
+    In this record (the shard-order SWE-Gym board of 0.1.x) the 25 percent contrast is +0.101 on seed-averaged out-of-fold scores and
     about 0.112 on the displayed board numbers, and taking one for the other is the specific mistake
     A5 was written to prevent. The mean of the five per-seed pooled AUCs is the third neighbour: it
     averages five AUCs instead of scoring one averaged vector, and it is not the estimand either.
