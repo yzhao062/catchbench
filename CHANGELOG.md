@@ -3,6 +3,37 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
+## 0.2.1 (unreleased)
+
+No board number moves.
+
+### Added
+
+- **The PRE source table scores the declaration-order rule.** `tools/emit_pre_tables.py` adds a row for the
+  rule that flags every capability after the first declared one, with two paired contrasts per source: the
+  rule against flagging everything, and the held-out judge against the rule on the configurations the judge
+  parsed. `--order-json` writes these values for the paper's PRE source figure, and `--check` compares that
+  file as well as the table. The emitter now produces the one table the paper prints (`tab:pre-source`).
+- **Request-only first alerts.** `paper/extra_d.py` replays each frontier judge's request-only score through
+  the same first-alert rule, entering it at every measured prefix the run reaches.
+  `paper/golden/extra_numbers_d.json` gains the six `<judge>|C2` entries; its other entries are unchanged.
+- **The reader fits.** `paper/fit` refits the structural readers, redraws the outside training pools, and refits
+  the error-string, TF-IDF, request-classifier, and embedding readers on `paper/data/folds.json`.
+  `python -m paper.fit.run` rewrites the reader score files that `paper/data` ships, and `paper.fit.check`
+  compares them byte for byte. The embedding reader takes the frozen Qwen3-Embedding-4B vectors as input;
+  `paper.fit.embed_manifest` lists the 37,846 texts to embed. The README gives the environment (the `fit` extra
+  over conda-forge's scipy) in which every file matches.
+- **The published-benchmark readings.** `paper/published` fetches R-Judge, AgentRewardBench, and AgentErrorBench at
+  pinned revisions and reruns the length curve on R-Judge, the trivial readers against the fifteen
+  AgentRewardBench judges, and the three AgentErrorBench localization rules. Every table equals `golden/`, and
+  every file does in the environment the README gives (the `published` extra over conda-forge's scipy).
+- **The PRE order and unparsed-reply checks.** `paper/pre_checks` rebuilds the shuffled-declaration `injecagent`
+  corpus, rescores the held-out judge's replies on it and on an original-order rerun, and recomputes the three
+  treatments of the five unparsed replies. The replies ship as their `NEEDED:` lines with digests, like the
+  vote caches under `data/pre/`.
+- **The recognition check.** `paper/recognition` recomputes, from the cached Who&When replies, how often each judge
+  alerts first at the decisive step, and the paired differences against the second-step rule.
+
 ## 0.2.0 (2026-12-20)
 
 The default SWE-Gym board is now the repository-balanced one (below), and the SWE-Gym detection and

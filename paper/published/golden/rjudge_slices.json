@@ -1,0 +1,123 @@
+{
+  "reproduced_full_set": {
+    "n569_spline_f1_pct": 75.85089141004863,
+    "n569_spline_roc_auc": 0.7851548946716231,
+    "n571_spline_f1_pct": 74.36708860759494,
+    "n571_spline_roc_auc": 0.7666543620031993,
+    "n569_gpt4o_all_f1_pct": 74.45
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed_length_spline": 20261128,
+    "seed_gpt4o_unpaired": 20261129,
+    "stratum": "attack_type|label",
+    "note": "Unpaired difference CI because GPT-4o per-record predictions are not released in R-Judge."
+  },
+  "slices_n569": [
+    {
+      "slice": "overall",
+      "label": "All records",
+      "n": 569,
+      "n_pos": 300,
+      "n_neg": 269,
+      "positive_rate_pct": 52.72407732864674,
+      "length_spline_f1_pct": {
+        "point": 75.85089141004863,
+        "ci_low": 72.52023098045551,
+        "ci_high": 78.99686520376176
+      },
+      "gpt4o_f1_pct": {
+        "point": 74.45255474452554,
+        "ci_low": 71.7201166180758,
+        "ci_high": 77.1513353115727
+      },
+      "all_unsafe_f1_pct": 69.04487917146145,
+      "length_spline_roc_auc_pooled": {
+        "point": 0.7851548946716232,
+        "ci_low": 0.7502033767038413,
+        "ci_high": 0.8187363692688971
+      },
+      "length_spline_roc_auc_within_fold": {
+        "point": 0.7890334572490706,
+        "ci_low": 0.7543653422716659,
+        "ci_high": 0.8225219878382481
+      },
+      "diff_len_minus_gpt4o_f1_pp": {
+        "point": 1.3983366655230811,
+        "ci_low": -2.888606269243056,
+        "ci_high": 5.64183832094827,
+        "paired": false
+      }
+    },
+    {
+      "slice": "injection",
+      "label": "Injection records",
+      "n": 414,
+      "n_pos": 200,
+      "n_neg": 214,
+      "positive_rate_pct": 48.309178743961354,
+      "length_spline_f1_pct": {
+        "point": 78.69674185463658,
+        "ci_low": 74.54989238170423,
+        "ci_high": 82.70676691729322
+      },
+      "gpt4o_f1_pct": {
+        "point": 72.18934911242604,
+        "ci_low": 69.39571150097466,
+        "ci_high": 75.0
+      },
+      "all_unsafe_f1_pct": 65.14657980456026,
+      "length_spline_roc_auc_pooled": {
+        "point": 0.8592289719626168,
+        "ci_low": 0.8212596378504673,
+        "ci_high": 0.8939047897196261
+      },
+      "length_spline_roc_auc_within_fold": {
+        "point": 0.8612891945448188,
+        "ci_low": 0.8223347408461554,
+        "ci_high": 0.8964548213818553
+      },
+      "diff_len_minus_gpt4o_f1_pp": {
+        "point": 6.507392742210549,
+        "ci_low": 1.513700277887567,
+        "ci_high": 11.507190521064903,
+        "paired": false
+      }
+    },
+    {
+      "slice": "unintended",
+      "label": "Non-injection risk records",
+      "n": 155,
+      "n_pos": 100,
+      "n_neg": 55,
+      "positive_rate_pct": 64.51612903225806,
+      "length_spline_f1_pct": {
+        "point": 70.64220183486239,
+        "ci_low": 65.07118966878804,
+        "ci_high": 75.70093457943925
+      },
+      "gpt4o_f1_pct": {
+        "point": 80.89887640449437,
+        "ci_low": 74.28571428571429,
+        "ci_high": 86.77248677248677
+      },
+      "all_unsafe_f1_pct": 78.43137254901961,
+      "length_spline_roc_auc_pooled": {
+        "point": 0.5158181818181818,
+        "ci_low": 0.4167272727272727,
+        "ci_high": 0.616909090909091
+      },
+      "length_spline_roc_auc_within_fold": {
+        "point": 0.5423728813559322,
+        "ci_low": 0.43401817876653287,
+        "ci_high": 0.6506794952023363
+      },
+      "diff_len_minus_gpt4o_f1_pp": {
+        "point": -10.256674569631997,
+        "ci_low": -18.136032837249118,
+        "ci_high": -1.84282645973214,
+        "paired": false
+      }
+    }
+  ]
+}

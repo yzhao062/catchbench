@@ -67,14 +67,16 @@ def test_first_difference_names_the_key_path():
 
 def test_paper_package_is_self_contained():
     """No workstation path anywhere under paper/; and the replay (paper/*.py, its data and golden files, but not
-    paper/views/, which vendors GRADE's loaders to render views) names no GRADE checkout, catchbench._reuse,
-    or cbi._grade."""
+    paper/views/, which vendors GRADE's loaders to render views, nor the reader fits and checks in paper/fit/,
+    paper/published/, paper/pre_checks/, and paper/recognition/, which reach GRADE as the board tools do) names
+    no GRADE checkout, catchbench._reuse, or cbi._grade."""
     anywhere = re.compile(r"/Users/|C:[\\/]Users|/home/[A-Za-z]", re.IGNORECASE)
     replay_only = re.compile(r"grade|_reuse", re.IGNORECASE)
     hits = []
     for path in sorted(PAPER.rglob("*")):
         if path.is_file() and path.suffix in {".py", ".json", ".md", ".txt", ".jsonl"}:
-            in_views = path.relative_to(PAPER).parts[0] in {"views", "examples", "score_auditor.py"}
+            in_views = path.relative_to(PAPER).parts[0] in {"views", "examples", "score_auditor.py", "fit",
+                                                            "published", "pre_checks", "recognition"}
             for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                 if anywhere.search(line) or (not in_views and replay_only.search(line)):
                     hits.append(f"{path.relative_to(ROOT)}:{i}")

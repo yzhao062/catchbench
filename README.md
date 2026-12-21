@@ -17,7 +17,7 @@ run, a growing prefix while it runs, and the finished trace after it ends.
 [![arXiv](https://img.shields.io/badge/status-arXiv%202608.22808-blue.svg)](https://arxiv.org/abs/2608.22808)
 [![Code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-1156-brightgreen.svg)](tests/expected_tests.txt)
+[![Tests](https://img.shields.io/badge/tests-1168-brightgreen.svg)](tests/expected_tests.txt)
 [![Boards](https://img.shields.io/badge/boards-PRE%20%7C%20LIVE%20%7C%20POST-orange.svg)](#the-boards)
 
 [Reproduce the Paper](#reproduce-the-paper) · [Quickstart](#quickstart) · [The Boards](#the-boards) · [Task List](#the-full-task-list) · [Add a Method](#how-a-method-plugs-in) · [Full Install](#the-full-board)
@@ -64,6 +64,12 @@ and end-removed controls, repository-reader and request-classifier comparisons, 
 compares each file byte for byte with `paper/golden/`, the golden files of the paper's protocol
 (`tests/golden/board.txt` is the golden output of plain `catchbench`). The six `controls: skipping .../C1` lines it
 prints are expected: the frontier judges were not run on that control view.
+
+The fits and readings behind the other results ship beside it, each with a README that names its commands and
+pinned inputs: `paper/fit` refits the trained and structural readers whose scores `paper/data` holds,
+`paper/published` reruns the readings of R-Judge, AgentRewardBench, and AgentErrorBench, `paper/pre_checks` reruns
+the PRE declaration-order and unparsed-reply checks, and `paper/recognition` recomputes the Who&When recognition
+counts. Each compares its outputs byte for byte with stored reference files.
 
 `python -m paper.evaluate` with no file prints, from the same code, the frontier judges' readings
 behind the paper's LIVE findings (their first alerts are shown further below):

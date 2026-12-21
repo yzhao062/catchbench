@@ -1,4 +1,4 @@
-"""PRE point/support regression, independent resampling controls, and two-block checks."""
+"""PRE point/support regression, independent resampling controls, and block and figure-file checks."""
 from __future__ import annotations
 
 import hashlib
@@ -12,6 +12,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import emit_pre_tables as emit
+
+LABEL = emit.LABELS[0]
+COLUMNS = (*emit.SOURCES, "overall")
 
 
 @pytest.fixture(scope="module")
@@ -29,9 +32,20 @@ def blocks(data, values):
     return emit.tables(data, values)
 
 
+@pytest.fixture(scope="module")
+def order_json(values):
+    return emit.order_record(values)
+
+
 def _paper(blocks):
-    return "\n".join((emit.BOARD_START, blocks[emit.LABELS[0]], emit.MAIN_START,
-                      blocks[emit.LABELS[1]], emit.BOARD_END, ""))
+    return "\n".join((emit.SECTION_START, blocks[LABEL], emit.SECTION_END, ""))
+
+
+def _write(tmp_path, text, order_json=None):
+    (tmp_path / emit.APPENDIX).write_bytes(text.encode())
+    if order_json is not None:
+        (tmp_path / emit.ORDER_JSON).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / emit.ORDER_JSON).write_bytes(order_json.encode())
 
 
 def test_all_110_original_printed_points(values):
@@ -62,9 +76,37 @@ def test_all_110_original_printed_points(values):
 1.000 1.000 1.000
 """
     for method, expected in zip(emit.SOURCE_METHODS, source.strip().splitlines()):
-        assert [f"{values[method, s, 'f1']['point']:.3f}" for s in (*emit.SOURCES, "overall")] == expected.split()
-    for method, expected in zip(emit.MAIN_METHODS, main.strip().splitlines()):
+        assert [f"{values[method, s, 'f1']['point']:.3f}" for s in COLUMNS] == expected.split()
+    main_methods = (*emit.SOURCE_METHODS[:9], emit.JUDGE, emit.ORACLE)
+    for method, expected in zip(main_methods, main.strip().splitlines()):
         assert [f"{values[method, 'overall', m]['point']:.3f}" for m in emit.METRICS] == expected.split()
+
+
+def test_order_rule_row_and_contrasts(values, blocks):
+    assert [f"{values[emit.ORDER, s, 'f1']['point']:.3f}" for s in COLUMNS] == \
+        "0.446 0.106 0.670 1.000 0.597 0.647 0.655".split()
+    expected = {
+        "order_minus_flag": "+0.058* -0.048* +0.016* +0.250* +0.024* -0.116* +0.053*",
+        "judge_minus_order": "+0.072 +0.250* +0.083* -0.010* -0.130* +0.325* +0.045*",
+    }
+    for name, row in expected.items():
+        got = [f"{values[name, s, 'f1']['point']:+.3f}" + ("*" if values[name, s, "f1"]["resolved"] else "")
+               for s in COLUMNS]
+        assert got == row.split()
+    block = blocks[LABEL]
+    # A star on the order row marks only a resolved lead over flagging everything, never a resolved deficit.
+    assert (r"Declaration order & 0.446$^{*}$ & 0.106 & 0.670$^{*}$ & 1.000$^{*}$ & 0.597$^{*}$ & 0.647 & "
+            r"0.655$^{*}$ \\") in block
+    assert (r"Judge minus order & $+0.072$ & $+0.250^{*}$ & $+0.083^{*}$ & $-0.010^{*}$ & $-0.130^{*}$ & "
+            r"$+0.325^{*}$ & $+0.045^{*}$ \\") in block
+    rows = [line.split(" & ")[0] for line in block.splitlines() if line.endswith(r" \\") and " & " in line]
+    assert rows[1:] == [emit.NAMES[m] for m in emit.TABLE_METHODS] + ["Judge minus order"]
+
+
+def test_order_rule_predictions_follow_declaration_order(data):
+    for row in data["instances"]:
+        names = [cap["name"] for cap in row.declared_capabilities]
+        assert data["predictions"][emit.ORDER][row.instance_id] == set(names[1:])
 
 
 def test_record_order_and_parsed_support(data):
@@ -83,39 +125,69 @@ def test_record_order_and_parsed_support(data):
         assert all(emit._pre_logical_source(rows[i].source) == source for i in indices)
 
 
-@pytest.mark.parametrize("method,source,metric", [
-    ("owasp_excess_functionality", "n8n", "f1"),
-    ("owasp_excess_permissions", "overall", "precision"),
-    (emit.JUDGE, "overall", "recall"),
-])
-def test_independent_cluster_ratio_bootstrap(data, values, method, source, metric):
-    """A separate implementation catches macro averaging and source/draw order changes."""
-    rows, strata = emit.support(data, method, source)
-    counts = []
+def _counts(data, method, rows):
+    out = []
     for row in rows:
         prediction = data["predictions"][method][row.instance_id]
         truth = set(row.labels["excess_set"])
-        counts.append((len(prediction & truth), len(prediction - truth), len(truth - prediction)))
-    counts = np.array(counts)
-    kind = "parsed" if method == emit.JUDGE else "all"
-    label = f"per-arm/pre/{source}/{kind}"
-    seed = int(hashlib.sha256(label.encode()).hexdigest()[:8], 16) ^ 20260907
-    rng = np.random.default_rng(seed)
-    totals = np.zeros((10_000, 3), dtype=np.int64)
+        out.append((len(prediction & truth), len(prediction - truth), len(truth - prediction)))
+    return np.array(out)
+
+
+def _draw_totals(rng, strata, *count_arrays):
+    totals = [np.zeros((10_000, 3), dtype=np.int64) for _ in count_arrays]
     for start in range(0, 10_000, 500):
         for indices in strata:
-            selected = rng.integers(len(indices), size=(500, len(indices)))
-            totals[start:start + 500] += counts[indices[selected]].sum(axis=1)
+            selected = indices[rng.integers(len(indices), size=(500, len(indices)))]
+            for total, counts in zip(totals, count_arrays):
+                total[start:start + 500] += counts[selected].sum(axis=1)
+    return totals
+
+
+def _ratio(totals, metric):
     tp, fp, fn = totals.T
     numerator, denominator = {
         "precision": (tp, tp + fp), "recall": (tp, tp + fn),
         "f1": (2 * tp, 2 * tp + fp + fn),
     }[metric]
-    draws = np.divide(numerator, denominator, out=np.zeros(10_000), where=denominator != 0)
-    expected = np.quantile(draws, [0.025, 0.975], method="linear")
+    return np.divide(numerator, denominator, out=np.zeros(10_000), where=denominator != 0)
+
+
+@pytest.mark.parametrize("method,source,metric", [
+    ("owasp_excess_functionality", "n8n", "f1"),
+    ("owasp_excess_permissions", "overall", "precision"),
+    (emit.JUDGE, "overall", "recall"),
+    (emit.ORDER, "crewai", "f1"),
+])
+def test_independent_cluster_ratio_bootstrap(data, values, method, source, metric):
+    """A separate implementation catches macro averaging and source/draw order changes."""
+    rows, strata = emit.support(data, method, source)
+    kind = "parsed" if method == emit.JUDGE else "all"
+    label = f"per-arm/pre/{source}/{kind}"
+    seed = int(hashlib.sha256(label.encode()).hexdigest()[:8], 16) ^ 20260907
+    (totals,) = _draw_totals(np.random.default_rng(seed), strata, _counts(data, method, rows))
+    expected = np.quantile(_ratio(totals, metric), [0.025, 0.975], method="linear")
     interval = values[method, source, metric]["interval"]
     assert [interval["low"], interval["high"]] == expected.tolist()
     assert interval["rng_seed"] == seed
+
+
+@pytest.mark.parametrize("name,source", [("judge_minus_order", "crewai"), ("judge_minus_order", "n8n"),
+                                         ("order_minus_flag", "overall")])
+def test_independent_paired_contrast_bootstrap(data, values, name, source):
+    """Both arms are drawn on the same configurations, on the judge's parsed support when the judge is an arm."""
+    a, b = emit.CONTRASTS[name]
+    rows, strata = emit.support(data, emit.JUDGE if emit.JUDGE in (a, b) else a, source)
+    label = f"{name}/pre/{source}"
+    seed = int(hashlib.sha256(label.encode()).hexdigest()[:8], 16) ^ 20260907
+    ta, tb = _draw_totals(np.random.default_rng(seed), strata, _counts(data, a, rows), _counts(data, b, rows))
+    diff = _ratio(ta, "f1") - _ratio(tb, "f1")
+    low, high = np.quantile(diff, [0.025, 0.975], method="linear")
+    q = values[name, source, "f1"]
+    assert [q["interval"]["low"], q["interval"]["high"]] == [low, high]
+    assert q["interval"]["rng_seed"] == seed
+    assert q["resolved"] == bool(low > 0 or high < 0)
+    assert q["support"]["configurations"] == len(rows)
 
 
 def test_stream_resets_for_every_method_and_metric(data, monkeypatch):
@@ -137,10 +209,12 @@ def test_stream_resets_for_every_method_and_metric(data, monkeypatch):
     monkeypatch.setattr(emit.stats, "_pre_configuration_bootstrap", bootstrap)
     emit.quantities(data)
     overall = [state for label, seed, state in calls if label == "per-arm/pre/overall/all"]
-    assert len(overall) == 24  # 9 methods * 3 metrics, less 3 recorded precision intervals.
+    assert len(overall) == 27  # 10 methods * 3 metrics, less 3 recorded precision intervals.
     assert all(state == overall[0] for state in overall)
     parsed = [state for label, seed, state in calls if label == "per-arm/pre/overall/parsed"]
     assert len(parsed) == 3 and all(state == parsed[0] for state in parsed)
+    contrasts = [label for label, seed, state in calls if label.split("/")[0] in emit.CONTRASTS]
+    assert sorted(contrasts) == sorted(f"{n}/pre/{s}" for n in emit.CONTRASTS for s in COLUMNS)
 
 
 def test_recorded_precision_intervals_keep_endpoints_and_seed(data, values):
@@ -156,12 +230,16 @@ def test_recorded_precision_intervals_keep_endpoints_and_seed(data, values):
 
 
 def test_zero_cells_exemptions_and_metadata(values, blocks):
-    assert len(values) == 99
-    for (method, source, metric), q in values.items():
+    assert len(values) == 122  # 12 methods * 9 cells + 2 contrasts * 7 columns.
+    for key, q in values.items():
         interval = q["interval"]
-        if method == emit.ORACLE:
+        if "contrast" in q:
+            assert interval["level"] == 0.95 and interval["draws"] == 10_000
+            assert interval["seed"] == 20260907 and interval["rng_label"] == f"{key[0]}/pre/{key[1]}"
+            continue
+        if key[0] == emit.ORACLE:
             assert interval is None and q["exemption"] == "construction identity"
-            assert "identity" in emit._cell(q)
+            assert emit._cell(q).endswith(r"$^{\mathrm{I}}$")
             continue
         assert interval["level"] == 0.95
         assert interval["draws"] == interval["usable_draws"] == 10_000
@@ -171,58 +249,77 @@ def test_zero_cells_exemptions_and_metadata(values, blocks):
         if q["point"] == 0:
             assert interval["low"] == interval["high"] == 0
             assert interval["empirical_degenerate"]
-            assert "[0.000,0.000]" in emit._cell(q)
-    for label, expected in zip(emit.LABELS, (77, 33)):
-        block = blocks[label]
-        emitted = [json.loads(line.removeprefix("% PRE quantity ")) for line in block.splitlines()
-                   if line.startswith("% PRE quantity ")]
-        assert len(emitted) == expected
-        assert sum(q["interval"] is None for q in emitted) == (7 if expected == 77 else 3)
-        assert "base seed 20260907" in block
-        assert "cannot recover their pairing" in block
-        assert "source-stratified over configuration clusters" in block
-        assert "empirical degenerate intervals" in block
-        assert "no performance interval" in block
-        assert "PRE provenance" in block
+    lines = blocks[LABEL].splitlines()
+    emitted = [json.loads(line.removeprefix("% PRE quantity ")) for line in lines
+               if line.startswith("% PRE quantity ")]
+    assert len(emitted) == 84
+    assert sum(q["interval"] is None for q in emitted) == 7
+    assert sum(line.startswith("% PRE contrast ") for line in lines) == 14
+    assert sum(line.startswith("% PRE provenance ") for line in lines) == 1
 
 
-def test_check_accepts_both_blocks_and_environment(tmp_path, blocks, monkeypatch, capsys):
-    (tmp_path / emit.APPENDIX).write_bytes(_paper(blocks).encode())
-    monkeypatch.setenv("CATCHBENCH_PAPER_DIR", str(tmp_path))
+def test_order_record_matches_quantities(values, order_json):
+    record = json.loads(order_json)
+    assert set(record["sources"]) == set(COLUMNS)
+    for source, entry in record["sources"].items():
+        assert entry["order_f1"] == values[emit.ORDER, source, "f1"]["point"]
+        assert entry["flag_f1"] == values[emit.FLAG, source, "f1"]["point"]
+        for name in emit.CONTRASTS:
+            q = values[name, source, "f1"]
+            assert entry[name] == {"point": q["point"], "low": q["interval"]["low"],
+                                   "high": q["interval"]["high"], "resolved": q["resolved"],
+                                   "configurations": q["support"]["configurations"]}
+
+
+def _patch_generation(monkeypatch, values, blocks):
     monkeypatch.setattr(emit, "load", lambda: None)
-    monkeypatch.setattr(emit, "tables", lambda data: blocks)
+    monkeypatch.setattr(emit, "quantities", lambda data: values)
+    monkeypatch.setattr(emit, "tables", lambda data, values=None: blocks)
+
+
+def test_check_accepts_block_order_file_and_environment(tmp_path, values, blocks, order_json, monkeypatch, capsys):
+    _write(tmp_path, _paper(blocks), order_json)
+    monkeypatch.setenv("CATCHBENCH_PAPER_DIR", str(tmp_path))
+    _patch_generation(monkeypatch, values, blocks)
     assert emit.main(["--check"]) == 0
-    assert "tab:pre-source and tab:pre-main" in capsys.readouterr().out
+    assert f"tab:pre-source and {emit.ORDER_JSON}" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("label", emit.LABELS)
+@pytest.mark.parametrize("damage", ("missing", "edited"))
+def test_check_rejects_stale_order_file(tmp_path, values, blocks, order_json, monkeypatch, capsys, damage):
+    _write(tmp_path, _paper(blocks), None if damage == "missing" else order_json.replace("0.", "9.", 1))
+    _patch_generation(monkeypatch, values, blocks)
+    assert emit.main(["--check", "--paper", str(tmp_path)]) == 1
+    assert f"STALE {emit.ORDER_JSON}" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("damage", ("cell", "missing_begin", "missing_end", "duplicate", "reversed"))
-def test_check_rejects_damage_in_each_block(tmp_path, blocks, monkeypatch, capsys, label, damage):
-    changed = dict(blocks)
-    begin, end = emit.markers(label)
+def test_check_rejects_damage_in_the_block(tmp_path, values, blocks, order_json, monkeypatch, capsys, damage):
+    changed = blocks[LABEL]
+    begin, end = emit.markers(LABEL)
     if damage == "cell":
         # Modify only the visible point, leaving the machine-readable quantity intact.
-        changed[label] = changed[label].replace(r"\shortstack{0.", r"\shortstack{9.", 1)
+        changed = changed.replace("Flag everything & 0.", "Flag everything & 9.", 1)
     elif damage == "missing_begin":
-        changed[label] = changed[label].replace(begin, "")
+        changed = changed.replace(begin, "")
     elif damage == "missing_end":
-        changed[label] = changed[label].replace(end, "")
+        changed = changed.replace(end, "")
     elif damage == "duplicate":
-        changed[label] += "\n" + end
+        changed += "\n" + end
     else:
-        changed[label] = changed[label].replace(begin, "PLACEHOLDER").replace(end, begin).replace("PLACEHOLDER", end)
-    (tmp_path / emit.APPENDIX).write_bytes(_paper(changed).encode())
-    monkeypatch.setattr(emit, "load", lambda: None)
-    monkeypatch.setattr(emit, "tables", lambda data: blocks)
+        changed = changed.replace(begin, "PLACEHOLDER").replace(end, begin).replace("PLACEHOLDER", end)
+    assert changed != blocks[LABEL]
+    _write(tmp_path, _paper({LABEL: changed}), order_json)
+    _patch_generation(monkeypatch, values, blocks)
     assert emit.main(["--check", "--paper", str(tmp_path)]) == 1
     output = capsys.readouterr().out
-    assert "STALE" in output and label in output
+    assert "STALE" in output and LABEL in output
     if damage == "cell":
-        assert f"--- paper/{label}" in output and f"+++ generated/{label}" in output
+        assert f"--- paper/{LABEL}" in output and f"+++ generated/{LABEL}" in output
 
 
 @pytest.mark.parametrize("content", (None, "", "No PRE tables here.",
-                                     "\n".join((emit.BOARD_START, emit.MAIN_START, emit.BOARD_END))),
+                                     "\n".join((emit.SECTION_START, emit.SECTION_END))),
                          ids=("missing-file", "empty-file", "no-tables", "markers-only"))
 def test_check_rejects_directory_without_tables(tmp_path, blocks, content, capsys):
     if content is not None:
@@ -231,18 +328,18 @@ def test_check_rejects_directory_without_tables(tmp_path, blocks, content, capsy
     assert "STALE" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("marker", (emit.BOARD_START, emit.MAIN_START, emit.BOARD_END))
+@pytest.mark.parametrize("marker", (emit.SECTION_START, emit.SECTION_END))
 def test_section_guards_are_required(tmp_path, blocks, marker, capsys):
     (tmp_path / emit.APPENDIX).write_bytes(_paper(blocks).replace(marker, "% " + marker).encode())
     assert emit.check(tmp_path, blocks) == 1
-    assert marker in capsys.readouterr().out
+    assert repr(marker) in capsys.readouterr().out
 
 
 def test_check_rejects_hidden_misplaced_and_crlf_blocks(tmp_path, blocks):
     original = _paper(blocks)
     variants = (
-        original.replace(emit.BOARD_START, emit.BOARD_START + "\n\\iffalse"),
-        "\n".join((emit.BOARD_START, *blocks.values(), emit.MAIN_START, emit.BOARD_END)),
+        original.replace(emit.SECTION_START, emit.SECTION_START + "\n\\iffalse"),
+        "\n".join((emit.SECTION_START, emit.SECTION_END, blocks[LABEL], "")),
         original.replace("\n", "\r\n"),
     )
     for changed in variants:

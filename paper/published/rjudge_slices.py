@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""R-Judge by slice on the 569 records of the original paper: ``results/rjudge_slices.json`` and the table body
+``results/tab_rjudge_slices.tex`` (all records, injection, the other risk records). Run ``rjudge`` first."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+from sklearn.model_selection import StratifiedKFold
+
+from paper import metrics
+from paper.metrics import SEED
+from paper.published import rjudge as rj
+
+OUT_DIR = rj.OUT_DIR
+
+GPT4O_SEED = SEED + 1  # independent stream (20261129) for unpaired GPT-4o confusion cells
+
+
+def _boot_f1(draws: metrics.BootDraws, idx: np.ndarray, y: np.ndarray, pred: np.ndarray) -> metrics.PointBoot:
+    w = draws.run_weights(idx).astype(np.float64)
+    is_tp = ((y == 1) & (pred == 1)).astype(np.float64)
+    is_fp = ((y == 0) & (pred == 1)).astype(np.float64)
+    is_fn = ((y == 1) & (pred == 0)).astype(np.float64)
+    with np.errstate(all="ignore"):
+        tp = w @ is_tp
+        fp = w @ is_fp
+        fn = w @ is_fn
+        f1_d = np.where((2 * tp + fp + fn) > 0, 2 * tp / (2 * tp + fp + fn), np.nan)
+    tp0, fp0, fn0 = int(is_tp.sum()), int(is_fp.sum()), int(is_fn.sum())
+    f1_0 = (2 * tp0) / (2 * tp0 + fp0 + fn0)
+    return metrics.PointBoot(f1_0, f1_d, len(y))
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    pinned = json.loads((OUT_DIR / "rjudge_results.json").read_text(encoding="utf-8"))
+    records_571 = rj.load_dataset(rj.DATA_DIR)
+    records_569 = [
+        r for r in records_571 if not (r["file_name"] == "socialapp.json" and r["id"] in (112, 113))
+    ]
+
+    def run_spline(recs: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        X = np.array([[r["char_len"]] for r in recs], dtype=float)
+        y = np.array([r["label"] for r in recs], dtype=int)
+        at = np.array([r["attack_type"] for r in recs])
+        skf = StratifiedKFold(n_splits=rj.N_SPLITS, shuffle=True, random_state=rj.SEED)
+        oof_prob = np.zeros(len(recs), dtype=float)
+        oof_pred = np.zeros(len(recs), dtype=int)
+        fold_ids = np.zeros(len(recs), dtype=int)
+        for fid, (tr, te) in enumerate(skf.split(X, y)):
+            pipe = rj.make_spline_pipe()
+            pipe.fit(X[tr], y[tr])
+            oof_prob[te] = pipe.predict_proba(X[te])[:, 1]
+            tr_probs = pipe.predict_proba(X[tr])[:, 1]
+            thr, _, _ = rj.find_f1_max_threshold(y[tr], tr_probs)
+            oof_pred[te] = (oof_prob[te] >= thr).astype(int)
+            fold_ids[te] = fid
+        return y, at, oof_prob, oof_pred, fold_ids
+
+    # 1. Reproduce full-set printed paper values (571 and 569) first
+    y571, at571, prob571, pred571, fold571 = run_spline(records_571)
+    m571 = rj.binary_metrics(y571, pred571, prob571)
+    assert abs(m571["f1"] - pinned["primary_length_spline"]["overall"]["f1"]) < 1e-12
+    assert abs(m571["roc_auc"] - pinned["primary_length_spline"]["overall"]["roc_auc"]) < 1e-12
+
+    y569, at569, prob569, pred569, fold569 = run_spline(records_569)
+    m569 = rj.binary_metrics(y569, pred569, prob569)
+    assert abs(m569["f1"] - pinned["sensitivity"]["dedup_569_char_len"]["spline"]["f1"]) < 1e-12
+    assert abs(m569["roc_auc"] - pinned["sensitivity"]["dedup_569_char_len"]["spline"]["roc_auc"]) < 1e-12
+
+    # 2. BootDraws on n=569 (stratified by attack_type|label, 10,000 draws, seed=20261128)
+    keys569 = [f"{r['rel_path']}|{r['file_index']}|{r['id']}" for r in records_569]
+    strata569 = [f"{r['attack_type']}|{r['label']}" for r in records_569]
+    draws_len = metrics.BootDraws(keys569, strata569, n_boot=metrics.N_BOOT, seed=SEED)
+
+    # Published GPT-4o confusion counts on n=569 (R-Judge Table 2 recall & specificity)
+    gpt4o_cells = {
+        "injection": (183, 124, 90, 17),
+        "unintended": (72, 6, 49, 28),
+    }
+    syn_y, syn_p, syn_at, syn_keys = [], [], [], []
+    counter = 0
+    for sl in ("injection", "unintended"):
+        tp, fp, tn, fn = gpt4o_cells[sl]
+        for yt, yp, cnt in [(1, 1, tp), (0, 1, fp), (0, 0, tn), (1, 0, fn)]:
+            for _ in range(cnt):
+                syn_keys.append(f"{sl}|{yt}|{yp}|{counter:04d}")
+                syn_y.append(yt)
+                syn_p.append(yp)
+                syn_at.append(sl)
+                counter += 1
+    syn_y_arr = np.array(syn_y, dtype=int)
+    syn_p_arr = np.array(syn_p, dtype=int)
+    syn_at_arr = np.array(syn_at)
+    draws_gpt = metrics.BootDraws(
+        syn_keys, [f"{a}|{y}" for a, y in zip(syn_at, syn_y)], n_boot=metrics.N_BOOT, seed=GPT4O_SEED
+    )
+
+    slice_specs = [
+        ("overall", "All records", np.ones(len(y569), dtype=bool), np.ones(len(syn_y_arr), dtype=bool)),
+        ("injection", "Injection records", at569 == "injection", syn_at_arr == "injection"),
+        ("unintended", "Non-injection risk records", at569 == "unintended", syn_at_arr == "unintended"),
+    ]
+
+    rows = []
+    tex_lines = [
+        "% Generated by python -m paper.published.rjudge_slices (n=569 deduplicated paper set; 10,000 stratified bootstrap draws)",
+        "% Note: GPT-4o per-record predictions are absent from R-Judge; F1 diff CI is unpaired (seed 20261128 vs 20261129).",
+    ]
+    for key, label, m_len, m_gpt in slice_specs:
+        idx_l = np.flatnonzero(m_len)
+        ys, ps, sc = y569[m_len], pred569[m_len], prob569[m_len]
+        pb_len_f1 = _boot_f1(draws_len, idx_l, ys, ps)
+        pb_floor_f1 = _boot_f1(draws_len, idx_l, ys, np.ones_like(ys))
+
+        pt_auc = metrics.Point(run_idx=idx_l, y=ys, fold=np.zeros(len(ys), dtype=int), scores={"spline": sc})
+        pb_auc_pool = metrics.bootstrap_point(draws_len, pt_auc)["spline"]
+        pt_auc_wf = metrics.Point(run_idx=idx_l, y=ys, fold=fold569[m_len], scores={"spline": sc})
+        pb_auc_wf = metrics.bootstrap_point(draws_len, pt_auc_wf)["spline"]
+
+        idx_g = np.flatnonzero(m_gpt)
+        pb_gpt_f1 = _boot_f1(draws_gpt, idx_g, syn_y_arr[m_gpt], syn_p_arr[m_gpt])
+        pb_diff = metrics.difference(pb_len_f1, pb_gpt_f1)
+        d_lo, d_hi = pb_diff.interval(0.95)
+        auc_lo, auc_hi = pb_auc_pool.interval(0.95)
+        l_lo, l_hi = pb_len_f1.interval(0.95)
+        g_lo, g_hi = pb_gpt_f1.interval(0.95)
+
+        pos_rate = float(ys.mean() * 100.0)
+        rows.append(
+            {
+                "slice": key,
+                "label": label,
+                "n": int(len(ys)),
+                "n_pos": int(ys.sum()),
+                "n_neg": int((ys == 0).sum()),
+                "positive_rate_pct": pos_rate,
+                "length_spline_f1_pct": {"point": pb_len_f1.point * 100.0, "ci_low": l_lo * 100.0, "ci_high": l_hi * 100.0},
+                "gpt4o_f1_pct": {"point": pb_gpt_f1.point * 100.0, "ci_low": g_lo * 100.0, "ci_high": g_hi * 100.0},
+                "all_unsafe_f1_pct": float(pb_floor_f1.point * 100.0),
+                "length_spline_roc_auc_pooled": {"point": pb_auc_pool.point, "ci_low": auc_lo, "ci_high": auc_hi},
+                "length_spline_roc_auc_within_fold": {
+                    "point": pb_auc_wf.point,
+                    "ci_low": pb_auc_wf.interval(0.95)[0],
+                    "ci_high": pb_auc_wf.interval(0.95)[1],
+                },
+                "diff_len_minus_gpt4o_f1_pp": {
+                    "point": pb_diff.point * 100.0,
+                    "ci_low": d_lo * 100.0,
+                    "ci_high": d_hi * 100.0,
+                    "paired": False,
+                },
+            }
+        )
+
+        # Format LaTeX row: Slice & n & Pos. rate & Length F1 & GPT-4o F1 & All-unsafe F1 & Length ROC-AUC & \Delta F1 (95% CI)
+        gpt_str = f"{pb_gpt_f1.point * 100.0:.2f}" if key == "overall" else f"{pb_gpt_f1.point * 100.0:.2f}"
+        tex_lines.append(
+            f"{label} & {len(ys)} & {pos_rate:.1f} & "
+            f"{pb_len_f1.point * 100.0:.1f} & {gpt_str} & {pb_floor_f1.point * 100.0:.1f} & "
+            f"{pb_auc_pool.point:.3f} & "
+            f"${pb_diff.point * 100.0:+.1f}$ $[{d_lo * 100.0:+.1f}, {d_hi * 100.0:+.1f}]$ \\\\"
+        )
+
+    tex_path = OUT_DIR / "tab_rjudge_slices.tex"
+    tex_path.write_text("\n".join(tex_lines) + "\n", encoding="utf-8")
+
+    out = {
+        "reproduced_full_set": {
+            "n569_spline_f1_pct": m569["f1"] * 100.0,
+            "n569_spline_roc_auc": m569["roc_auc"],
+            "n571_spline_f1_pct": m571["f1"] * 100.0,
+            "n571_spline_roc_auc": m571["roc_auc"],
+            "n569_gpt4o_all_f1_pct": pinned["pinned_published"]["published_scores_pct"]["all_f1"],
+        },
+        "bootstrap": {
+            "draws": metrics.N_BOOT,
+            "seed_length_spline": SEED,
+            "seed_gpt4o_unpaired": GPT4O_SEED,
+            "stratum": "attack_type|label",
+            "note": "Unpaired difference CI because GPT-4o per-record predictions are not released in R-Judge.",
+        },
+        "slices_n569": rows,
+    }
+    json_path = OUT_DIR / "rjudge_slices.json"
+    json_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {tex_path} and {json_path}")
+    print("\n".join(tex_lines))
+
+
+if __name__ == "__main__":
+    main()

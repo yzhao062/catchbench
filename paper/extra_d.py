@@ -7,7 +7,7 @@ judge answers, R-repo); and the original's crosscheck against the stored M2 resu
 the replay's own M2 run (``stored_m2``) instead of from a file. Imports and paths differ; the arithmetic does not.
 
 (d) First alert at the 5% budget (r3/m2.py replay): decisions remaining at the alert as a fraction of the run's
-    length, for every judge, R2a, R0, R2b and R-repo.
+    length, for every judge, each frontier judge's request-only view, R2a, R0, R2b and R-repo.
 """
 import os
 
@@ -29,6 +29,7 @@ POST = "post"
 POINTS = KS + (POST,)
 CORPORA = ("swegym", "taubench")
 JUDGE_NAMES = ("gpt62sol", "claudeopus55", "gemini4neon", "gptoss120b", "mistral2506", "qwen35_27b")
+FRONTIER = ("gpt62sol", "claudeopus55", "gemini4neon")
 C_SEED = 20261128     # e1c/ca/step1_vs_board.py
 C_DRAWS = 10_000
 
@@ -90,6 +91,7 @@ class Ctx:
         self.judges = [n for n in JUDGE_NAMES if JUDGES[n].exists()]
         assert len(self.judges) == len(JUDGE_NAMES), self.judges
         self.answers = {n: load_answers(JUDGES[n])[0] for n in self.judges}
+        self.request = {n: load_answers(JUDGES[n], "C2")[0] for n in self.judges if n in FRONTIER}
         self.fold = {c: self.folds.outer_ids(self.boards[c]) for c in CORPORA}
         rs, repos = repo_reader(self.boards["swegym"], self.fold["swegym"])
         self.repo_score, self.repos = rs, repos
@@ -118,6 +120,12 @@ def run_d(ctx: Ctx, stored_m2: dict) -> tuple[dict, dict]:
         if corpus == "swegym":
             sources["R-repo"] = {(corpus, k, r.key_str): float(ctx.repo_score[i]) for i, r in enumerate(board.runs)
                                  for k in KS if r.n_steps > k}
+        # A frontier judge's request-only score, entered at every measured prefix the run reaches, so the same
+        # replay and calibration as its prefix scores apply.
+        for j, request in ctx.request.items():
+            sources[f"{j}|C2"] = {(corpus, k, r.key_str): request[(corpus, None, r.key_str)]
+                                  for r in board.runs for k in KS
+                                  if r.n_steps > k and (corpus, None, r.key_str) in request}
         res[corpus] = {}
         for name, score in sources.items():
             delivered, missing = [], 0

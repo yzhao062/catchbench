@@ -63,7 +63,8 @@ MARKERS = {
     "always": "must pass wherever the suite runs",
     "needs-torch": "needs the graph-AD stack; may skip where torch is absent",
     "needs-paper": "needs CATCHBENCH_PAPER_DIR; may skip where the paper repository is absent",
-    "needs-views": "needs the views extra and pinned corpora/tokenizers; may skip where absent",
+    "needs-views": "needs the views or fit extra and pinned corpora/tokenizers; may skip where absent",
+    "needs-fetch": "needs the published benchmarks that paper.published.fetch places; may skip where absent",
 }
 # Outcomes that are never acceptable, whatever the marker says. An xfail is here because it does
 # not assert its contract: it records that the contract is known to be broken and moves on.

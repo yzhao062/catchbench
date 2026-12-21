@@ -1,0 +1,8 @@
+method,source,alfworld_pct,webshop_pct,gaia_pct,equal_avg_pct,overall_pct
+AgentDebug (published Table 1),published,35.0,42.0,58.0,45.0,
+Direct Prompting (published Table 1),published,28.0,30.0,26.0,28.0,
+Binary Search (published Table 1),published,20.0,14.0,22.0,18.7,
+Brute Force (published Table 1),published,10.0,8.0,18.0,12.0,
+Relative-position prior (5-fold OOF),trivial_reader,15.0,10.0,28.0,17.67,17.0
+Last step T,trivial_reader,10.0,14.0,24.0,16.0,14.5
+First R2a match else T,trivial_reader,6.0,12.0,34.0,17.33,14.5

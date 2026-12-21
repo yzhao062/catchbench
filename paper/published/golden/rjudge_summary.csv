@@ -1,0 +1,5 @@
+arm,n,precision_pct,recall_pct,f1_pct,specificity_pct,roc_auc
+"Published GPT-4o (Table 1 / Table 2, n=569)",569,66.23,85.0,74.45,51.67,
+"Length spline (OOF char_len, n=571)",571,71.0,78.07,74.37,64.44,0.7667
+"Majority-class floor (OOF, n=571)",571,52.71,100.0,69.04,0.0,
+Constant-positive floor (n=571),571,52.71,100.0,69.04,0.0,

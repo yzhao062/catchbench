@@ -1,0 +1,5 @@
+reader,n,pos,pred_pos,precision_pct,recall_pct,f1_pct,accuracy_pct
+GPT-4o Mini (Neither) [published],1106,295,359,60.7,73.9,66.7,80.3
+"Length spline (input chars, dev->test)",1106,295,486,49.4,81.4,61.5,72.8
+Constant-positive floor,1106,295,1106,26.7,100.0,42.1,26.7
+Majority-class floor,1106,295,0,0,0.0,0,73.3

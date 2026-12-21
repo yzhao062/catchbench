@@ -1,0 +1,8 @@
+{
+ "stripped_sha256": {
+  "pools/r5_fit_counts.json": "a022e95a4a7c5560231041551950058fc4a78d955c38da27a9f4ac445bc92690",
+  "pools/swegym_r5_draw.json": "3af411cc74b7007f7fc804868b90580f574667047f94e76bab27d46bee0b7174",
+  "pools/swegym_r5_inner_folds.json": "f81ae6bbc40e334313cfe416dd992addc7c750e46fe8e270437328309d852d24",
+  "texts/r5_texts_index.jsonl": "9f69e2fabdd45ba062348ba4528f7936f26734515ed77e46bf0cb097f4735881"
+ }
+}

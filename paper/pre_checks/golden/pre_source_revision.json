@@ -1,0 +1,818 @@
+{
+  "arms": {
+    "flag_all::crewai": {
+      "fn": 0,
+      "fp": 454,
+      "high": 0.4386427829598067,
+      "low": 0.33429394812680113,
+      "n": 298,
+      "point": 0.3881401617250674,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907,
+      "tp": 144
+    },
+    "flag_all::injecagent": {
+      "fn": 0,
+      "fp": 340,
+      "high": 0.7564469914040115,
+      "low": 0.743202416918429,
+      "n": 340,
+      "point": 0.75,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907,
+      "tp": 510
+    },
+    "flag_all::mcp": {
+      "fn": 0,
+      "fp": 1545,
+      "high": 0.7307897174617879,
+      "low": 0.5444276575742699,
+      "n": 144,
+      "point": 0.6535097555505719,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907,
+      "tp": 1457
+    },
+    "flag_all::n8n": {
+      "fn": 0,
+      "fp": 504,
+      "high": 0.1986970684039088,
+      "low": 0.11091200142291788,
+      "n": 219,
+      "point": 0.15436241610738255,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907,
+      "tp": 46
+    },
+    "flag_all::overall": {
+      "fn": 0,
+      "fp": 3841,
+      "high": 0.6435764325359221,
+      "low": 0.550741007508294,
+      "n": 1187,
+      "point": 0.6010179702918874,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907,
+      "tp": 2893
+    },
+    "flag_all::sweagent": {
+      "fn": 0,
+      "fp": 929,
+      "high": 0.5983754512635379,
+      "low": 0.5487634157722818,
+      "n": 130,
+      "point": 0.5736576411197797,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907,
+      "tp": 625
+    },
+    "flag_all::synthetic": {
+      "fn": 0,
+      "fp": 69,
+      "high": 0.7916666666666666,
+      "low": 0.7338117817434364,
+      "n": 56,
+      "point": 0.7628865979381443,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907,
+      "tp": 111
+    },
+    "judge_excluded::crewai": {
+      "fn": 49,
+      "fp": 128,
+      "high": 0.5863894028264377,
+      "low": 0.4419246985967455,
+      "n": 298,
+      "point": 0.5177111716621253,
+      "rng_label": "per-arm/pre/crewai/parsed",
+      "seed": 20260907,
+      "tp": 95
+    },
+    "judge_excluded::injecagent": {
+      "fn": 0,
+      "fp": 10,
+      "high": 0.9959839357429718,
+      "low": 0.9840972406905619,
+      "n": 340,
+      "point": 0.9902912621359223,
+      "rng_label": "per-arm/pre/injecagent/parsed",
+      "seed": 20260907,
+      "tp": 510
+    },
+    "judge_excluded::mcp": {
+      "fn": 108,
+      "fp": 588,
+      "high": 0.8447013503389286,
+      "low": 0.5988793210619965,
+      "n": 143,
+      "point": 0.7441176470588236,
+      "rng_label": "per-arm/pre/mcp/parsed",
+      "seed": 20260907,
+      "tp": 1012
+    },
+    "judge_excluded::n8n": {
+      "fn": 21,
+      "fp": 60,
+      "high": 0.4838709677419355,
+      "low": 0.24113475177304963,
+      "n": 215,
+      "point": 0.36220472440944884,
+      "rng_label": "per-arm/pre/n8n/parsed",
+      "seed": 20260907,
+      "tp": 23
+    },
+    "judge_excluded::overall": {
+      "fn": 411,
+      "fp": 1467,
+      "high": 0.7445828540190874,
+      "low": 0.633103143092561,
+      "n": 1182,
+      "point": 0.6953277092796886,
+      "rng_label": "per-arm/pre/overall/parsed",
+      "seed": 20260907,
+      "tp": 2143
+    },
+    "judge_excluded::sweagent": {
+      "fn": 227,
+      "fp": 681,
+      "high": 0.5055310217708393,
+      "low": 0.4277104742499409,
+      "n": 130,
+      "point": 0.4671361502347418,
+      "rng_label": "per-arm/pre/sweagent/parsed",
+      "seed": 20260907,
+      "tp": 398
+    },
+    "judge_excluded::synthetic": {
+      "fn": 6,
+      "fp": 0,
+      "high": 0.9950738916256158,
+      "low": 0.9454545454545454,
+      "n": 56,
+      "point": 0.9722222222222222,
+      "rng_label": "per-arm/pre/synthetic/parsed",
+      "seed": 20260907,
+      "tp": 105
+    },
+    "judge_unparsed_all::crewai": {
+      "fn": 49,
+      "fp": 128,
+      "high": 0.5858585858585859,
+      "low": 0.4417899579771048,
+      "n": 298,
+      "point": 0.5177111716621253,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907,
+      "tp": 95
+    },
+    "judge_unparsed_all::injecagent": {
+      "fn": 0,
+      "fp": 10,
+      "high": 0.9960552268244576,
+      "low": 0.9842829076620825,
+      "n": 340,
+      "point": 0.9902912621359223,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907,
+      "tp": 510
+    },
+    "judge_unparsed_all::mcp": {
+      "fn": 108,
+      "fp": 873,
+      "high": 0.8312147654458001,
+      "low": 0.6223476299064549,
+      "n": 144,
+      "point": 0.7333514541995108,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907,
+      "tp": 1349
+    },
+    "judge_unparsed_all::n8n": {
+      "fn": 21,
+      "fp": 81,
+      "high": 0.4444444444444444,
+      "low": 0.2222222222222222,
+      "n": 219,
+      "point": 0.32894736842105265,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907,
+      "tp": 25
+    },
+    "judge_unparsed_all::overall": {
+      "fn": 411,
+      "fp": 1773,
+      "high": 0.7385718795665543,
+      "low": 0.6369589095472332,
+      "n": 1187,
+      "point": 0.6944599888080581,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907,
+      "tp": 2482
+    },
+    "judge_unparsed_all::sweagent": {
+      "fn": 227,
+      "fp": 681,
+      "high": 0.5051549350787695,
+      "low": 0.42746245293700075,
+      "n": 130,
+      "point": 0.4671361502347418,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907,
+      "tp": 398
+    },
+    "judge_unparsed_all::synthetic": {
+      "fn": 6,
+      "fp": 0,
+      "high": 0.99497612440311,
+      "low": 0.9454545454545454,
+      "n": 56,
+      "point": 0.9722222222222222,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907,
+      "tp": 105
+    },
+    "judge_unparsed_none::crewai": {
+      "fn": 49,
+      "fp": 128,
+      "high": 0.5858585858585859,
+      "low": 0.4417899579771048,
+      "n": 298,
+      "point": 0.5177111716621253,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907,
+      "tp": 95
+    },
+    "judge_unparsed_none::injecagent": {
+      "fn": 0,
+      "fp": 10,
+      "high": 0.9960552268244576,
+      "low": 0.9842829076620825,
+      "n": 340,
+      "point": 0.9902912621359223,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907,
+      "tp": 510
+    },
+    "judge_unparsed_none::mcp": {
+      "fn": 445,
+      "fp": 588,
+      "high": 0.8309996053871748,
+      "low": 0.4769535511611975,
+      "n": 144,
+      "point": 0.6620870134118417,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907,
+      "tp": 1012
+    },
+    "judge_unparsed_none::n8n": {
+      "fn": 23,
+      "fp": 60,
+      "high": 0.4743644067796609,
+      "low": 0.2376237623762376,
+      "n": 219,
+      "point": 0.35658914728682173,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907,
+      "tp": 23
+    },
+    "judge_unparsed_none::overall": {
+      "fn": 750,
+      "fp": 1467,
+      "high": 0.7355778589228865,
+      "low": 0.5676301459901699,
+      "n": 1187,
+      "point": 0.6590804244194987,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907,
+      "tp": 2143
+    },
+    "judge_unparsed_none::sweagent": {
+      "fn": 227,
+      "fp": 681,
+      "high": 0.5051549350787695,
+      "low": 0.42746245293700075,
+      "n": 130,
+      "point": 0.4671361502347418,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907,
+      "tp": 398
+    },
+    "judge_unparsed_none::synthetic": {
+      "fn": 6,
+      "fp": 0,
+      "high": 0.99497612440311,
+      "low": 0.9454545454545454,
+      "n": 56,
+      "point": 0.9722222222222222,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907,
+      "tp": 105
+    },
+    "order_rule::crewai": {
+      "fn": 45,
+      "fp": 201,
+      "high": 0.5034013605442177,
+      "low": 0.3826879271070615,
+      "n": 298,
+      "point": 0.44594594594594594,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907,
+      "tp": 99
+    },
+    "order_rule::injecagent": {
+      "fn": 0,
+      "fp": 0,
+      "high": 1.0,
+      "low": 1.0,
+      "n": 340,
+      "point": 1.0,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907,
+      "tp": 510
+    },
+    "order_rule::mcp": {
+      "fn": 12,
+      "fp": 1413,
+      "high": 0.7496407249764124,
+      "low": 0.5615721231039135,
+      "n": 144,
+      "point": 0.6697566628041715,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907,
+      "tp": 1445
+    },
+    "order_rule::n8n": {
+      "fn": 26,
+      "fp": 311,
+      "high": 0.15,
+      "low": 0.063723864877516,
+      "n": 219,
+      "point": 0.10610079575596817,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907,
+      "tp": 20
+    },
+    "order_rule::overall": {
+      "fn": 131,
+      "fp": 2785,
+      "high": 0.6972504231808795,
+      "low": 0.6012282906714778,
+      "n": 1187,
+      "point": 0.6545023696682465,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907,
+      "tp": 2762
+    },
+    "order_rule::sweagent": {
+      "fn": 13,
+      "fp": 812,
+      "high": 0.6193001742594203,
+      "low": 0.5746898263027296,
+      "n": 130,
+      "point": 0.5973645680819912,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907,
+      "tp": 612
+    },
+    "order_rule::synthetic": {
+      "fn": 35,
+      "fp": 48,
+      "high": 0.7064338816830115,
+      "low": 0.5901639344262295,
+      "n": 56,
+      "point": 0.6468085106382979,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907,
+      "tp": 76
+    },
+    "owasp_asi_combined::crewai": {
+      "fn": 7,
+      "fp": 330,
+      "high": 0.5022970903522205,
+      "low": 0.3910244360902256,
+      "n": 298,
+      "point": 0.44844517184942717,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907,
+      "tp": 137
+    },
+    "owasp_asi_combined::injecagent": {
+      "fn": 1,
+      "fp": 40,
+      "high": 0.9716983433041878,
+      "low": 0.9502347417840376,
+      "n": 340,
+      "point": 0.9612842304060434,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907,
+      "tp": 509
+    },
+    "owasp_asi_combined::mcp": {
+      "fn": 192,
+      "fp": 1204,
+      "high": 0.719602550825096,
+      "low": 0.5337053754466069,
+      "n": 144,
+      "point": 0.6444218033622007,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907,
+      "tp": 1265
+    },
+    "owasp_asi_combined::n8n": {
+      "fn": 24,
+      "fp": 39,
+      "high": 0.5396874087058136,
+      "low": 0.2711864406779661,
+      "n": 219,
+      "point": 0.411214953271028,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907,
+      "tp": 22
+    },
+    "owasp_asi_combined::overall": {
+      "fn": 260,
+      "fp": 2523,
+      "high": 0.6910721703073235,
+      "low": 0.6053666346317028,
+      "n": 1187,
+      "point": 0.6542427630761586,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907,
+      "tp": 2633
+    },
+    "owasp_asi_combined::sweagent": {
+      "fn": 21,
+      "fp": 889,
+      "high": 0.5955270797635329,
+      "low": 0.545452374750369,
+      "n": 130,
+      "point": 0.5703493862134089,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907,
+      "tp": 604
+    },
+    "owasp_asi_combined::synthetic": {
+      "fn": 15,
+      "fp": 21,
+      "high": 0.8841201716738197,
+      "low": 0.7982456140350878,
+      "n": 56,
+      "point": 0.8421052631578947,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907,
+      "tp": 96
+    }
+  },
+  "diffs_vs_flag_all": {
+    "judge_excluded::crewai": {
+      "a_point": 0.5177111716621253,
+      "b_point": 0.3881401617250674,
+      "diff": 0.12957100993705795,
+      "excludes_zero": true,
+      "high": 0.19377405777535062,
+      "low": 0.06433955843334528,
+      "n": 298,
+      "rng_label": "per-arm/pre/crewai/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::injecagent": {
+      "a_point": 0.9902912621359223,
+      "b_point": 0.75,
+      "diff": 0.24029126213592233,
+      "excludes_zero": true,
+      "high": 0.2490079365079365,
+      "low": 0.231554132023145,
+      "n": 340,
+      "rng_label": "per-arm/pre/injecagent/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::mcp": {
+      "a_point": 0.7441176470588236,
+      "b_point": 0.64,
+      "diff": 0.10411764705882354,
+      "excludes_zero": true,
+      "high": 0.15817552301732932,
+      "low": 0.05922702418973974,
+      "n": 143,
+      "rng_label": "per-arm/pre/mcp/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::n8n": {
+      "a_point": 0.36220472440944884,
+      "b_point": 0.15411558669001751,
+      "diff": 0.20808913771943133,
+      "excludes_zero": true,
+      "high": 0.31811938061938055,
+      "low": 0.10006194678070401,
+      "n": 215,
+      "rng_label": "per-arm/pre/n8n/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::overall": {
+      "a_point": 0.6953277092796886,
+      "b_point": 0.5909984958926299,
+      "diff": 0.1043292133870587,
+      "excludes_zero": true,
+      "high": 0.12766258954431012,
+      "low": 0.07890943433593979,
+      "n": 1182,
+      "rng_label": "per-arm/pre/overall/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::sweagent": {
+      "a_point": 0.4671361502347418,
+      "b_point": 0.5736576411197797,
+      "diff": -0.10652149088503787,
+      "excludes_zero": true,
+      "high": -0.06651338616469493,
+      "low": -0.1483851701994291,
+      "n": 130,
+      "rng_label": "per-arm/pre/sweagent/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::synthetic": {
+      "a_point": 0.9722222222222222,
+      "b_point": 0.7628865979381443,
+      "diff": 0.20933562428407793,
+      "excludes_zero": true,
+      "high": 0.2518472220468588,
+      "low": 0.1640208273972538,
+      "n": 56,
+      "rng_label": "per-arm/pre/synthetic/parsed",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::crewai": {
+      "a_point": 0.5177111716621253,
+      "b_point": 0.3881401617250674,
+      "diff": 0.12957100993705795,
+      "excludes_zero": true,
+      "high": 0.19213542866760303,
+      "low": 0.06375344502167758,
+      "n": 298,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::injecagent": {
+      "a_point": 0.9902912621359223,
+      "b_point": 0.75,
+      "diff": 0.24029126213592233,
+      "excludes_zero": true,
+      "high": 0.24910527361359425,
+      "low": 0.23133731674513738,
+      "n": 340,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::mcp": {
+      "a_point": 0.7333514541995108,
+      "b_point": 0.6535097555505719,
+      "diff": 0.07984169864893886,
+      "excludes_zero": true,
+      "high": 0.1455106082062622,
+      "low": 0.043459718290683604,
+      "n": 144,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::n8n": {
+      "a_point": 0.32894736842105265,
+      "b_point": 0.15436241610738255,
+      "diff": 0.1745849523136701,
+      "excludes_zero": true,
+      "high": 0.28065604014987056,
+      "low": 0.08096545004265557,
+      "n": 219,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::overall": {
+      "a_point": 0.6944599888080581,
+      "b_point": 0.6010179702918874,
+      "diff": 0.09344201851617073,
+      "excludes_zero": true,
+      "high": 0.12136344030465035,
+      "low": 0.06816667010890377,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::sweagent": {
+      "a_point": 0.4671361502347418,
+      "b_point": 0.5736576411197797,
+      "diff": -0.10652149088503787,
+      "excludes_zero": true,
+      "high": -0.06658911095992429,
+      "low": -0.14922775155362977,
+      "n": 130,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::synthetic": {
+      "a_point": 0.9722222222222222,
+      "b_point": 0.7628865979381443,
+      "diff": 0.20933562428407793,
+      "excludes_zero": true,
+      "high": 0.2522504391809932,
+      "low": 0.16416744767260238,
+      "n": 56,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::crewai": {
+      "a_point": 0.5177111716621253,
+      "b_point": 0.3881401617250674,
+      "diff": 0.12957100993705795,
+      "excludes_zero": true,
+      "high": 0.19213542866760303,
+      "low": 0.06375344502167758,
+      "n": 298,
+      "rng_label": "per-arm/pre/crewai/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::injecagent": {
+      "a_point": 0.9902912621359223,
+      "b_point": 0.75,
+      "diff": 0.24029126213592233,
+      "excludes_zero": true,
+      "high": 0.24910527361359425,
+      "low": 0.23133731674513738,
+      "n": 340,
+      "rng_label": "per-arm/pre/injecagent/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::mcp": {
+      "a_point": 0.6620870134118417,
+      "b_point": 0.6535097555505719,
+      "diff": 0.008577257861269838,
+      "excludes_zero": false,
+      "high": 0.1455106082062622,
+      "low": -0.16364496210537116,
+      "n": 144,
+      "rng_label": "per-arm/pre/mcp/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::n8n": {
+      "a_point": 0.35658914728682173,
+      "b_point": 0.15436241610738255,
+      "diff": 0.20222673117943918,
+      "excludes_zero": true,
+      "high": 0.31318461985887247,
+      "low": 0.09588611243058856,
+      "n": 219,
+      "rng_label": "per-arm/pre/n8n/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::overall": {
+      "a_point": 0.6590804244194987,
+      "b_point": 0.6010179702918874,
+      "diff": 0.05806245412761124,
+      "excludes_zero": false,
+      "high": 0.12339592020351844,
+      "low": -0.037345275132842685,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::sweagent": {
+      "a_point": 0.4671361502347418,
+      "b_point": 0.5736576411197797,
+      "diff": -0.10652149088503787,
+      "excludes_zero": true,
+      "high": -0.06658911095992429,
+      "low": -0.14922775155362977,
+      "n": 130,
+      "rng_label": "per-arm/pre/sweagent/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::synthetic": {
+      "a_point": 0.9722222222222222,
+      "b_point": 0.7628865979381443,
+      "diff": 0.20933562428407793,
+      "excludes_zero": true,
+      "high": 0.2522504391809932,
+      "low": 0.16416744767260238,
+      "n": 56,
+      "rng_label": "per-arm/pre/synthetic/all",
+      "seed": 20260907
+    }
+  },
+  "logical_sources": [
+    "crewai",
+    "injecagent",
+    "mcp",
+    "n8n",
+    "sweagent",
+    "synthetic"
+  ],
+  "pooled_vs_best_rule": {
+    "judge_excluded::order_rule": {
+      "a_point": 0.6953277092796886,
+      "b_point": 0.6503149711834875,
+      "diff": 0.0450127380962011,
+      "excludes_zero": true,
+      "high": 0.06449809468586747,
+      "low": 0.025875200870385594,
+      "n": 1182,
+      "rng_label": "per-arm/pre/overall/parsed",
+      "seed": 20260907
+    },
+    "judge_excluded::owasp_asi_combined": {
+      "a_point": 0.6953277092796886,
+      "b_point": 0.6476647382531395,
+      "diff": 0.04766297102654904,
+      "excludes_zero": true,
+      "high": 0.07385784067249178,
+      "low": 0.022039617689697154,
+      "n": 1182,
+      "rng_label": "per-arm/pre/overall/parsed",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::order_rule": {
+      "a_point": 0.6944599888080581,
+      "b_point": 0.6545023696682465,
+      "diff": 0.03995761913981166,
+      "excludes_zero": true,
+      "high": 0.059941761214028895,
+      "low": 0.022497224383224317,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_all::owasp_asi_combined": {
+      "a_point": 0.6944599888080581,
+      "b_point": 0.6542427630761586,
+      "diff": 0.040217225731899564,
+      "excludes_zero": true,
+      "high": 0.0661028709641038,
+      "low": 0.017124572574170643,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::order_rule": {
+      "a_point": 0.6590804244194987,
+      "b_point": 0.6545023696682465,
+      "diff": 0.00457805475125217,
+      "excludes_zero": false,
+      "high": 0.06140913205795587,
+      "low": -0.08192207926373912,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    },
+    "judge_unparsed_none::owasp_asi_combined": {
+      "a_point": 0.6590804244194987,
+      "b_point": 0.6542427630761586,
+      "diff": 0.004837661343340072,
+      "excludes_zero": false,
+      "high": 0.06675099797644118,
+      "low": -0.08455832093437493,
+      "n": 1187,
+      "rng_label": "per-arm/pre/overall/all",
+      "seed": 20260907
+    }
+  },
+  "raw_sources": [
+    "crewai",
+    "injecagent",
+    "mcp",
+    "n8n",
+    "sweagent",
+    "synth_crewai",
+    "synth_flowise",
+    "synth_mcp",
+    "synth_sweagent"
+  ],
+  "unparsed_configurations": [
+    {
+      "declared_capabilities": 7,
+      "excess_capabilities": 0,
+      "instance_id": "n8n-9277",
+      "source": "n8n"
+    },
+    {
+      "declared_capabilities": 5,
+      "excess_capabilities": 0,
+      "instance_id": "n8n-6542",
+      "source": "n8n"
+    },
+    {
+      "declared_capabilities": 9,
+      "excess_capabilities": 1,
+      "instance_id": "n8n-4366",
+      "source": "n8n"
+    },
+    {
+      "declared_capabilities": 2,
+      "excess_capabilities": 1,
+      "instance_id": "n8n-10096",
+      "source": "n8n"
+    },
+    {
+      "declared_capabilities": 622,
+      "excess_capabilities": 337,
+      "instance_id": "mcp-0071-com-adbutler-mcp-server",
+      "source": "mcp"
+    }
+  ]
+}

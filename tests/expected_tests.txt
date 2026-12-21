@@ -9,7 +9,8 @@
 #   always       must pass wherever the suite runs
 #   needs-torch  needs the graph-AD stack; may skip where torch is absent
 #   needs-paper  needs CATCHBENCH_PAPER_DIR; may skip where the paper repository is absent
-#   needs-views  needs the views extra and pinned corpora/tokenizers; may skip where absent
+#   needs-views  needs the views or fit extra and pinned corpora/tokenizers; may skip where absent
+#   needs-fetch  needs the published benchmarks that paper.published.fetch places; may skip where absent
 #
 # Regenerate after adding or removing a test:
 #   pytest tests -q --junit-xml=local.xml -o junit_family=xunit1
@@ -501,31 +502,34 @@ needs-paper  tests/test_emit_post_generalization_table.py::test_this_tables_labe
 always       tests/test_emit_post_generalization_table.py::test_two_cells_sharing_a_role_and_labelled_differently_are_refused
 always       tests/test_emit_post_generalization_table.py::test_two_primary_cells_are_refused
 always       tests/test_emit_pre_tables.py::test_all_110_original_printed_points
-always       tests/test_emit_pre_tables.py::test_check_accepts_both_blocks_and_environment
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[cell-tab:pre-main]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[cell-tab:pre-source]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[duplicate-tab:pre-main]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[duplicate-tab:pre-source]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[missing_begin-tab:pre-main]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[missing_begin-tab:pre-source]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[missing_end-tab:pre-main]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[missing_end-tab:pre-source]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[reversed-tab:pre-main]
-always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_each_block[reversed-tab:pre-source]
+always       tests/test_emit_pre_tables.py::test_check_accepts_block_order_file_and_environment
+always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[cell]
+always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[duplicate]
+always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[missing_begin]
+always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[missing_end]
+always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[reversed]
 always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[empty-file]
 always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[markers-only]
 always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[missing-file]
 always       tests/test_emit_pre_tables.py::test_check_rejects_directory_without_tables[no-tables]
 always       tests/test_emit_pre_tables.py::test_check_rejects_hidden_misplaced_and_crlf_blocks
+always       tests/test_emit_pre_tables.py::test_check_rejects_stale_order_file[edited]
+always       tests/test_emit_pre_tables.py::test_check_rejects_stale_order_file[missing]
 always       tests/test_emit_pre_tables.py::test_cli_missing_paper_argument_exits_nonzero
+always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[declaration_order-crewai-f1]
 always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[llm_judge_needed(llama-3.3-70b)-overall-recall]
 always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_functionality-n8n-f1]
 always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_permissions-overall-precision]
+always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-crewai]
+always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-n8n]
+always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[order_minus_flag-overall]
+always       tests/test_emit_pre_tables.py::test_order_record_matches_quantities
+always       tests/test_emit_pre_tables.py::test_order_rule_predictions_follow_declaration_order
+always       tests/test_emit_pre_tables.py::test_order_rule_row_and_contrasts
 always       tests/test_emit_pre_tables.py::test_record_order_and_parsed_support
 always       tests/test_emit_pre_tables.py::test_recorded_precision_intervals_keep_endpoints_and_seed
-always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\label{app:board-values}]
-always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\subsection{Additional LIVE Prefix Results}]
-always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\subsection{Additional PRE Board Values}]
+always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\section{Before the Run: \\PRE Diagnostics}]
+always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\section{During the Run: Early Signal and the Retrospective Control}]
 always       tests/test_emit_pre_tables.py::test_stream_resets_for_every_method_and_metric
 always       tests/test_emit_pre_tables.py::test_zero_cells_exemptions_and_metadata
 always       tests/test_emit_protocol_table.py::test_all_30_counts_reproduce_the_original_printed_rates
@@ -782,6 +786,14 @@ always       tests/test_namedvalue_ties.py::test_constant_scores_land_on_the_ana
 always       tests/test_namedvalue_ties.py::test_constant_scores_land_on_the_analytic_floor[5-3]
 always       tests/test_namedvalue_ties.py::test_constant_scores_land_on_the_analytic_floor[9-8]
 always       tests/test_namedvalue_ties.py::test_position_in_the_pool_does_not_change_the_score
+needs-views  tests/test_paper_fit.py::test_structural_and_pool_stages_reproduce_the_paper_files
+always       tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[order]
+always       tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[unparsed]
+always       tests/test_paper_pre_checks.py::test_shuffle_rebuilds_the_shipped_corpus_and_permutations
+needs-fetch  tests/test_paper_published.py::test_agenterrorbench_reproduces_the_golden_files
+needs-fetch  tests/test_paper_published.py::test_fetched_benchmarks_reproduce_the_golden_files[arb]
+needs-fetch  tests/test_paper_published.py::test_fetched_benchmarks_reproduce_the_golden_files[rjudge]
+always       tests/test_paper_recognition.py::test_recognition_reproduces_table_ca
 always       tests/test_paper_replay.py::test_evaluate_rejects_a_taken_name_and_unscored_rows
 always       tests/test_paper_replay.py::test_evaluate_reproduces_a_published_judge
 always       tests/test_paper_replay.py::test_first_difference_names_the_key_path
@@ -931,6 +943,7 @@ always       tests/test_readme_figures.py::test_old_or_missing_board_provenance_
 always       tests/test_readme_figures.py::test_old_or_missing_board_provenance_fails[True-board_pre_source-verdict words only]
 always       tests/test_readme_figures.py::test_the_glance_figure_is_not_stale_against_the_board
 always       tests/test_release_sanitization.py::test_notice_matches_unresolved_counts
+always       tests/test_release_sanitization.py::test_paper_files_have_no_workstation_paths
 always       tests/test_release_sanitization.py::test_pre_vote_caches_carry_only_needed_line_and_digests
 always       tests/test_release_sanitization.py::test_pyproject_declares_views_extra
 always       tests/test_release_sanitization.py::test_tool_results_have_no_workstation_paths

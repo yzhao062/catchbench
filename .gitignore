@@ -54,3 +54,10 @@ graph_ad.xml
 local.xml
 canary.xml
 board-produced.txt
+
+# The inputs python -m paper.published.fetch places, and the default output directories of the paper/ checks.
+paper/published/upstream/
+paper/published/results/
+paper/pre_checks/results/
+paper/recognition/results/
+/fit_out/

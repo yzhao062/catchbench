@@ -50,6 +50,8 @@ def test_pre_vote_caches_carry_only_needed_line_and_digests():
         ROOT / "data" / "pre" / "gpt_judge_votes" / "crewai.json",
         ROOT / "data" / "pre" / "gpt_judge_votes" / "mcp.json",
         ROOT / "data" / "pre" / "gpt_judge_votes" / "n8n.json",
+        ROOT / "paper" / "pre_checks" / "replies" / "llama-3.3-70b.shuffled.json",
+        ROOT / "paper" / "pre_checks" / "replies" / "llama-3.3-70b.original-order-rerun.json",
     ]
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -65,6 +67,16 @@ def test_tool_results_have_no_workstation_paths():
     assert paths
     for path in paths:
         assert not _PRIVATE_PATH_RE.search(path.read_text(encoding="utf-8")), path.name
+
+
+def test_paper_files_have_no_workstation_paths():
+    skip = {"upstream", "results", "__pycache__"}
+    paths = [p for p in (ROOT / "paper").rglob("*")
+             if p.is_file() and p.suffix in {".py", ".md", ".json", ".jsonl", ".csv", ".tex", ".txt"}
+             and not skip & set(p.relative_to(ROOT).parts)]
+    assert len(paths) > 20
+    for path in paths:
+        assert not _PRIVATE_PATH_RE.search(path.read_text(encoding="utf-8")), path.relative_to(ROOT)
 
 
 def test_notice_matches_unresolved_counts():

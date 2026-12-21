@@ -50,6 +50,12 @@ judge = ["boto3", "openai"]
 # Rendering paper/views/ requests from pinned upstream sources without GRADE (see paper/views/README.md).
 # The standalone replay (python -m paper.replay) needs only numpy.
 views = ["pyarrow", "huggingface_hub", "transformers", "tokenizers", "tiktoken", "jinja2"]
+# The trivial readers on R-Judge, AgentRewardBench, and AgentErrorBench (paper/published/README.md); the scripts
+# also need the pinned upstream inputs that python -m paper.published.fetch places.
+published = ["pandas", "pyarrow", "huggingface_hub", "tiktoken", "tqdm"]
+# Refitting the paper's trained and structural readers (paper/fit/README.md): the views stack and torch (imported
+# first by the structural stage), plus a GRADE checkout reached through GRADE_DIR as for run.py.
+fit = ["pyarrow", "huggingface_hub", "transformers", "tokenizers", "tiktoken", "jinja2", "torch"]
 # Regenerating the README figures under figure-src/. Deliberately not in `full` or `dev`: the gate
 # that keeps a committed figure honest, tools/check_readme_figures.py, parses the PNG's own text
 # chunks by hand and imports nothing beyond the standard library, so the whole test suite runs

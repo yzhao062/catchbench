@@ -38,7 +38,8 @@ included) must equal `board_digest`; `load_boards()` raises otherwise.
   `3839a57ac165d58a807fce0a3ff38346732ee936`): `agent_graph_openhands.{_WRITE_EDITOR_CMDS, _parse_tool_call, to_steps}`
   (the SWE-Gym step function), `agent_graph_swegym._traj_col`, and `agent_graph_tau_bench.{_WRITE_PREFIXES,
   _NON_DB_TOOLS, _is_write, _is_db_read, to_steps, load_runs}` with `_ensure_files` reduced to the pinned download.
-- From the experiments' `cbi` package (the paper's experiment code, not released):
+- From the experiments' `cbi` package (the paper's experiment code; `paper/fit` gives the reader fits its interface
+  on top of these modules):
   `cut.py`, `render.py`, `models.py`, `toks.py` (each header lists the few changes) and, in `build.py`, the request loop of
   `scripts/build_manifest.py` and `cbi/manifest.py`'s `canonical_json` / `request_sha256`. The board classes in
   `boards.py` follow `cbi/boards.py` (`Run`, `Board.digest`, the strict-active counts).
