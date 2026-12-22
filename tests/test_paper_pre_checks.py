@@ -16,6 +16,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+from _withheld_records import SKIP_REASON, withheld_rows_present  # noqa: E402
 PRE = ROOT / "paper" / "pre_checks"
 
 OUTPUTS = {
@@ -39,6 +41,9 @@ def test_shuffle_rebuilds_the_shipped_corpus_and_permutations(tmp_path):
 
 @pytest.mark.parametrize("module", sorted(OUTPUTS))
 def test_pre_checks_reproduce_their_golden_tables(module, tmp_path):
+    # Both tables score every PRE source, including the 622 records the release withholds.
+    if not withheld_rows_present():
+        pytest.skip(SKIP_REASON)
     env = {**os.environ, "CATCHBENCH_PRE_CHECKS_OUT": str(tmp_path),
            "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "src"), os.environ.get("PYTHONPATH", "")])}
     done = subprocess.run([sys.executable, "-m", f"paper.pre_checks.{module}"], cwd=ROOT, env=env,

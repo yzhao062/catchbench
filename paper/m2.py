@@ -20,7 +20,9 @@ alerted, the fraction of all failed runs alerted, and the assistant decisions re
 alert (n_steps - k, counting the pending one).
 
 Vendored from experiments/catchbench-impact/r3/m2.py for the standalone replay: ``replay``, ``summarize``, and
-the loop of ``build`` are the original's; only the imports, the file paths, and the data layer differ.
+the loop of ``build`` are the original's; only the imports, the file paths, and the data layer differ. ``replay``
+also takes two keyword arguments the original lacks, ``ks`` and ``candidates``; their defaults give the original
+rule, and ``paper/alert_reference.py`` uses them for the finished-trace and passed-only references.
 """
 import bisect
 import collections
@@ -40,8 +42,16 @@ def tail_p(n_ge, n):
     return (1 + n_ge) / (1 + n)
 
 
-def replay(board, fold, delivered, n_folds, budget=BUDGET):
-    """delivered[i] = [(k, score), ...] ascending in k. Returns per-run alert k (or None) and fold cutoffs."""
+def replay(board, fold, delivered, n_folds, budget=BUDGET, ks=KS, candidates="all"):
+    """delivered[i] = [(k, score), ...] ascending in k. Returns per-run alert k (or None) and fold cutoffs.
+
+    ``ks`` are the looks a score can come from (the grid by default; ``("post",)`` for one look at the finished
+    trace). ``candidates="all"`` (the original) tries the lifetime score of every calibration run as the cutoff;
+    ``"passed"`` tries only those of the successful calibration runs. Either way the cutoff keeps at most
+    ``budget`` of the successful calibration runs at or below it.
+    """
+    if candidates not in ("all", "passed"):
+        raise ValueError(f"candidates must be 'all' or 'passed', not {candidates!r}")
     y = [r.label for r in board.runs]
     group = board.group_strs()
     n = len(board.runs)
@@ -50,7 +60,7 @@ def replay(board, fold, delivered, n_folds, budget=BUDGET):
     for f in range(n_folds):
         calib = [i for i in range(n) if fold[i] != f]
         held = [i for i in range(n) if fold[i] == f]
-        pool = {k: sorted(s for i in calib if y[i] == 0 for kk, s in delivered[i] if kk == k) for k in KS}
+        pool = {k: sorted(s for i in calib if y[i] == 0 for kk, s in delivered[i] if kk == k) for k in ks}
         # successful calibration scores per (group, k), for the leave-out on the calibration side
         by_group = collections.defaultdict(list)
         for i in calib:
@@ -70,7 +80,7 @@ def replay(board, fold, delivered, n_folds, budget=BUDGET):
             lifetime[i] = best
         n_succ = sum(1 for i in calib if y[i] == 0)
         cut = None
-        for c in sorted(set(lifetime.values())):
+        for c in sorted(set(v for i, v in lifetime.items() if candidates == "all" or y[i] == 0)):
             n_alert_succ = sum(1 for i, v in lifetime.items() if v <= c and y[i] == 0)
             if n_alert_succ <= budget * n_succ:
                 cut = c

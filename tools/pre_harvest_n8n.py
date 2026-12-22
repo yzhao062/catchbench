@@ -19,6 +19,8 @@ OUT_PATH = ROOT / "data" / "pre_staging" / "n8n.json"
 SEARCH_ENDPOINT = "https://api.n8n.io/api/templates/search"
 DETAIL_ENDPOINT = "https://api.n8n.io/api/templates/workflows/{template_id}"
 AI_AGENT_NODE = "@n8n/n8n-nodes-langchain.agent"
+# curl.exe is the Windows binary name; macOS and Linux ship plain curl.
+CURL = "curl.exe" if sys.platform == "win32" else "curl"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
@@ -160,7 +162,7 @@ class ParseError(ValueError):
 
 def fetch_json(url: str) -> dict[str, Any]:
     proc = subprocess.run(
-        ["curl.exe", "-sSL", "-A", BROWSER_UA, url],
+        [CURL, "-sSL", "-A", BROWSER_UA, url],
         check=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -391,7 +393,8 @@ def validate_row(row: dict[str, Any]) -> None:
         assert cap["permission_level"] in PERM_LEVELS, cap
 
 
-def harvest(template_ids: list[int], target_count: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def harvest(template_ids: list[int], target_count: int,
+            minimum: int = 150) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     seen: set[int] = set()
     stats = {"attempted": 0, "errors": 0, "empty_tool_rosters": 0, "duplicates": 0}
@@ -418,7 +421,7 @@ def harvest(template_ids: list[int], target_count: int) -> tuple[list[dict[str, 
         if len(rows) >= target_count:
             break
 
-    if len(rows) < 150:
+    if len(rows) < minimum:
         raise RuntimeError(f"only harvested {len(rows)} rows")
 
     stats["written"] = len(rows)
@@ -437,6 +440,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUT_PATH)
     parser.add_argument("--target-count", type=int, default=220)
+    parser.add_argument("--template-id", type=int, action="append", metavar="ID",
+                        help="harvest only this template; repeat for several (skips the row-count floor)")
     parser.add_argument("--discover-pages", type=int, help="Print discovered AI Agent template IDs and exit.")
     parser.add_argument("--discover-rows", type=int, default=100)
     add_retain_prose_argument(parser)
@@ -450,7 +455,10 @@ def main() -> int:
         print(json.dumps(ids))
         return 0
 
-    raw_rows, stats = harvest(TEMPLATE_IDS, args.target_count)
+    if args.template_id:
+        raw_rows, stats = harvest(args.template_id, len(args.template_id), minimum=1)
+    else:
+        raw_rows, stats = harvest(TEMPLATE_IDS, args.target_count)
     write_local_prose(raw_rows, args.retain_prose)
     rows = deidentify_rows(raw_rows)
     write_rows(rows, args.output)

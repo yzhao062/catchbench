@@ -1,12 +1,14 @@
 """The standalone replay of the paper's fixed-prefix results (``paper/``).
 
 ``python -m paper.replay --check`` regenerates r3_six_judges.json, m2_six_judges.json, m3_readers.json,
-extra_numbers_d.json, a1b_results.json, extra_numbers_a.json, and f1_results.json from the saved answers and
+extra_numbers_d.json, a1b_results.json, extra_numbers_a.json, f1_results.json, and alert_reference.json from the
+saved answers and
 score tables in ``paper/data/`` and compares them byte for byte with ``paper/golden/``. It takes about
 a minute, so the test is not marked slow.
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 GOLDEN_FILES = ("r3_six_judges.json", "m2_six_judges.json", "m3_readers.json", "extra_numbers_d.json",
-                "a1b_results.json", "extra_numbers_a.json", "f1_results.json")
+                "a1b_results.json", "extra_numbers_a.json", "f1_results.json", "alert_reference.json")
 
 
 def test_replay_check_is_byte_identical():
@@ -103,11 +105,11 @@ def test_evaluate_reproduces_a_published_judge():
 
 
 def test_readme_first_alert_lines_match_the_replay():
-    """The README's Reproduce the Paper output block shows the frontier judges' golden first-alert counts."""
+    """docs/paper-replay.md's output block shows the frontier judges' golden first-alert counts."""
     sys.path.insert(0, str(ROOT))
     from paper import evaluate
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "docs" / "paper-replay.md").read_text(encoding="utf-8")
     m2 = json.loads((PAPER / "golden" / "m2_six_judges.json").read_text(encoding="utf-8"))
     res = {"first_alert": {c: {j: m2[c][j] for j in evaluate.REFERENCE} for c in ("swegym", "taubench")}}
     want = evaluate.report_first_alerts(res, list(evaluate.REFERENCE))
@@ -117,11 +119,11 @@ def test_readme_first_alert_lines_match_the_replay():
 
 
 def test_readme_auc_block_matches_the_evaluator():
-    """The README's frontier-judge ROC-AUC block is what ``python -m paper.evaluate`` prints with no file."""
+    """docs/paper-replay.md's frontier-judge ROC-AUC block is what ``python -m paper.evaluate`` prints with no file."""
     sys.path.insert(0, str(ROOT))
     from paper import evaluate
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "docs" / "paper-replay.md").read_text(encoding="utf-8")
     want = evaluate.report_auc(evaluate.reference(), list(evaluate.REFERENCE))
     assert want in readme
 
@@ -154,6 +156,22 @@ def test_refetch_subset_run_leaves_the_shipped_results_alone(tmp_path):
     assert "Subset run: no results file written" in done.stdout
     assert shipped.read_bytes() == before
     assert not any(p.name.startswith("catchbench_pre_refetch_") for p in tmp_path.iterdir())
+
+
+def test_refetch_on_another_data_dir_leaves_the_shipped_results_alone(tmp_path):
+    """A default run on a directory other than data/pre writes no results file unless --output names one."""
+    shipped = ROOT / "tools" / "refetch_verify_results.json"
+    before = shipped.read_bytes()
+    data_dir = tmp_path / "pre"
+    (data_dir / "llm_judge_method_votes").mkdir(parents=True)
+    shutil.copy(ROOT / "data" / "pre" / "synthetic.json", data_dir / "synthetic.json")
+    shutil.copy(ROOT / "data" / "pre" / "llm_judge_method_votes" / "llama-3.3-70b.json",
+                data_dir / "llm_judge_method_votes" / "llama-3.3-70b.json")
+    done = subprocess.run([sys.executable, str(ROOT / "tools" / "pre_refetch_verify.py"), "--data-dir", str(data_dir)],
+                          cwd=tmp_path, capture_output=True, text=True, timeout=600,
+                          env={**__import__("os").environ, "TMPDIR": str(tmp_path)})
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert shipped.read_bytes() == before
 
 
 def test_the_judge_exporter_refuses_a_truncated_answer(tmp_path):

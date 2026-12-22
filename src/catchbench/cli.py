@@ -3,7 +3,7 @@
     python run.py
 
 PRE, POST, and LIVE pillars run here. PRE: an over-privilege harness board flagging over-granted
-capabilities across six config corpora, with a per-source F1 breakdown. POST: a
+capabilities across the four config corpora the release ships, with a per-source F1 breakdown. POST: a
 localization board (Who&When, human labels), detection boards
 (SWE-Gym and tau-bench outcome labels), and a Gold board (faults injected into clean SWE-Gym runs,
 with injection-site labels: the benchmark's own data contribution). Gold v2 scores the named-value
@@ -47,8 +47,7 @@ def _pre_board() -> None:
     print(pre_source_breakdown(task, methods))
     print(
         "\nReading: flag_all is the floor a method must beat to earn its false alarms, and the "
-        "per-source columns are the result. The pooled row mixes four label processes, so read it "
-        "last."
+        "per-source columns are the result. The pooled row mixes label processes, so read it last."
         "\n\nNext: to score your own method on this board, see examples/add_a_method.py in the "
         "repository, which runs offline in under a second. For the POST, LIVE and Gold boards run "
         "'catchbench' (or 'python run.py' from a checkout). Those need the GRADE checkout and "

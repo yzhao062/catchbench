@@ -321,18 +321,25 @@ def test_clean_fixture_passes():
 
     real = REAL_README.read_text(encoding="utf-8")
     golden = REAL_GOLDEN.read_text(encoding="utf-8")
+    docs_boards = cb.load_docs_boards_text()
 
-    # The shipped prose-number registry is populated against the current README. Comparative
-    # wording defects are checked separately below, so they cannot mask a number-registry hole.
+    # The shipped prose-number registries are populated against the current README and the moved
+    # docs/boards/ pages. Comparative wording defects are checked separately below, so they cannot
+    # mask a number-registry hole.
     blocks, _ = cb.parse_golden(golden)
     number_problems, seen, board_backed, allowed = cb.check_prose_numbers(
         real, blocks, cb.PROSE_NUMBER_ALLOWLIST)
     assert number_problems == []
-    assert (seen, board_backed, allowed) == (262, 108, 154)
-    names = [allowance.name for allowance in cb.PROSE_NUMBER_ALLOWLIST]
-    assert len(names) == len(set(names))
-    assert all(allowance.values and allowance.reason.strip() and allowance.context_contains.strip()
-               for allowance in cb.PROSE_NUMBER_ALLOWLIST)
+    assert (seen, board_backed, allowed) == (27, 5, 22)
+    docs_number_problems, docs_seen, docs_board_backed, docs_allowed = cb.check_prose_numbers(
+        docs_boards, blocks, cb.DOCS_PROSE_NUMBER_ALLOWLIST)
+    assert docs_number_problems == []
+    assert (docs_seen, docs_board_backed, docs_allowed) == (183, 95, 88)
+    for registry in (cb.PROSE_NUMBER_ALLOWLIST, cb.DOCS_PROSE_NUMBER_ALLOWLIST):
+        names = [allowance.name for allowance in registry]
+        assert len(names) == len(set(names))
+        assert all(allowance.values and allowance.reason.strip() and allowance.context_contains.strip()
+                   for allowance in registry)
 
     # A comparative paragraph whose stated ordering agrees with the recorded difference is the
     # green claim-gate case, and it stays green on a record whose verdict is the negative one.
@@ -352,26 +359,34 @@ def test_clean_fixture_passes():
     # back with the same messages once the shift in line numbers is set aside.
     baseline = cb.check_readme_detailed(real, golden)
     shifted = cb.check_readme_detailed("\n" * 20 + real, golden)
-
     assert baseline.problems == []
-    assert sorted(p.message for p in baseline.problems) == sorted(
-        p.message for p in shifted.problems)
-    shifted_lines = {q.line for q in shifted.problems}
-    assert all(p.line + 20 in shifted_lines for p in baseline.problems if p.line is not None)
-    assert baseline.comparative_claimed == shifted.comparative_claimed == 14
+    assert shifted.problems == []
+
+    docs_baseline = cb.check_readme_detailed(
+        docs_boards, golden, specs=cb.TABLE_SPECS, exemptions=(),
+        number_allowances=cb.DOCS_PROSE_NUMBER_ALLOWLIST, board_claims=cb.BOARD_CLAIMS)
+    docs_shifted = cb.check_readme_detailed(
+        "\n" * 20 + docs_boards, golden, specs=cb.TABLE_SPECS, exemptions=(),
+        number_allowances=cb.DOCS_PROSE_NUMBER_ALLOWLIST, board_claims=cb.BOARD_CLAIMS)
+    assert docs_baseline.problems == []
+    assert sorted(p.message for p in docs_baseline.problems) == sorted(
+        p.message for p in docs_shifted.problems)
+    assert docs_baseline.comparative_claimed == docs_shifted.comparative_claimed == 13
 
     # Removing one paragraph stales the allowances and the board claim anchored inside it, and
     # nothing else. Which entries those are is computed from the removed text rather than listed,
     # so the assertion survives a rewording of the paragraph that remains.
-    start = real.index("How to read it. The direct LLM control")
-    end = real.index("\n\n### Failure Detection", start)
+    start = docs_boards.index("How to read it. The direct LLM control")
+    end = docs_boards.index("\n\n### Failure Detection", start)
     # Both registries match against whitespace-joined paragraph text, so the removed span is
     # joined the same way before asking which anchors lived inside it.
-    removed = " ".join(line.strip() for line in real[start:end].split("\n"))
-    changed = real[:start] + real[end + 2:]
-    result = cb.check_readme_detailed(changed, golden)
+    removed = " ".join(line.strip() for line in docs_boards[start:end].split("\n"))
+    changed = docs_boards[:start] + docs_boards[end + 2:]
+    result = cb.check_readme_detailed(
+        changed, golden, specs=cb.TABLE_SPECS, exemptions=(),
+        number_allowances=cb.DOCS_PROSE_NUMBER_ALLOWLIST, board_claims=cb.BOARD_CLAIMS)
 
-    anchored = {allowance.name for allowance in cb.PROSE_NUMBER_ALLOWLIST
+    anchored = {allowance.name for allowance in cb.DOCS_PROSE_NUMBER_ALLOWLIST
                 if allowance.context_contains in removed}
     anchored |= {entry.name for entry in cb.BOARD_CLAIMS
                  if entry.paragraph_contains in removed}
@@ -936,19 +951,17 @@ def test_live_stale_ordering_has_no_unrelated_gold_license():
     that gate is gone; the half that caught it, the coverage accounting, is what this holds. An
     ordering added anywhere under ``The Boards`` with no registry entry behind it goes red.
     """
-    readme = REAL_README.read_text(encoding="utf-8")
+    docs_boards = cb.load_docs_boards_text()
     golden = REAL_GOLDEN.read_text(encoding="utf-8")
     blocks, counts = cb.parse_golden(golden)
     stats = json.loads(REAL_STATS.read_text(encoding="utf-8"))
 
-    anchor = "\n## How a Method Plugs In"
-    assert readme.count(anchor) == 1
-    bad = readme.replace(
-        anchor,
-        "\nRaw span scores higher than the z-score, so per-run normalization does not help.\n"
-        + anchor)
+    bad = (
+        docs_boards
+        + "\n\nRaw span scores higher than the z-score, so per-run normalization does not help.\n"
+    )
 
-    clean, _, _ = cb.check_board_claims(readme, blocks, counts, stats, cb.BOARD_CLAIMS)
+    clean, _, _ = cb.check_board_claims(docs_boards, blocks, counts, stats, cb.BOARD_CLAIMS)
     problems, _, _ = cb.check_board_claims(bad, blocks, counts, stats, cb.BOARD_CLAIMS)
 
     added = [problem for problem in problems if problem not in clean]
@@ -996,10 +1009,11 @@ def test_shipped_specs_resolve_against_the_committed_golden():
     # committed record. This half reads no allowance and no numeral, so those checks cannot mask a
     # missing or incorrect measurement binding.
     stats = json.loads(REAL_STATS.read_text(encoding="utf-8"))
+    docs_boards = cb.load_docs_boards_text()
     claim_problems, seen, claimed = cb.check_board_claims(
-        REAL_README.read_text(encoding="utf-8"), blocks, counts, stats, cb.BOARD_CLAIMS)
+        docs_boards, blocks, counts, stats, cb.BOARD_CLAIMS)
     assert claim_problems == []
-    assert seen == claimed == len(cb.BOARD_CLAIMS) == 14
+    assert seen == claimed == len(cb.BOARD_CLAIMS) == 13
 
     # The 8-model Who&When band is bound to the record and ordered by nothing inside it.
     localization = next(entry for entry in cb.BOARD_CLAIMS
@@ -1019,22 +1033,23 @@ def test_shipped_specs_resolve_against_the_committed_golden():
                                 orderings=(cb.BoardOrdering(ordering.below, ordering.above),),
                                 reports_no_ordering=entry.reports_no_ordering or "fixture")
         problems, _, _ = cb.check_board_claims(
-            REAL_README.read_text(encoding="utf-8"), blocks, counts, stats,
+            docs_boards, blocks, counts, stats,
             tuple(other for other in cb.BOARD_CLAIMS if other is not entry) + (flipped,))
         assert [problem.kind for problem in problems] == ["ordering-contradicted"], (
             f"{entry.name}: {ordering.above.render()} over {ordering.below.render()}")
 
     # The same for every stated direction over a recorded contrast.
+    # (_TAU_BELOW_BAR was removed when the 0.70 early-warning bar sentence was dropped.)
     directed = [(entry, difference) for entry in cb.BOARD_CLAIMS
                 for difference in entry.differences if difference.states != cb.NO_ORDERING]
-    assert len(directed) >= 30
+    assert len(directed) >= 20
     for entry, difference in directed:
         opposite = cb.A_ABOVE_B if difference.states == cb.B_ABOVE_A else cb.B_ABOVE_A
         flipped = cb.BoardClaim(
             entry.name, entry.paragraph_contains,
             differences=(cb.RecordedDifference(difference.claim_id, opposite),))
         problems, _, _ = cb.check_board_claims(
-            REAL_README.read_text(encoding="utf-8"), blocks, counts, stats,
+            docs_boards, blocks, counts, stats,
             tuple(other for other in cb.BOARD_CLAIMS if other is not entry) + (flipped,))
         assert [problem.kind for problem in problems] == ["ordering-contradicted"], (
             f"{entry.name}: {difference.claim_id}")
@@ -1082,9 +1097,11 @@ def fixture_registry(monkeypatch):
     README, which another edit could change at any time.
     """
     monkeypatch.setattr(cb, "TABLE_SPECS", SPECS)
+    monkeypatch.setattr(cb, "README_TABLE_SPECS", SPECS)
     monkeypatch.setattr(cb, "NON_BOARD_TABLES", ())
     monkeypatch.setattr(cb, "PROSE_NUMBER_ALLOWLIST", MINI_NUMBER_ALLOWLIST)
     monkeypatch.setattr(cb, "BOARD_CLAIMS", ())
+    monkeypatch.setattr(cb, "README_BOARD_CLAIMS", ())
 
 
 def test_main_exits_zero_on_a_clean_readme(tmp_path, fixture_registry, monkeypatch):

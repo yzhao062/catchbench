@@ -646,9 +646,9 @@ def print_summary_table(results: list[dict[str, Any]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-dir", type=Path, default=None, help="Reuse this cache directory for fetched upstream files (default: a fresh temporary directory per run).")
-    parser.add_argument("--sources", nargs="+", default=list(ALL_SOURCES), choices=(*ALL_SOURCES, "all"), help="Sources to verify (default: all).")
+    parser.add_argument("--sources", nargs="+", default=None, choices=(*ALL_SOURCES, "all"), help="Sources to verify (default: the sources the split marks shipped when --data-dir is the release directory, otherwise every source with a file in --data-dir).")
     parser.add_argument("--data-dir", type=Path, default=REPO_ROOT / "data" / "pre", help="Directory containing released data/pre files.")
-    parser.add_argument("--output", type=Path, default=None, help="Output JSON results file (default: tools/refetch_verify_results.json for a run over all sources; none for a subset).")
+    parser.add_argument("--output", type=Path, default=None, help="Results file. Only a default or all-source run on the release directory updates tools/refetch_verify_results.json without this option.")
     parser.add_argument("--delay", type=float, default=0.25, help="Delay in seconds between requests to the same host.")
     args = parser.parse_args()
 
@@ -658,7 +658,20 @@ def main() -> None:
     else:
         cache_dir = Path(tempfile.mkdtemp(prefix="catchbench_pre_refetch_"))
         atexit.register(shutil.rmtree, cache_dir, ignore_errors=True)   # fetched upstream text is not kept
-    if args.output is None and ("all" in args.sources or set(args.sources) == set(ALL_SOURCES)):
+    # The release withholds every n8n and sweagent record (docs/obtaining-withheld-records.md), so a
+    # default run on the release directory covers the sources the split ships. Only such a run, or an
+    # all-source run on that directory, updates the tracked results file; another --data-dir writes a
+    # results file only when --output names one.
+    release_dir = REPO_ROOT / "data" / "pre"
+    on_release_dir = data_dir.resolve() == release_dir.resolve()
+    default_release = args.sources is None and on_release_dir
+    if default_release:
+        shipped = json.loads((release_dir / "RELEASE_SPLIT.json").read_text(encoding="utf-8"))["counts"]["shipped"]
+        args.sources = [s for s in ALL_SOURCES if s in shipped]
+    elif args.sources is None:
+        args.sources = [s for s in ALL_SOURCES if (data_dir / f"{s}.json").exists()]
+    if args.output is None and on_release_dir and (
+            default_release or "all" in args.sources or set(args.sources) == set(ALL_SOURCES)):
         args.output = REPO_ROOT / "tools" / "refetch_verify_results.json"
     cache_dir.mkdir(parents=True, exist_ok=True)
 

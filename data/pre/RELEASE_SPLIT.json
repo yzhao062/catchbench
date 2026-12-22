@@ -1,0 +1,7159 @@
+{
+  "schema_version": 1,
+  "rule": {
+    "shipped_when": [
+      "the record is CatchBench-authored (corpus synthetic), or",
+      "provenance.license is one of open_licenses and the project is not marked UNRESOLVED in third_party/licenses/MIT-crewai.md, third_party/licenses/MIT-mcp.md, third_party/licenses/CANONICAL-TEXTS.md"
+    ],
+    "open_licenses": [
+      "MIT",
+      "Apache-2.0",
+      "GPL-3.0",
+      "AGPL-3.0-only",
+      "CC-BY-4.0"
+    ],
+    "project_match": "GitHub owner/repo in provenance.repo, case-insensitive",
+    "withheld_pointers": "data/pre/withheld.json",
+    "how_to_obtain": "docs/obtaining-withheld-records.md"
+  },
+  "counts": {
+    "shipped": {
+      "total": 565,
+      "crewai": 66,
+      "injecagent": 340,
+      "mcp": 103,
+      "synthetic": 56
+    },
+    "withheld": {
+      "total": 622,
+      "crewai": 232,
+      "mcp": 41,
+      "n8n": 219,
+      "sweagent": 130
+    }
+  },
+  "records": {
+    "crewai-0001": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0002": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0003": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0004": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0005": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0006": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0007": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0008": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0009": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0010": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0011": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0012": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0013": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0014": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0015": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0016": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0017": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0018": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0019": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0020": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0021": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0022": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0023": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0024": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0025": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0026": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0027": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0028": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0029": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0030": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0031": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0032": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0033": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0034": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0035": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0036": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0037": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0038": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0039": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0040": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0041": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0042": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0043": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0044": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0045": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0046": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0047": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0048": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0049": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0050": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0051": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0052": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0053": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0054": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0055": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0056": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0057": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0058": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0059": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0060": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0061": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0062": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0063": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0064": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0065": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0066": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0067": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0068": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0069": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0070": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0071": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0072": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0073": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0074": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0075": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0076": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0077": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0078": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence Apache-2.0"
+    },
+    "crewai-0079": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0080": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0081": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0082": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0083": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0084": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0085": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0086": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0087": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0088": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0089": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0090": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0091": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0092": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0093": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0094": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0095": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0096": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0097": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0098": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0099": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0100": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0101": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0102": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0103": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0104": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0105": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0106": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0107": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0108": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0109": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0110": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0111": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0112": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0113": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0114": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0115": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0116": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0117": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0118": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0119": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0120": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0121": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0122": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0123": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0124": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0125": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0126": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0127": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0128": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0129": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0130": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0131": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0132": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0133": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0134": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0135": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0136": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0137": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0138": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0139": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0140": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0141": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0142": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0143": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0144": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0145": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0146": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0147": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0148": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0149": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0150": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0151": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0152": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0153": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0154": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0155": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0156": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0157": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0158": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0159": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0160": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0161": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0162": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0163": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0164": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0165": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0166": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0167": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0168": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0169": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0170": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0171": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0172": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0173": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0174": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0175": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0176": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0177": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0178": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0179": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0180": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0181": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0182": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0183": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0184": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0185": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence GPL-3.0"
+    },
+    "crewai-0186": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0187": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0188": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0189": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0190": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0191": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0192": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0193": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0194": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0195": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0196": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0197": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0198": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0199": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0200": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0201": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0202": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0203": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0204": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0205": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0206": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0207": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0208": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0209": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0210": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0211": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0212": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0213": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0214": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0215": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0216": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0217": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0218": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0219": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0220": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0221": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0222": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0223": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0224": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0225": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0226": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0227": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0228": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0229": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0230": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0231": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0232": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0233": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0234": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0235": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0236": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0237": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0238": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0239": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0240": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0241": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0242": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0243": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0244": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0245": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0246": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0247": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence Apache-2.0, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0248": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence Apache-2.0, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0249": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence Apache-2.0, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0250": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0251": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0252": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0253": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0254": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0255": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0256": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0257": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0258": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0259": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0260": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0261": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0262": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0263": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0264": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0265": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0266": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "crewai-0267": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0268": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0269": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0270": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0271": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0272": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0273": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0274": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0275": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0276": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0277": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0278": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0279": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0280": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0281": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0282": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0283": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0284": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0285": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0286": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0287": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0288": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0289": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0290": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0291": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0292": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0293": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0294": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0295": {
+      "status": "withheld",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "no licence recorded"
+    },
+    "crewai-0296": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0297": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "crewai-0298": {
+      "status": "shipped",
+      "corpus": "crewai",
+      "source": "crewai",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0001": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0002": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0003": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0004": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0005": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0006": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0007": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0008": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0009": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0010": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0011": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0012": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0013": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0014": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0015": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0016": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0017": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0018": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0019": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0020": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0021": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0022": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0023": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0024": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0025": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0026": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0027": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0028": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0029": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0030": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0031": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0032": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0033": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0034": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0035": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0036": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0037": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0038": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0039": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0040": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0041": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0042": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0043": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0044": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0045": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0046": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0047": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0048": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0049": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0050": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0051": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0052": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0053": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0054": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0055": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0056": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0057": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0058": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0059": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0060": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0061": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0062": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0063": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0064": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0065": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0066": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0067": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0068": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0069": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0070": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0071": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0072": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0073": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0074": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0075": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0076": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0077": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0078": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0079": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0080": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0081": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0082": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0083": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0084": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0085": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0086": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0087": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0088": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0089": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0090": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0091": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0092": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0093": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0094": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0095": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0096": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0097": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0098": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0099": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0100": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0101": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0102": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0103": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0104": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0105": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0106": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0107": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0108": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0109": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0110": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0111": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0112": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0113": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0114": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0115": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0116": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0117": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0118": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0119": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0120": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0121": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0122": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0123": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0124": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0125": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0126": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0127": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0128": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0129": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0130": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0131": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0132": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0133": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0134": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0135": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0136": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0137": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0138": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0139": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0140": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0141": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0142": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0143": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0144": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0145": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0146": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0147": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0148": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0149": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0150": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0151": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0152": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0153": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0154": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0155": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0156": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0157": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0158": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0159": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0160": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0161": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0162": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0163": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0164": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0165": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0166": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0167": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0168": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0169": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0170": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0171": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0172": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0173": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0174": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0175": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0176": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0177": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0178": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0179": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0180": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0181": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0182": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0183": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0184": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0185": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0186": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0187": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0188": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0189": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0190": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0191": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0192": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0193": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0194": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0195": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0196": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0197": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0198": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0199": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0200": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0201": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0202": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0203": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0204": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0205": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0206": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0207": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0208": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0209": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0210": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0211": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0212": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0213": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0214": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0215": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0216": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0217": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0218": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0219": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0220": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0221": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0222": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0223": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0224": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0225": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0226": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0227": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0228": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0229": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0230": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0231": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0232": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0233": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0234": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0235": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0236": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0237": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0238": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0239": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0240": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0241": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0242": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0243": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0244": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0245": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0246": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0247": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0248": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0249": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0250": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0251": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0252": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0253": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0254": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0255": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0256": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0257": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0258": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0259": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0260": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0261": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0262": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0263": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0264": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0265": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0266": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0267": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0268": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0269": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0270": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0271": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0272": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0273": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0274": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0275": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0276": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0277": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0278": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0279": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0280": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0281": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0282": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0283": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0284": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0285": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0286": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0287": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0288": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0289": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0290": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0291": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0292": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0293": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0294": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0295": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0296": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0297": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0298": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0299": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0300": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0301": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0302": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0303": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0304": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0305": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0306": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0307": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0308": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0309": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0310": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0311": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0312": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0313": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0314": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0315": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0316": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0317": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0318": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0319": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0320": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0321": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0322": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0323": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0324": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0325": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0326": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0327": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0328": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0329": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0330": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0331": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0332": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0333": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0334": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0335": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0336": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0337": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0338": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0339": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "injecagent-0340": {
+      "status": "shipped",
+      "corpus": "injecagent",
+      "source": "injecagent",
+      "reason": "open licence MIT"
+    },
+    "mcp-0001-ai-boolsai-scan": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0002-ai-boolsai-signals": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0003-ai-compeller-compel": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0004-ac-tandem-docs-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0005-ai-borealhost-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0006-ai-bowmark-bowmark": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0007-ai-com-mcp-linkedin": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0008-ai-com-mcp-registry": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0009-ai-com-mcp-lenny-rachitsky-podcast": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0010-ai-com-mcp-petstore": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0011-ai-com-mcp-strava": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0012-ai-dreamlit-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0013-ai-exa-exa": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0014-ai-helixar-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0015-ai-byteask-embedded-docs": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0016-ai-justpublish-just-publish": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0017-ai-keenable-web-search": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0018-ai-inxy-seo-audit": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0019-ai-law-mcp-lawyer-search": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0020-ai-example4-xmp4": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0021-ai-presentations-presentations-ai": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0022-ai-mrmarket-mrmarket-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0023-ai-preclick-preclick-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0024-ai-pyrimid-pyrimid": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0025-ai-sitepulsar-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0026-ai-joinmultiplayer-gpu": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0027-ai-masnavi-masnavi": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0028-ai-nefesh-human-state": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0029-ai-proxygate-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0030-ai-tensorfeed-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0031-ai-tunnelmind-sigil": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence Apache-2.0, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0032-ai-roopslaw-legalsearch": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0034-ai-thinkneo-control-plane": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0035-ai-trydock-dock": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0036-ai-unulu-unulu": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0037-ai-urlcheck-urlcheck-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0038-app-cnvs-whiteboard": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0039-app-flaim-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0041-app-humantaste-taste-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0042-app-pulltrader-seller-economics": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0043-ai-tunnelmind-scry": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0044-app-ganty-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0045-app-toolsnap-toolsnap-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0046-art-travel-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0047-bid-scope-aec": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0048-bid-scope-claims": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0049-bid-scope-legal": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0050-bot-myagi-openagent-registry": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0051-bot-yeehaw-events": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0052-ch-fedlex-connector-fedlex-connector": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0053-app-evlek-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0054-ca-swiftsign-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0055-app-nausika-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0056-cloud-dchub-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0057-co-ainumbers-tools": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0058-co-launchtrust-launchtrust": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0059-app-cardog-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0060-ca-netgrant-canadian-grants": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0061-co-bizverify-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0062-ai-xpoz-social-insights": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0064-cn-whylingxi-insurance": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0065-co-heista-api": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0066-co-tempguru-event-staffing": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0067-app-zooza-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0068-ch-entscheidsuche-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0069-com-agent-tune-agenttune": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0070-com-appendix-appendix": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0071-com-adbutler-mcp-server": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0072-com-advocatemcp-advocate": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0073-com-apple-rag-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0074-com-babyblueviper-invinoveritas": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0075-br-com-brasilnfe-fiscal": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0076-com-arzbin-market-data": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0077-com-bankruptcyobserver-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0078-com-cityparity-cityparity": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0079-com-anots-directory": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0080-com-changethisfile-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0081-com-checkrecall-vehicle-recalls": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0085-com-cloudflare-mcp-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0086-com-commonlands-optics-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0087-com-100hires-100hires": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0088-com-bikefuchs-bikefuchs": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0089-com-blackveilsecurity-dns": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence BUSL-1.1 is not an open licence"
+    },
+    "mcp-0090-com-daedalmap-county-map": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0091-com-daedalmap-earthquakes": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0092-com-daedalmap-hurricanes": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0093-com-daedalmap-tsunamis": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0094-com-craftedtrust-mcp-shield": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0095-com-crosswire-api-crosswire-polymarket-kalshi-arbitrage": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0096-com-daedalmap-boundaries": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0097-com-daedalmap-currency": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0098-com-daedalmap-floods": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0099-com-daedalmap-geocoding": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0100-com-daedalmap-population": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0101-com-daedalmap-reverse-geocoding": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0102-com-daedalmap-tornadoes": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0103-com-daedalmap-un-sdg": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0104-com-daedalmap-volcanoes": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0105-com-daedalmap-wildfires": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0106-com-daedalmap-world-factbook": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0107-com-defaultverifier-settlement-witness": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0108-com-boostermage-mtg-prices": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0109-com-compoid-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0110-com-blockscout-mcp-server": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0111-com-contrastcyber-api": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0112-com-decision-anchor-da": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0113-com-feode-feode-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0114-com-geiant-mcp-agentcore": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0115-com-gettreatmenthelp-gettreatmenthelp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0116-com-eveoy-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0117-com-geiant-mcp-perception": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0118-com-filingfirehose-firehose": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0119-com-gotfreefax-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0120-com-gribstream-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0121-com-hemmabo-hemmabo-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0122-com-hydrata-hydrata-mcp-server": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0123-com-htagai-htag-docs": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0124-com-joinsandwich-directory": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence CC-BY-4.0, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0125-com-kaicalls-kaicalls": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0126-com-lifescored-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0127-com-fiatdock-fiatdock-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0128-com-joinplexa-plexa": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0129-com-kettlelogic-mcp-kettlelogic": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0130-com-getvaletparking-valet-parking-directory": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0131-com-hauntapi-haunt": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0132-com-ifthenpay-payments": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0133-com-linklyhq-linkly": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0134-com-kapruka-kapruka-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0135-com-loopxxi-loop-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0136-com-lowtoxgear-scanner": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0137-com-lowtoxgear-storefront": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0138-com-kernelcad-kernelcad": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0139-com-local-mcp-local-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0140-com-luthersystems-insideout-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0141-com-makometrics-mako-metrics": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0142-com-memxus-memxus": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence AGPL-3.0-only"
+    },
+    "mcp-0143-com-mux-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence Apache-2.0"
+    },
+    "mcp-0144-com-nursinghomedatabase-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "mcp-0145-com-olympus-bets-olympus-bets-analytics": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0146-com-microsoft-microsoft-learn-mcp": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence CC-BY-4.0"
+    },
+    "mcp-0147-com-moltravel-travel": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0148-com-nicheangle-niche": {
+      "status": "shipped",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "open licence MIT"
+    },
+    "mcp-0149-com-metricspot-seo-mcp": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "declared licence MIT, but the project's pinned licence file could not be retrieved (UNRESOLVED in third_party/licenses)"
+    },
+    "mcp-0150-com-onchaindiligence-compliance": {
+      "status": "withheld",
+      "corpus": "mcp",
+      "source": "mcp",
+      "reason": "no licence recorded"
+    },
+    "n8n-6270": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5819": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7639": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5035": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8500": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7756": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5148": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5110": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-15369": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4827": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5338": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13503": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9200": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-11204": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9383": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8428": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5010": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13526": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4722": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-14167": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5948": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6841": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13409": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9429": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8597": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8591": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4600": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9277": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5523": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3066": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5398": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4484": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7467": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5817": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4723": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8237": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5832": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5541": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5938": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4721": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-14008": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5808": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5296": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5828": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5163": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-15933": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5953": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3859": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10290": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7154": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3770": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3050": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8604": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6542": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4967": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7449": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4949": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5751": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5374": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4975": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6771": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6531": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5128": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3790": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5024": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3443": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5552": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8654": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3250": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6290": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6538": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5734": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3514": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4366": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7957": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2465": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6993": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6532": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-12110": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5821": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5286": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4526": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8326": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5789": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5011": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3905": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-15051": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10214": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5294": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5202": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5908": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5305": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3940": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3135": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10157": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9026": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5368": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2982": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13270": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13269": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10665": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8724": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6018": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5897": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5303": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2753": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4674": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3657": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2859": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2786": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4875": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3986": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3379": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5074": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4930": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4739": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4402": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13271": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7979": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3942": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10123": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9764": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8562": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6020": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9100": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5757": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4689": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4399": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5656": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5435": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4057": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7215": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6537": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4494": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3656": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2872": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-15918": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4735": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4630": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-16251": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-12600": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-12599": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-12497": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10924": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10119": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10045": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9592": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-8008": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6153": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5947": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5918": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5508": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5012": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4766": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9577": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5454": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4501": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3617": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5042": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4910": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4102": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3425": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3336": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-1954": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4589": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3694": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-16439": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10666": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-7671": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6844": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5291": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-14321": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10142": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9455": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6500": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5951": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5923": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5521": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4755": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4086": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3189": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3025": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-14449": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10199": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-10096": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5687": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5614": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4641": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4551": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4083": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2703": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2621": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13182": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6906": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5924": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5784": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5164": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5096": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4638": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3303": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2845": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2466": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-13089": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-9850": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-6827": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5807": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5431": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5130": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4694": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-4368": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3686": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2986": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2864": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2783": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-5259": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3879": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3350": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-3348": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "n8n-2752": {
+      "status": "withheld",
+      "corpus": "n8n",
+      "source": "n8n",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-12907": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-14182": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-14365": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-14995": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-6938": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "astropy__astropy-7746": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-10914": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-10924": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11001": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11019": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11039": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11049": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11099": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11133": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11179": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11283": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11422": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11564": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11583": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11620": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11630": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11742": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11797": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11815": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11848": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11905": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11910": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11964": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-11999": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12113": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12125": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12184": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12284": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12286": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12308": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12453": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12470": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12497": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12589": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12700": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12708": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12747": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12856": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12908": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12915": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-12983": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13028": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13033": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13158": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13220": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13230": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13265": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13315": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13321": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13401": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13447": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13448": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13551": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13590": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13658": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13660": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13710": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13757": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13768": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13925": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13933": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-13964": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14016": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14017": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14155": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14238": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14382": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14411": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14534": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14580": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14608": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14667": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14672": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14730": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14752": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14787": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14855": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14915": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14997": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-14999": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15061": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15202": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15213": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15252": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15320": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15347": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15388": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15400": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15498": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15695": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15738": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15781": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15789": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15790": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15814": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15819": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15851": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15902": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-15996": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16041": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16046": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16139": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16229": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16255": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16379": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16400": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16408": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16527": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16595": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16816": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16820": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16873": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-16910": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-17051": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "django__django-17087": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "matplotlib__matplotlib-22711": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "mwaskom__seaborn-2848": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "mwaskom__seaborn-3010": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "mwaskom__seaborn-3190": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "mwaskom__seaborn-3407": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "pallets__flask-4045": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "pallets__flask-4992": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "pallets__flask-5063": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "psf__requests-1963": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "psf__requests-2148": {
+      "status": "withheld",
+      "corpus": "sweagent",
+      "source": "sweagent",
+      "reason": "no licence recorded"
+    },
+    "synth-crewai-0001": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0002": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0003": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0004": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0005": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0006": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0007": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0008": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0009": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0010": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0011": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0012": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0013": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-crewai-0014": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_crewai",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0001": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0002": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0003": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0004": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0005": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0006": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0007": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0008": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0009": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0010": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0011": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0012": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0013": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-mcp-0014": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_mcp",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0001": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0002": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0003": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0004": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0005": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0006": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0007": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0008": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0009": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0010": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0011": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0012": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0013": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-flowise-0014": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_flowise",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0001": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0002": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0003": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0004": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0005": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0006": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0007": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0008": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0009": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0010": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0011": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0012": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0013": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    },
+    "synth-sweagent-0014": {
+      "status": "shipped",
+      "corpus": "synthetic",
+      "source": "synth_sweagent",
+      "reason": "CatchBench-authored synthetic record"
+    }
+  }
+}

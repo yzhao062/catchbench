@@ -79,6 +79,13 @@ def main() -> int:
     if not (GPT_DIR.exists() and CLAUDE_DIR.exists() and HELD_OUT_CACHE.exists()):
         print("missing committed vote records; nothing to score")
         return 1
+    absent = [s for s in SOURCES
+              if not ((GPT_DIR / f"{s}.json").exists() and (CLAUDE_DIR / f"{s}.json").exists())]
+    if absent:
+        print(f"no label-maker votes for {', '.join(absent)}: this diagnostic scores the paper's judge-labeled "
+              "configurations, which need the PRE records the release withholds "
+              "(docs/obtaining-withheld-records.md)")
+        return 1
 
     task = PreOverPrivilege()
     task.setup()

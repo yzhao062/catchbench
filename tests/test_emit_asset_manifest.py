@@ -80,17 +80,17 @@ def test_a_cached_vote_with_no_source_record_fails_generation(data_copy):
 
 
 def test_a_claude_vote_row_with_no_source_record_fails_generation(data_copy):
-    relative = "data/pre/claude_judge_votes/n8n.json"
+    relative = "data/pre/claude_judge_votes/mcp.json"
     votes = _read(data_copy, relative)
-    votes.append({"instance_id": "n8n-000000", "needed": []})
+    votes.append({"instance_id": "mcp-000000", "needed": []})
     _write(data_copy, relative, votes)
 
-    with pytest.raises(eam.ManifestError, match="n8n-000000"):
+    with pytest.raises(eam.ManifestError, match="mcp-000000"):
         eam.build_manifest(data_copy)
 
 
 def test_a_repeated_claude_vote_row_fails_generation(data_copy):
-    relative = "data/pre/claude_judge_votes/n8n.json"
+    relative = "data/pre/claude_judge_votes/crewai.json"
     votes = _read(data_copy, relative)
     votes.append(dict(votes[0]))
     _write(data_copy, relative, votes)
@@ -134,8 +134,11 @@ def test_a_mutable_identifier_is_never_presented_as_a_revision():
     manifest = eam.build_manifest(ROOT)
     kinds = {name: source["identifier_kind"] for name, source in manifest["source_sets"].items()}
 
-    assert kinds["n8n"] == eam.MUTABLE
-    assert kinds["sweagent"] == eam.MUTABLE
+    # n8n and sweagent have no shipped record, so they have no source set; their identifiers stay
+    # typed as mutable in the metadata the withheld pointers are read against.
+    assert "n8n" not in kinds and "sweagent" not in kinds
+    assert eam.SOURCE_METADATA["n8n"]["identifier_kind"] == eam.MUTABLE
+    assert eam.SOURCE_METADATA["sweagent"]["identifier_kind"] == eam.MUTABLE
     assert kinds["crewai"] == kinds["mcp"] == kinds["injecagent"] == eam.IMMUTABLE
     assert kinds["whoandwhen"] == eam.IMMUTABLE
 
@@ -153,11 +156,13 @@ def test_a_mutable_source_records_where_its_artifacts_were_fetched():
     sys.path.insert(0, str(ROOT / "tools"))
     import pre_harvest_sweagent as harvester
 
-    manifest = eam.build_manifest(ROOT)
-    sweagent = manifest["source_sets"]["sweagent"]
+    # Both sources are fully withheld, so the fetch locations live in the manifest's source metadata
+    # and the pinned identifiers in the withheld pointers, not in a shipped source set.
+    sweagent = eam.SOURCE_METADATA["sweagent"]
+    pointers = [entry for entry in _read(ROOT, eam.WITHHELD) if entry["source"] == "sweagent"]
 
     assert sweagent["artifact_base_url"] == (
         f"{harvester.BUCKET_BASE_URL}/{harvester.S3_PREFIX}/"
     )
-    assert harvester.SUBMISSION == sweagent["upstream_identifiers"][0]["identifier"]
-    assert manifest["source_sets"]["n8n"]["artifact_base_url"].startswith("https://api.n8n.io/")
+    assert pointers and {entry["provenance"]["commit"] for entry in pointers} == {harvester.SUBMISSION}
+    assert eam.SOURCE_METADATA["n8n"]["artifact_base_url"].startswith("https://api.n8n.io/")

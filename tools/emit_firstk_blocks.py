@@ -101,8 +101,33 @@ def layout() -> dict:
     return json.loads((DATA / "layout.json").read_text(encoding="utf-8"))
 
 
+PAPER_PRE_BOARD = ROOT / "paper" / "pre_checks" / "golden" / "pre_board_paper.txt"
+
+
 def golden_board() -> str:
-    return EB.BOARD.read_text(encoding="utf-8")
+    """tests/golden/board.txt with the paper's PRE block in place of the shipped one.
+
+    The release ships 565 of the paper's PRE records (data/pre/RELEASE_SPLIT.json), so the golden board's PRE block
+    scores 565 configurations. The manuscript's board scores all 1187, and this block is that board's
+    figure input, so the PRE corpus line and the two PRE tables come from
+    ``paper/pre_checks/golden/pre_board_paper.txt``, the PRE block of the board before the split. The
+    POST, LIVE, and Gold blocks are the golden board's own.
+    """
+    text = EB.BOARD.read_text(encoding="utf-8")
+    corpus, multi, by_source = PAPER_PRE_BOARD.read_text(encoding="utf-8").rstrip("\n").split("\n\n")
+    lines = text.split("\n")
+
+    def replace(start: int, new: str) -> None:
+        end = start
+        while end < len(lines) and lines[end] != "":
+            end += 1
+        lines[start:end] = new.split("\n")
+
+    for title, new in (("[PRE] pre_over_privilege :: F1 by source", by_source),
+                       ("[PRE] pre_over_privilege :: multi", multi)):
+        replace(lines.index(title), new)
+    lines[next(i for i, line in enumerate(lines) if line.startswith("PRE over_privilege:"))] = corpus
+    return "\n".join(lines)
 
 
 def seed_record() -> dict:

@@ -12,7 +12,8 @@ writes the replay's inputs and golden files the way ``tools/export_paper_scores.
 - ``historical_refs.json``: ``pre_gemini_r3`` from the balanced five-judge R3 run, which the replay's a1b checks
   compare against on both corpora as the original did (its tau-bench part equals the first board's);
   ``paper_r3_five_judges`` is kept, since f1 reads only its tau-bench Task 4 cells;
-- the seven golden files from the balanced results (items a and d sliced as before).
+- the seven golden files from the balanced results (items a and d sliced as before), and the eighth,
+  alert_reference.json, computed from the data written above.
 
     python tools/export_paper_balanced.py --experiments /path/to/experiments/catchbench-impact
 """
@@ -180,7 +181,12 @@ def main() -> None:
     for item in "ad":
         (GOLDEN / f"extra_numbers_{item}.json").write_text(
             json.dumps({"_note": SLICE_NOTES[item], item: extra[item]}, indent=1) + "\n", encoding="utf-8")
-    print("golden: 7 files")
+    # The eighth golden file has no experiments-side original: it is computed from the data written above.
+    from paper import alert_reference
+    from paper.replay import JUDGE_ORDER
+    (GOLDEN / "alert_reference.json").write_text(
+        json.dumps(alert_reference.build(list(JUDGE_ORDER)), indent=1) + "\n", encoding="utf-8")
+    print("golden: 8 files")
 
 
 if __name__ == "__main__":

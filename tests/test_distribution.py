@@ -182,6 +182,33 @@ def test_wheel_excludes_the_downloaded_corpora(catchbench_wheel: Path):
         )
 
 
+def test_wheel_data_is_exactly_the_tracked_data(catchbench_wheel: Path):
+    """The wheel carries the tracked data files and nothing else under data/.
+
+    ``force-include`` copies the whole data/ directory, and data/ is gitignored apart from its tracked
+    files, so a local harvest in data/pre_staging or a rebuilt withheld corpus would otherwise ship in
+    a wheel built from that checkout.
+    """
+    listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "data"], capture_output=True, text=True)
+    if listed.returncode != 0:
+        pytest.skip("not a git checkout, so the tracked data files are unknown")
+    tracked = {f"catchbench/{name}" for name in listed.stdout.splitlines()}
+    with zipfile.ZipFile(catchbench_wheel) as archive:
+        packaged = {name for name in archive.namelist()
+                    if name.startswith("catchbench/data/") and not name.endswith("/")
+                    and name != "catchbench/data/golden/board.txt"}
+        # Same names can still hold other bytes, for example a rebuilt corpus saved under its shipped
+        # name; compare each file with the index so the checkout cannot supply both sides.
+        changed = [member for member in sorted(packaged & tracked)
+                   if archive.read(member) != subprocess.check_output(
+                       ["git", "-C", str(ROOT), "show", f":{member.removeprefix('catchbench/')}"])]
+    assert not changed, "the wheel's data differs from the index:\n" + "\n".join(changed[:10])
+    assert packaged == tracked, (
+        "the wheel's data differs from the tracked data files; build it from a clean checkout:\n"
+        + "\n".join([f"extra {name}" for name in sorted(packaged - tracked)[:10]]
+                    + [f"missing {name}" for name in sorted(tracked - packaged)[:10]]))
+
+
 def test_a_fresh_wheel_install_scores_all_pre_rows(catchbench_wheel: Path, tmp_path: Path):
     environment = {key: value for key, value in os.environ.items()
                    if key not in {"PYTHONHOME", "PYTHONPATH"}}
@@ -229,7 +256,7 @@ def test_a_fresh_wheel_install_scores_all_pre_rows(catchbench_wheel: Path, tmp_p
     assert command.is_file(), "the wheel did not install the documented 'catchbench' console command"
     scored = _run([str(command), "--task", "pre"], cwd=tmp_path, env=environment).stdout
 
-    assert "PRE over_privilege: 1187 configs across 6 corpora" in scored
+    assert "PRE over_privilege: 565 configs across 4 corpora" in scored
     marker = "[PRE] pre_over_privilege :: multi"
     breakdown = "[PRE] pre_over_privilege :: F1 by source"
     assert marker in scored and breakdown in scored

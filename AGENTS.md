@@ -1,7 +1,8 @@
 # CatchBench Agent Entry Point
 
-Start with the **For Coding Agents** subsection under **Quickstart** in the README, and reproduce
-the offline PRE board before attempting broader setup.
+Start with [docs/for-coding-agents.md](docs/for-coding-agents.md), and reproduce the offline PRE
+board before attempting broader setup.
 
-For POST, LIVE, and Gold, follow the README section **The Full Board** exactly. Read the full
-README before changing benchmark code, data, or reported results.
+For POST, LIVE, and Gold, follow [docs/full-board.md](docs/full-board.md) exactly. Read the full
+README and the relevant pages under `docs/` before changing benchmark code, data, or reported
+results.

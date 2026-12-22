@@ -12,4 +12,6 @@ temperature 0) to the PRE judge prompt on the shuffled configurations and, in th
 Each reply is reduced to its `NEEDED:` line, with the SHA-256 and length of the full reply and the SHA-256 of its
 prompt, as the shipped vote caches under `data/pre/` are. `order` and `unparsed` recompute every score with
 `catchbench.pre` and `tools/emit_pre_tables.py` and write to `$CATCHBENCH_PRE_CHECKS_OUT` (default `results/`);
-their outputs equal `golden/` byte for byte.
+their outputs equal `golden/` byte for byte. Both score every PRE source, so they need the 622 records this release
+withholds and the paper's judge caches for them (`docs/obtaining-withheld-records.md`); `shuffle` runs on the
+shipped `injecagent` records.

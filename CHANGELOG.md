@@ -3,9 +3,46 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
-## 0.2.1 (unreleased)
+## 0.2.1 (2026-12-21)
 
-No board number moves.
+The PRE board's offline numbers move; no other board number does.
+
+### Changed
+
+- **The release keeps the 56 CatchBench-authored records and ships a third-party PRE record only when
+  its declared licence is open and the notice generator retrieved that licence's file.** The open
+  licences are MIT, Apache-2.0, GPL-3.0, AGPL-3.0-only, and CC-BY-4.0. The other 622 records are withheld: 524 declare
+  `NOASSERTION`, 97 declare an open licence whose pinned file could not be retrieved, and 1 declares
+  `BUSL-1.1`. `catchbench --task pre` now scores 565 configurations across four corpora (crewai 66,
+  injecagent 340, mcp 103, synthetic 56) instead of 1187 across six, because no n8n or sweagent record
+  ships. `flag_all` moves from 0.601 to 0.659 F1 and the held-out judge from 0.695 to 0.808; the judge's
+  coverage rises to 1.000, because its five unparsed replies were all on withheld records. Only the PRE
+  block of `tests/golden/board.txt` changes, and the PRE tables in `docs/boards/pre-over-privilege.md`
+  follow it. The paper's PRE numbers are over all 1187 records and do not change;
+  [docs/obtaining-withheld-records.md](docs/obtaining-withheld-records.md) explains how to rebuild the
+  withheld records from their sources.
+- `data/pre/RELEASE_SPLIT.json` marks every PRE instance id shipped or withheld, with the reason.
+  `data/pre/withheld.json` keeps, for each withheld record, its source location (`provenance`), the SHA-256 of the full row,
+  its labels with every capability name replaced by the name's SHA-256, and the hash of each declared
+  capability name. `tools/emit_pre_release_split.py` writes both files from the full records, and its
+  `--check` confirms that the shipped files agree with them. `tools/pre_attach_withheld.py` checks a
+  re-harvested row against its hash and attaches its labels.
+- Withheld rows are removed from `data/pre/`, the vote and judge caches, and
+  `tools/refetch_verify_results.json`. `ASSET_MANIFEST.json` covers what ships, and
+  `tools/emit_third_party_notices.py --check` reads the shipped records and the withheld pointers
+  together, so the notice files still cover every upstream project.
+- **The Who&When traces are MIT-licensed.** Their dataset card declares no licence, but the authors'
+  MIT-licensed code repository holds the same traces: each of the 126 pinned traces equals a file of
+  `Who&When/Algorithm-Generated/` at commit `b2bae5c5`. `THIRD_PARTY_LICENSES.md`, `NOTICE`, and the
+  manifest say so.
+- Tests that assert corpus sizes use the shipped counts. The tests of the paper's PRE tables and of
+  `paper/pre_checks` skip, naming `docs/obtaining-withheld-records.md`, when the withheld records are
+  absent; with the records of 0.2.0 restored they pass, and `tools/emit_pre_tables.py --check` matches
+  the paper.
+- `tools/pre_harvest_n8n.py` and `tools/pre_harvest_sweagent.py` call `curl` rather than `curl.exe` off
+  Windows. `tools/pre_harvest_sweagent.py` reads its instance ids from `data/pre/withheld.json` and writes
+  to `data/pre_staging/` by default; the crewai, mcp, n8n, and sweagent harvesters take `--repo`,
+  `--server`, `--template-id`, and `--instance-id` to fetch single records.
 
 ### Added
 
@@ -17,6 +54,12 @@ No board number moves.
 - **Request-only first alerts.** `paper/extra_d.py` replays each frontier judge's request-only score through
   the same first-alert rule, entering it at every measured prefix the run reaches.
   `paper/golden/extra_numbers_d.json` gains the six `<judge>|C2` entries; its other entries are unchanged.
+- **Finished-trace and passed-only references for the first alert.** `paper/alert_reference.py` applies the
+  first-alert rule of `paper/m2.py` once to each fixed reader's whole-trace score, at the same 5% budget, and
+  replays the live rule with cutoffs tried only at the passed calibration runs' scores. It also counts, per
+  class, the runs that share each reader's top whole-trace score. `python -m paper.replay --check` now compares
+  eight files, the new `paper/golden/alert_reference.json` among them. `m2.replay` gains the keyword arguments
+  `ks` and `candidates`, whose defaults give the original rule, so `m2_six_judges.json` is unchanged.
 - **The reader fits.** `paper/fit` refits the structural readers, redraws the outside training pools, and refits
   the error-string, TF-IDF, request-classifier, and embedding readers on `paper/data/folds.json`.
   `python -m paper.fit.run` rewrites the reader score files that `paper/data` ships, and `paper.fit.check`

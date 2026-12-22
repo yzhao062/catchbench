@@ -113,8 +113,8 @@ def test_figures_do_not_read_the_statistics_record(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("method,old,new", [
-    ("flag_all", "0.388", "0.387"),
-    ("llm_judge_needed(llama-3.3-70b)", "0.518", "0.517"),
+    ("flag_all", "0.466", "0.465"),
+    ("llm_judge_needed(llama-3.3-70b)", "0.556", "0.555"),
 ])
 def test_a_moved_pre_floor_or_score_makes_only_pre_stale(tmp_path, method, old, new):
     text = checker.DEFAULT_BOARD.read_text(encoding="utf-8")

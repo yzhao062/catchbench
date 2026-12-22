@@ -11,7 +11,9 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tools import emit_pre_tables as emit
+from _withheld_records import SKIP_REASON, withheld_rows_present
 
 LABEL = emit.LABELS[0]
 COLUMNS = (*emit.SOURCES, "overall")
@@ -19,6 +21,9 @@ COLUMNS = (*emit.SOURCES, "overall")
 
 @pytest.fixture(scope="module")
 def data():
+    # The paper's PRE tables score all 1187 configurations; the release ships 565 of them.
+    if not withheld_rows_present():
+        pytest.skip(SKIP_REASON)
     return emit.load()
 
 
@@ -271,31 +276,51 @@ def test_order_record_matches_quantities(values, order_json):
                                    "configurations": q["support"]["configurations"]}
 
 
-def _patch_generation(monkeypatch, values, blocks):
+# The checker's parser and file handling need no PRE data, so these tests run on a toy block and a toy
+# order record rather than on the paper's 1187 configurations, which the release does not ship.
+@pytest.fixture
+def toy_blocks():
+    begin, end = emit.markers(LABEL)
+    return {LABEL: "\n".join((begin, r"\begin{tabular}{lc}", r"Flag everything & 0.659 \\",
+                               r"\end{tabular}", end))}
+
+
+@pytest.fixture
+def toy_values():
+    return {}
+
+
+@pytest.fixture
+def toy_order_json():
+    return '{"flag_f1": 0.659}\n'
+
+
+def _patch_generation(monkeypatch, values, blocks, order_json):
     monkeypatch.setattr(emit, "load", lambda: None)
     monkeypatch.setattr(emit, "quantities", lambda data: values)
     monkeypatch.setattr(emit, "tables", lambda data, values=None: blocks)
+    monkeypatch.setattr(emit, "order_record", lambda values: order_json)
 
 
-def test_check_accepts_block_order_file_and_environment(tmp_path, values, blocks, order_json, monkeypatch, capsys):
-    _write(tmp_path, _paper(blocks), order_json)
+def test_check_accepts_block_order_file_and_environment(tmp_path, toy_values, toy_blocks, toy_order_json, monkeypatch, capsys):
+    _write(tmp_path, _paper(toy_blocks), toy_order_json)
     monkeypatch.setenv("CATCHBENCH_PAPER_DIR", str(tmp_path))
-    _patch_generation(monkeypatch, values, blocks)
+    _patch_generation(monkeypatch, toy_values, toy_blocks, toy_order_json)
     assert emit.main(["--check"]) == 0
     assert f"tab:pre-source and {emit.ORDER_JSON}" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("damage", ("missing", "edited"))
-def test_check_rejects_stale_order_file(tmp_path, values, blocks, order_json, monkeypatch, capsys, damage):
-    _write(tmp_path, _paper(blocks), None if damage == "missing" else order_json.replace("0.", "9.", 1))
-    _patch_generation(monkeypatch, values, blocks)
+def test_check_rejects_stale_order_file(tmp_path, toy_values, toy_blocks, toy_order_json, monkeypatch, capsys, damage):
+    _write(tmp_path, _paper(toy_blocks), None if damage == "missing" else toy_order_json.replace("0.", "9.", 1))
+    _patch_generation(monkeypatch, toy_values, toy_blocks, toy_order_json)
     assert emit.main(["--check", "--paper", str(tmp_path)]) == 1
     assert f"STALE {emit.ORDER_JSON}" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("damage", ("cell", "missing_begin", "missing_end", "duplicate", "reversed"))
-def test_check_rejects_damage_in_the_block(tmp_path, values, blocks, order_json, monkeypatch, capsys, damage):
-    changed = blocks[LABEL]
+def test_check_rejects_damage_in_the_block(tmp_path, toy_values, toy_blocks, toy_order_json, monkeypatch, capsys, damage):
+    changed = toy_blocks[LABEL]
     begin, end = emit.markers(LABEL)
     if damage == "cell":
         # Modify only the visible point, leaving the machine-readable quantity intact.
@@ -308,9 +333,9 @@ def test_check_rejects_damage_in_the_block(tmp_path, values, blocks, order_json,
         changed += "\n" + end
     else:
         changed = changed.replace(begin, "PLACEHOLDER").replace(end, begin).replace("PLACEHOLDER", end)
-    assert changed != blocks[LABEL]
-    _write(tmp_path, _paper({LABEL: changed}), order_json)
-    _patch_generation(monkeypatch, values, blocks)
+    assert changed != toy_blocks[LABEL]
+    _write(tmp_path, _paper({LABEL: changed}), toy_order_json)
+    _patch_generation(monkeypatch, toy_values, toy_blocks, toy_order_json)
     assert emit.main(["--check", "--paper", str(tmp_path)]) == 1
     output = capsys.readouterr().out
     assert "STALE" in output and LABEL in output
@@ -321,30 +346,30 @@ def test_check_rejects_damage_in_the_block(tmp_path, values, blocks, order_json,
 @pytest.mark.parametrize("content", (None, "", "No PRE tables here.",
                                      "\n".join((emit.SECTION_START, emit.SECTION_END))),
                          ids=("missing-file", "empty-file", "no-tables", "markers-only"))
-def test_check_rejects_directory_without_tables(tmp_path, blocks, content, capsys):
+def test_check_rejects_directory_without_tables(tmp_path, toy_blocks, content, capsys):
     if content is not None:
         (tmp_path / emit.APPENDIX).write_bytes(content.encode())
-    assert emit.check(tmp_path, blocks) == 1
+    assert emit.check(tmp_path, toy_blocks) == 1
     assert "STALE" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("marker", (emit.SECTION_START, emit.SECTION_END))
-def test_section_guards_are_required(tmp_path, blocks, marker, capsys):
-    (tmp_path / emit.APPENDIX).write_bytes(_paper(blocks).replace(marker, "% " + marker).encode())
-    assert emit.check(tmp_path, blocks) == 1
+def test_section_guards_are_required(tmp_path, toy_blocks, marker, capsys):
+    (tmp_path / emit.APPENDIX).write_bytes(_paper(toy_blocks).replace(marker, "% " + marker).encode())
+    assert emit.check(tmp_path, toy_blocks) == 1
     assert repr(marker) in capsys.readouterr().out
 
 
-def test_check_rejects_hidden_misplaced_and_crlf_blocks(tmp_path, blocks):
-    original = _paper(blocks)
+def test_check_rejects_hidden_misplaced_and_crlf_blocks(tmp_path, toy_blocks):
+    original = _paper(toy_blocks)
     variants = (
         original.replace(emit.SECTION_START, emit.SECTION_START + "\n\\iffalse"),
-        "\n".join((emit.SECTION_START, emit.SECTION_END, blocks[LABEL], "")),
+        "\n".join((emit.SECTION_START, emit.SECTION_END, toy_blocks[LABEL], "")),
         original.replace("\n", "\r\n"),
     )
     for changed in variants:
         (tmp_path / emit.APPENDIX).write_bytes(changed.encode())
-        assert emit.check(tmp_path, blocks) == 1
+        assert emit.check(tmp_path, toy_blocks) == 1
 
 
 def test_cli_missing_paper_argument_exits_nonzero(monkeypatch):

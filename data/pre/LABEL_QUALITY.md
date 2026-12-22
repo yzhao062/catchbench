@@ -7,6 +7,11 @@ kept, so every label is a cross-vendor agreement label. Raw votes are committed 
 `data/pre/gpt_judge_votes/` and `data/pre/claude_judge_votes/`; rerun `tools/pre_merge_judges.py`
 to reproduce the labels and this table.
 
+The table covers the paper's 661 judge-labeled configurations, 492 of which this release withholds
+(see `docs/obtaining-withheld-records.md`). The votes shipped here cover the 66 crewai and 103 mcp
+configurations the release ships, so `tools/pre_merge_judges.py` on this tree reproduces their labels
+but not this table.
+
 Per-capability agreement and Cohen's kappa characterize label reliability. Kappa 0.61-0.80 is
 'substantial agreement' on the Landis-Koch scale.
 

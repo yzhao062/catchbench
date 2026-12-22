@@ -14,22 +14,22 @@ of each covers every record: third_party/licenses/Apache-2.0.txt, GPL-3.0.txt, A
 CC-BY-4.0.txt, indexed with their SHA-256 digests and the projects they cover in
 third_party/licenses/CANONICAL-TEXTS.md. MIT names the copyright holder, so its notices are per
 project: the CrewAI and MCP notices are under third_party/licenses/ (MIT-crewai.md and MIT-mcp.md),
-and the InjecAgent, Who&When code-project, and BUSL-1.1 notices are reproduced inline in
+and the InjecAgent, Who&When, and BUSL-1.1 notices are reproduced inline in
 THIRD_PARTY_LICENSES.md. Records marked NOASSERTION (524 records) declare no licence at all and
-remain unfinished. Forty-one further projects declare MIT, Apache-2.0, or CC-BY-4.0 (28 CrewAI
-projects holding 84 records: 27 MIT and 1 Apache-2.0; 13 MCP projects holding 13 records: 11 MIT,
-1 Apache-2.0, and 1 CC-BY-4.0), but their pinned licence file could not be retrieved; each is marked
-UNRESOLVED where its notice would be, and the 97 records derived from them remain unfinished.
+are not in this release. Neither are the 97 records of 41 projects whose declared MIT, Apache-2.0,
+or CC-BY-4.0 licence file could not be retrieved when these notices were generated: 28 CrewAI
+projects (27 MIT, 1 Apache-2.0) holding 84 records, and 13 MCP projects (11 MIT, 1 Apache-2.0,
+1 CC-BY-4.0) holding 13 records. Each is marked UNRESOLVED where its notice would be. The BUSL-1.1 record is not in this
+release either. data/pre/withheld.json points to each withheld record.
 CatchBench's MIT licence does not override any source terms.
 
 InjecAgent
 Copyright (c) 2023 Qiusi Zhan
 Licensed under the MIT License. The full notice is reproduced in THIRD_PARTY_LICENSES.md.
 
-Who&When associated code project
+Who&When (mingyin1/Agents_Failure_Attribution, which also holds the Who&When traces)
 Copyright (c) 2025 Ming Yin
-Licensed under the MIT License. This notice applies to the associated code project; the licence of
-the separately hosted Who&When dataset remains unresolved. See THIRD_PARTY_LICENSES.md.
+Licensed under the MIT License. See THIRD_PARTY_LICENSES.md.
 
 The following upstream NOTICE text accompanies MCP-derived records. It is reproduced verbatim;
 references to LICENSE within these blocks mean the pinned upstream LICENSE files identified in

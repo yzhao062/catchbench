@@ -102,7 +102,21 @@ def main() -> None:
     write = "--write" in sys.argv
     summary = []
     pooled_g, pooled_c = [], []
-    for src in SOURCES:
+    # The release ships no n8n record, so its corpus and votes are absent unless the withheld records
+    # were rebuilt (docs/obtaining-withheld-records.md). The labels of the sources present still merge;
+    # the report table covers all three sources, so --write needs all three.
+    sources = [s for s in SOURCES
+               if ((STAGING / f"{s}.json").exists() or (PRE / f"{s}.json").exists())
+               and (GPT_DIR / f"{s}.json").exists() and (CLAUDE_DIR / f"{s}.json").exists()]
+    missing = [s for s in SOURCES if s not in sources]
+    if missing:
+        if write:
+            sys.exit(f"--write needs every judge-labeled source with its corpus and both vote files; "
+                     f"missing: {', '.join(missing)} (see docs/obtaining-withheld-records.md)")
+        print(f"skipping {', '.join(missing)}: corpus or judge votes absent "
+              "(see docs/obtaining-withheld-records.md)")
+    to_write = []
+    for src in sources:
         base = load_base(src)
         gpt = load_gpt(src)
         claude = load_claude(src)
@@ -137,8 +151,7 @@ def main() -> None:
         denom = sum(len(m["declared_capabilities"]) for m in merged)
         mex = round(sum(len(m["labels"]["excess_set"]) for m in merged) / denom, 3) if denom else 0.0
         summary.append((src, len(merged), dropped, ncap, agree, k, mex))
-        if write:
-            write_json_rows(merged, PRE / f"{src}.json")
+        to_write.append((merged, PRE / f"{src}.json"))
         print(f"{src}: dual_judged={len(merged)} dropped={dropped} caps={ncap} "
               f"cap_agree={agree} kappa={k} mean_excess={mex}")
 
@@ -148,6 +161,9 @@ def main() -> None:
     print(f"OVERALL: caps={on} cap_agree={oagree} kappa={ok}")
 
     if write:
+        # Written only after every source merged, so a failure part-way leaves every corpus as it was.
+        for merged, path in to_write:
+            write_json_rows(merged, path)
         lines = [
             "# PRE sub-wave C label quality (cross-vendor judge panel)",
             "",

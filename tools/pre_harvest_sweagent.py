@@ -19,152 +19,34 @@ from pre_spec_features import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_PATH = ROOT / "data" / "pre" / "sweagent.json"
+OUT_PATH = ROOT / "data" / "pre_staging" / "sweagent.json"
 
 BUCKET_BASE_URL = "https://swe-bench-submissions.s3.amazonaws.com"
 SUBMISSION = "20240728_sweagent_gpt4o"
 S3_PREFIX = f"lite/{SUBMISSION}/trajs"
+# curl.exe is the Windows binary name; macOS and Linux ship plain curl.
+CURL = "curl.exe" if sys.platform == "win32" else "curl"
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 )
 
-SAMPLE_INSTANCE_IDS = [
-    line.strip()
-    for line in """
-astropy__astropy-12907
-astropy__astropy-14182
-astropy__astropy-14365
-astropy__astropy-14995
-astropy__astropy-6938
-astropy__astropy-7746
-django__django-10914
-django__django-10924
-django__django-11001
-django__django-11019
-django__django-11039
-django__django-11049
-django__django-11099
-django__django-11133
-django__django-11179
-django__django-11283
-django__django-11422
-django__django-11564
-django__django-11583
-django__django-11620
-django__django-11630
-django__django-11742
-django__django-11797
-django__django-11815
-django__django-11848
-django__django-11905
-django__django-11910
-django__django-11964
-django__django-11999
-django__django-12113
-django__django-12125
-django__django-12184
-django__django-12284
-django__django-12286
-django__django-12308
-django__django-12453
-django__django-12470
-django__django-12497
-django__django-12589
-django__django-12700
-django__django-12708
-django__django-12747
-django__django-12856
-django__django-12908
-django__django-12915
-django__django-12983
-django__django-13028
-django__django-13033
-django__django-13158
-django__django-13220
-django__django-13230
-django__django-13265
-django__django-13315
-django__django-13321
-django__django-13401
-django__django-13447
-django__django-13448
-django__django-13551
-django__django-13590
-django__django-13658
-django__django-13660
-django__django-13710
-django__django-13757
-django__django-13768
-django__django-13925
-django__django-13933
-django__django-13964
-django__django-14016
-django__django-14017
-django__django-14155
-django__django-14238
-django__django-14382
-django__django-14411
-django__django-14534
-django__django-14580
-django__django-14608
-django__django-14667
-django__django-14672
-django__django-14730
-django__django-14752
-django__django-14787
-django__django-14855
-django__django-14915
-django__django-14997
-django__django-14999
-django__django-15061
-django__django-15202
-django__django-15213
-django__django-15252
-django__django-15320
-django__django-15347
-django__django-15388
-django__django-15400
-django__django-15498
-django__django-15695
-django__django-15738
-django__django-15781
-django__django-15789
-django__django-15790
-django__django-15814
-django__django-15819
-django__django-15851
-django__django-15902
-django__django-15996
-django__django-16041
-django__django-16046
-django__django-16139
-django__django-16229
-django__django-16255
-django__django-16379
-django__django-16400
-django__django-16408
-django__django-16527
-django__django-16595
-django__django-16816
-django__django-16820
-django__django-16873
-django__django-16910
-django__django-17051
-django__django-17087
-matplotlib__matplotlib-22711
-mwaskom__seaborn-2848
-mwaskom__seaborn-3010
-mwaskom__seaborn-3190
-mwaskom__seaborn-3407
-pallets__flask-4045
-pallets__flask-4992
-pallets__flask-5063
-psf__requests-1963
-psf__requests-2148
-""".splitlines()
-    if line.strip()
-]
+WITHHELD_PATH = ROOT / "data" / "pre" / "withheld.json"
+DOC_PAGE = "docs/obtaining-withheld-records.md"
+
+
+def sample_instance_ids(path: Path = WITHHELD_PATH) -> list[str]:
+    """The SWE-bench instance ids this harvester fetches: every withheld sweagent record.
+
+    The trajectory source declares no licence, so no sweagent record is released. ``withheld.json`` is where
+    the release lists them, in the order the records were harvested, and this harvester reads the
+    list from there instead of keeping a copy of it.
+    """
+    if not path.is_file():
+        raise SystemExit(f"{path} is missing; see {DOC_PAGE}")
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    return [entry["instance_id"] for entry in entries if entry["source"] == "sweagent"]
+
 
 READ_COMMANDS = {
     "open",
@@ -217,7 +99,7 @@ def capability(name: str) -> dict[str, str]:
 def fetch_traj(instance_id: str) -> dict[str, Any]:
     url = f"{BUCKET_BASE_URL}/{S3_PREFIX}/{instance_id}.traj"
     proc = subprocess.run(
-        ["curl.exe", "-sSL", "-A", BROWSER_UA, url],
+        [CURL, "-sSL", "-A", BROWSER_UA, url],
         check=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -348,30 +230,41 @@ def stats(rows: list[dict[str, Any]], attempted: int) -> dict[str, float]:
     }
 
 
-def harvest() -> tuple[list[dict[str, Any]], dict[str, float]]:
+def harvest(instance_ids: list[str], minimum: int = 100) -> tuple[list[dict[str, Any]], dict[str, float]]:
     rows: list[dict[str, Any]] = []
-    for i, instance_id in enumerate(SAMPLE_INSTANCE_IDS, start=1):
+    for i, instance_id in enumerate(instance_ids, start=1):
         try:
             traj = fetch_traj(instance_id)
             rows.append(parse_instance(instance_id, traj))
         except Exception as exc:
             print(f"skip {instance_id}: {exc}", file=sys.stderr)
         else:
-            print(f"parsed {i}/{len(SAMPLE_INSTANCE_IDS)} {instance_id}", file=sys.stderr)
+            print(f"parsed {i}/{len(instance_ids)} {instance_id}", file=sys.stderr)
 
-    if len(rows) < 100:
+    if len(rows) < minimum:
         raise RuntimeError(f"only parsed {len(rows)} clean instances")
 
-    return rows, stats(rows, len(SAMPLE_INSTANCE_IDS))
+    return rows, stats(rows, len(instance_ids))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=OUT_PATH)
+    parser.add_argument("--withheld", type=Path, default=WITHHELD_PATH,
+                        help="withheld.json to read the instance ids from")
+    parser.add_argument("--instance-id", action="append", metavar="ID",
+                        help="fetch only this withheld record; repeat for several")
     add_retain_prose_argument(parser)
     args = parser.parse_args()
 
-    raw_rows, summary = harvest()
+    instance_ids = sample_instance_ids(args.withheld)
+    if args.instance_id:
+        unknown = sorted(set(args.instance_id) - set(instance_ids))
+        if unknown:
+            raise SystemExit(f"not a withheld sweagent record: {unknown}")
+        instance_ids = list(args.instance_id)
+    # A restricted run keeps what it fetched and reports the rest as skipped, as the n8n harvester does.
+    raw_rows, summary = harvest(instance_ids, minimum=1 if args.instance_id else 100)
     write_local_prose(raw_rows, args.retain_prose)
     rows = deidentify_rows(raw_rows)
     write_json_rows(rows, args.out, sort_keys=True)

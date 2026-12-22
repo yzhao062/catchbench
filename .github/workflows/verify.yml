@@ -229,8 +229,8 @@ jobs:
           print(f"{len(scored)} scored line(s); {len(missing)} absent from the golden board")
           # A floor rather than a bare emptiness check: an exclusion that grew too broad, or a board
           # that lost rows, both leave this passing on a handful of lines otherwise.
-          if len(scored) < 27:
-              sys.exit(f"only {len(scored)} scored line(s); the PRE board prints 27, so either this "
+          if len(scored) < 25:
+              sys.exit(f"only {len(scored)} scored line(s); the PRE board prints 25, so either this "
                        "check stopped recognising rows or the board lost some")
           for line in missing:
               print("MISSING:", line)

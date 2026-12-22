@@ -11,6 +11,7 @@
 #   needs-paper  needs CATCHBENCH_PAPER_DIR; may skip where the paper repository is absent
 #   needs-views  needs the views or fit extra and pinned corpora/tokenizers; may skip where absent
 #   needs-fetch  needs the published benchmarks that paper.published.fetch places; may skip where absent
+#   needs-withheld needs the PRE records the release withholds (docs/obtaining-withheld-records.md); skips where they are absent
 #
 # Regenerate after adding or removing a test:
 #   pytest tests -q --junit-xml=local.xml -o junit_family=xunit1
@@ -213,6 +214,7 @@ always       tests/test_distribution.py::test_a_fresh_wheel_install_scores_all_p
 always       tests/test_distribution.py::test_wheel_carries_the_documents_its_notice_cites
 always       tests/test_distribution.py::test_wheel_contains_every_committed_judge_cache
 always       tests/test_distribution.py::test_wheel_contains_every_committed_pre_file
+always       tests/test_distribution.py::test_wheel_data_is_exactly_the_tracked_data
 always       tests/test_distribution.py::test_wheel_excludes_the_downloaded_corpora
 always       tests/test_emit_addendum_table.py::test_a_roster_member_with_no_cache_stops_the_run
 always       tests/test_emit_addendum_table.py::test_a_second_protocol_beside_a_complete_roster_is_ignored
@@ -501,7 +503,7 @@ always       tests/test_emit_post_generalization_table.py::test_the_zero_overlap
 needs-paper  tests/test_emit_post_generalization_table.py::test_this_tables_label_is_defined_at_most_once_in_the_manuscript
 always       tests/test_emit_post_generalization_table.py::test_two_cells_sharing_a_role_and_labelled_differently_are_refused
 always       tests/test_emit_post_generalization_table.py::test_two_primary_cells_are_refused
-always       tests/test_emit_pre_tables.py::test_all_110_original_printed_points
+needs-withheld tests/test_emit_pre_tables.py::test_all_110_original_printed_points
 always       tests/test_emit_pre_tables.py::test_check_accepts_block_order_file_and_environment
 always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[cell]
 always       tests/test_emit_pre_tables.py::test_check_rejects_damage_in_the_block[duplicate]
@@ -516,22 +518,22 @@ always       tests/test_emit_pre_tables.py::test_check_rejects_hidden_misplaced_
 always       tests/test_emit_pre_tables.py::test_check_rejects_stale_order_file[edited]
 always       tests/test_emit_pre_tables.py::test_check_rejects_stale_order_file[missing]
 always       tests/test_emit_pre_tables.py::test_cli_missing_paper_argument_exits_nonzero
-always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[declaration_order-crewai-f1]
-always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[llm_judge_needed(llama-3.3-70b)-overall-recall]
-always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_functionality-n8n-f1]
-always       tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_permissions-overall-precision]
-always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-crewai]
-always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-n8n]
-always       tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[order_minus_flag-overall]
-always       tests/test_emit_pre_tables.py::test_order_record_matches_quantities
-always       tests/test_emit_pre_tables.py::test_order_rule_predictions_follow_declaration_order
-always       tests/test_emit_pre_tables.py::test_order_rule_row_and_contrasts
-always       tests/test_emit_pre_tables.py::test_record_order_and_parsed_support
-always       tests/test_emit_pre_tables.py::test_recorded_precision_intervals_keep_endpoints_and_seed
+needs-withheld tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[declaration_order-crewai-f1]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[llm_judge_needed(llama-3.3-70b)-overall-recall]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_functionality-n8n-f1]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_cluster_ratio_bootstrap[owasp_excess_permissions-overall-precision]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-crewai]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[judge_minus_order-n8n]
+needs-withheld tests/test_emit_pre_tables.py::test_independent_paired_contrast_bootstrap[order_minus_flag-overall]
+needs-withheld tests/test_emit_pre_tables.py::test_order_record_matches_quantities
+needs-withheld tests/test_emit_pre_tables.py::test_order_rule_predictions_follow_declaration_order
+needs-withheld tests/test_emit_pre_tables.py::test_order_rule_row_and_contrasts
+needs-withheld tests/test_emit_pre_tables.py::test_record_order_and_parsed_support
+needs-withheld tests/test_emit_pre_tables.py::test_recorded_precision_intervals_keep_endpoints_and_seed
 always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\section{Before the Run: \\PRE Diagnostics}]
 always       tests/test_emit_pre_tables.py::test_section_guards_are_required[\\section{During the Run: Early Signal and the Retrospective Control}]
-always       tests/test_emit_pre_tables.py::test_stream_resets_for_every_method_and_metric
-always       tests/test_emit_pre_tables.py::test_zero_cells_exemptions_and_metadata
+needs-withheld tests/test_emit_pre_tables.py::test_stream_resets_for_every_method_and_metric
+needs-withheld tests/test_emit_pre_tables.py::test_zero_cells_exemptions_and_metadata
 always       tests/test_emit_protocol_table.py::test_all_30_counts_reproduce_the_original_printed_rates
 always       tests/test_emit_protocol_table.py::test_all_at_once_labels_are_shared_with_localization
 always       tests/test_emit_protocol_table.py::test_bin_uses_the_frozen_stream_for_every_cell
@@ -787,8 +789,8 @@ always       tests/test_namedvalue_ties.py::test_constant_scores_land_on_the_ana
 always       tests/test_namedvalue_ties.py::test_constant_scores_land_on_the_analytic_floor[9-8]
 always       tests/test_namedvalue_ties.py::test_position_in_the_pool_does_not_change_the_score
 needs-views  tests/test_paper_fit.py::test_structural_and_pool_stages_reproduce_the_paper_files
-always       tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[order]
-always       tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[unparsed]
+needs-withheld tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[order]
+needs-withheld tests/test_paper_pre_checks.py::test_pre_checks_reproduce_their_golden_tables[unparsed]
 always       tests/test_paper_pre_checks.py::test_shuffle_rebuilds_the_shipped_corpus_and_permutations
 needs-fetch  tests/test_paper_published.py::test_agenterrorbench_reproduces_the_golden_files
 needs-fetch  tests/test_paper_published.py::test_fetched_benchmarks_reproduce_the_golden_files[arb]
@@ -801,6 +803,7 @@ always       tests/test_paper_replay.py::test_golden_files_present
 always       tests/test_paper_replay.py::test_paper_package_is_self_contained
 always       tests/test_paper_replay.py::test_readme_auc_block_matches_the_evaluator
 always       tests/test_paper_replay.py::test_readme_first_alert_lines_match_the_replay
+always       tests/test_paper_replay.py::test_refetch_on_another_data_dir_leaves_the_shipped_results_alone
 always       tests/test_paper_replay.py::test_refetch_subset_run_leaves_the_shipped_results_alone
 always       tests/test_paper_replay.py::test_replay_check_is_byte_identical
 always       tests/test_paper_replay.py::test_shim_detects_a_fold_that_disagrees
@@ -885,6 +888,13 @@ always       tests/test_post_step_texts.py::test_shape_matches_runs_exactly
 always       tests/test_post_step_texts.py::test_text_count_must_equal_step_count[texts0]
 always       tests/test_post_step_texts.py::test_text_count_must_equal_step_count[texts1]
 always       tests/test_post_step_texts.py::test_text_count_must_equal_step_count[texts2]
+always       tests/test_pre_release_split.py::test_a_harvest_whose_ids_are_not_withheld_is_still_scoped
+always       tests/test_pre_release_split.py::test_a_label_merge_without_every_source_leaves_the_corpora_unchanged
+always       tests/test_pre_release_split.py::test_a_plain_string_in_a_hashed_field_fails_the_check
+always       tests/test_pre_release_split.py::test_a_restricted_crewai_harvest_is_scoped_by_project
+always       tests/test_pre_release_split.py::test_a_withheld_record_back_in_the_data_fails_the_check
+always       tests/test_pre_release_split.py::test_the_committed_split_is_consistent
+always       tests/test_pre_release_split.py::test_writing_a_split_from_cut_records_is_refused
 always       tests/test_pre_static_scanner.py::CollisionSafetyTest::test_not_does_not_clear_note_capability
 always       tests/test_pre_static_scanner.py::CollisionSafetyTest::test_rolling_does_not_request_role
 always       tests/test_pre_static_scanner.py::CollisionSafetyTest::test_scrapped_does_not_grant_network
@@ -920,8 +930,8 @@ always       tests/test_readme_figures.py::test_a_changed_live_verdict_does_not_
 always       tests/test_readme_figures.py::test_a_changed_pre_verdict_does_not_change_the_figures
 always       tests/test_readme_figures.py::test_a_diagnostic_block_that_stops_printing_is_rejected
 always       tests/test_readme_figures.py::test_a_moved_board_number_makes_the_live_figure_stale
-always       tests/test_readme_figures.py::test_a_moved_pre_floor_or_score_makes_only_pre_stale[flag_all-0.388-0.387]
-always       tests/test_readme_figures.py::test_a_moved_pre_floor_or_score_makes_only_pre_stale[llm_judge_needed(llama-3.3-70b)-0.518-0.517]
+always       tests/test_readme_figures.py::test_a_moved_pre_floor_or_score_makes_only_pre_stale[flag_all-0.466-0.465]
+always       tests/test_readme_figures.py::test_a_moved_pre_floor_or_score_makes_only_pre_stale[llm_judge_needed(llama-3.3-70b)-0.556-0.555]
 always       tests/test_readme_figures.py::test_a_moved_prefix_position_makes_live_stale
 always       tests/test_readme_figures.py::test_a_renamed_board_section_is_a_hard_failure
 always       tests/test_readme_figures.py::test_a_renamed_pre_breakdown_is_rejected
@@ -1047,6 +1057,7 @@ always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_live_size_audit_table]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_post_generalization_audit]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_post_generalization_table]
+always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_pre_release_split]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_pre_tables]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_protocol_table]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[emit_stats_table]
@@ -1068,6 +1079,7 @@ always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[namedvalue_control_power]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[patch_band_family]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[post_generalization_preflight]
+always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[pre_attach_withheld]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[pre_deidentify]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[pre_harvest_crewai]
 always       tests/test_tools_are_not_stdlib_shadows.py::test_tool_name_does_not_shadow_a_stdlib_module[pre_harvest_injecagent]

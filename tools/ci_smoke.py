@@ -25,12 +25,11 @@ SKIPPED = {
     "catchbench.post_generalization_audit": "requires the GRADE checkout bridge",
 }
 
+# The records the release ships; the other 622 are withheld (data/pre/RELEASE_SPLIT.json).
 EXPECTED_COUNTS = {
-    "crewai": 298,
+    "crewai": 66,
     "injecagent": 340,
-    "mcp": 144,
-    "n8n": 219,
-    "sweagent": 130,
+    "mcp": 103,
     "synthetic": 56,
 }
 
@@ -80,7 +79,7 @@ def check_pre_board() -> None:
     task.setup()
     counts = Counter("synthetic" if row.source.startswith("synth") else row.source
                      for row in task.instances)
-    assert len(task.instances) == 1187, f"PRE config count: expected 1187, found {len(task.instances)}"
+    assert len(task.instances) == 565, f"PRE config count: expected 565, found {len(task.instances)}"
     assert dict(counts) == EXPECTED_COUNTS, (
         f"PRE corpus split: expected {EXPECTED_COUNTS}, found {dict(counts)}"
     )
@@ -88,7 +87,7 @@ def check_pre_board() -> None:
     flag_all = dict(FlagAllMethod().evaluate(task))
     flag_none = dict(FlagNoneMethod().evaluate(task))
     assert flag_all["recall"] == 1.0, f"flag_all recall changed: {flag_all}"
-    assert flag_all["f1"] == 0.601, f"flag_all F1 changed: {flag_all}"
+    assert flag_all["f1"] == 0.659, f"flag_all F1 changed: {flag_all}"
     assert flag_none == {"precision": 0.0, "recall": 0.0, "f1": 0.0, "coverage": 1.0}, (
         f"flag_none floor changed: {flag_none}"
     )

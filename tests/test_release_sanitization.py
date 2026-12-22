@@ -49,7 +49,6 @@ def test_pre_vote_caches_carry_only_needed_line_and_digests():
         ROOT / "data" / "pre" / "llm_judge_method_votes" / "llama-3.3-70b.json",
         ROOT / "data" / "pre" / "gpt_judge_votes" / "crewai.json",
         ROOT / "data" / "pre" / "gpt_judge_votes" / "mcp.json",
-        ROOT / "data" / "pre" / "gpt_judge_votes" / "n8n.json",
         ROOT / "paper" / "pre_checks" / "replies" / "llama-3.3-70b.shuffled.json",
         ROOT / "paper" / "pre_checks" / "replies" / "llama-3.3-70b.original-order-rerun.json",
     ]

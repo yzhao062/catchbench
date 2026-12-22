@@ -65,19 +65,37 @@ def corpus_copy(tmp_path):
     """
     root = tmp_path / "repo"
     (root / "data" / "pre").mkdir(parents=True)
+    # A corpus whose records are all withheld (n8n, sweagent) has no file; its source details are in
+    # withheld.json, which the check reads beside the shipped records.
     for name in PRE_CORPUS_FILES:
-        shutil.copy(ROOT / "data" / "pre" / f"{name}.json", root / "data" / "pre" / f"{name}.json")
+        if (ROOT / "data" / "pre" / f"{name}.json").is_file():
+            shutil.copy(ROOT / "data" / "pre" / f"{name}.json", root / "data" / "pre" / f"{name}.json")
+    shutil.copy(ROOT / "data" / "pre" / "withheld.json", root / "data" / "pre" / "withheld.json")
     for name in ("LICENSE", "THIRD_PARTY_LICENSES.md"):
         shutil.copy(ROOT / name, root / name)
     return root
 
 
 def _rewrite_declaration(root: Path, source: str, replaced: str, license_id: str) -> None:
-    path = root / "data" / "pre" / f"{source}.json"
-    rows = json.loads(path.read_text(encoding="utf-8"))
-    row = next(row for row in rows if row["provenance"]["license"] == replaced)
-    row["provenance"]["license"] = license_id
-    path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    """Change one record's declared licence, in the shipped file or, failing that, in its pointer.
+
+    A record declaring NOASSERTION is withheld, so its source details live in ``withheld.json``; a corpus
+    with no shipped record has no file of its own.
+    """
+    for name in (f"{source}.json", "withheld.json"):
+        path = root / "data" / "pre" / name
+        if not path.is_file():
+            continue
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        row = next((row for row in rows
+                    if row["provenance"]["license"] == replaced and row.get("source", source) == source),
+                   None)
+        if row is None:
+            continue
+        row["provenance"]["license"] = license_id
+        path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        return
+    raise AssertionError(f"no {source} record declares {replaced}")
 
 
 def test_every_declared_licence_has_local_text():

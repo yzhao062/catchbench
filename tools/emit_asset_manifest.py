@@ -4,6 +4,13 @@ The manifest is data-derived: every JSON artifact under ``data/`` must match a k
 source class before any output is written. This makes a newly added or malformed artifact a hard
 failure instead of silently producing an incomplete inventory.
 
+Only the records the release ships are inventoried. ``data/pre/RELEASE_SPLIT.json`` names every PRE
+record as shipped or withheld, and ``data/pre/withheld.json`` keeps a pointer to each withheld one; both
+are artifacts here, and a source whose records are all withheld has no source set of its own.
+``declared_projects`` in ``tools/emit_third_party_notices.py`` reads shipped records and withheld
+pointers together, so the notice files can still be checked against every upstream project the
+corpus was harvested from.
+
 Two properties matter for a licensing record and are enforced rather than assumed. An artifact
 that holds a subset of one source set reports the declarations of the records it actually
 contains, and an instance ID with no committed source record aborts the run instead of borrowing
@@ -38,6 +45,8 @@ MANIFEST = ROOT / "ASSET_MANIFEST.json"
 # fails here.
 EXCLUDED_PREFIXES = ("data/firstk/", "data/llm_judge_addendum/whoandwhen_board.json")
 PRE_SOURCES = ("crewai", "injecagent", "mcp", "n8n", "sweagent", "synthetic")
+RELEASE_SPLIT = "data/pre/RELEASE_SPLIT.json"
+WITHHELD = "data/pre/withheld.json"
 WHO_AND_WHEN = "whoandwhen"
 
 # How the recorded upstream identifier behaves. A git commit or a Hugging Face dataset revision
@@ -53,7 +62,10 @@ SOURCE_METADATA = {
         "display_name": "public CrewAI projects",
         "external": True,
         "project_url": "https://github.com/topics/crewai",
-        "license_status": "mixed; unresolved records remain",
+        "license_status": (
+            "established for every shipped record: a declared open licence with a retrieved licence file"
+            "; the rest are withheld (data/pre/withheld.json)"
+        ),
         "identifier_kind": IMMUTABLE,
     },
     "injecagent": {
@@ -67,14 +79,19 @@ SOURCE_METADATA = {
         "display_name": "Model Context Protocol Registry servers",
         "external": True,
         "project_url": "https://registry.modelcontextprotocol.io/",
-        "license_status": "mixed; unresolved records remain",
+        "license_status": (
+            "every shipped record's repository declares an open licence with a licence file retrieved at "
+            "the recorded commit; the tool lists were read from the live servers and the scanner tokens "
+            "derived from registry titles and descriptions, and the repository licence is not asserted "
+            "to cover those inputs; the rest are withheld (data/pre/withheld.json)"
+        ),
         "identifier_kind": IMMUTABLE,
     },
     "n8n": {
         "display_name": "n8n workflow templates",
         "external": True,
         "project_url": "https://n8n.io/workflows/",
-        "license_status": "unresolved",
+        "license_status": "no licence declared; every record withheld (data/pre/withheld.json)",
         "identifier_kind": MUTABLE,
         "identifier_note": (
             "a template ID addressing the live n8n template gallery; the template behind an ID "
@@ -87,7 +104,7 @@ SOURCE_METADATA = {
         "display_name": "SWE-agent trajectories",
         "external": True,
         "project_url": "https://www.swebench.com/",
-        "license_status": "unresolved",
+        "license_status": "no licence declared; every record withheld (data/pre/withheld.json)",
         "identifier_kind": MUTABLE,
         "identifier_note": (
             "a SWE-bench submission label, not an object version; "
@@ -109,7 +126,11 @@ SOURCE_METADATA = {
         "display_name": "Who&When",
         "external": True,
         "project_url": "https://huggingface.co/datasets/Kevin355/Who_and_When",
-        "license_status": "unresolved for dataset; associated code is MIT",
+        "license_status": (
+            "established: MIT; each of the 126 traces (question, history, annotated step) equals a file "
+            "of Who&When/Algorithm-Generated in the MIT-licensed repository "
+            "mingyin1/Agents_Failure_Attribution at b2bae5c5b06d681d04ea5e9b63b7a30525c04925"
+        ),
         "identifier_kind": IMMUTABLE,
     },
 }
@@ -138,15 +159,42 @@ def _repo_url(repo: str) -> str:
     raise ManifestError(f"cannot form an upstream URL for repository {repo!r}")
 
 
-def _pre_source_sets(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+def _withheld_entries(root: Path) -> list[dict[str, Any]]:
+    """The pointers in ``data/pre/withheld.json``, or none when the release carries no split."""
+    path = root / WITHHELD
+    if not path.is_file():
+        return []
+    entries = _read_json(path)
+    if not isinstance(entries, list):
+        raise ManifestError(f"{path} must be a JSON list of withheld-record pointers")
+    return entries
+
+
+def _pre_source_sets(
+    root: Path, include_withheld: bool = False,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Source sets and per-record source details of the committed PRE records.
+
+    ``include_withheld`` adds the withheld pointers, which carry each record's source details exactly as
+    the record held it, so a consumer can see every upstream project the corpus came from. A source
+    with no shipped record and no pointer has no file and no source set.
+    """
     source_sets: dict[str, dict[str, Any]] = {}
     instances: dict[str, dict[str, Any]] = {}
+    withheld = _withheld_entries(root) if include_withheld else []
 
     for source in PRE_SOURCES:
         path = root / "data" / "pre" / f"{source}.json"
-        rows = _read_json(path)
-        if not isinstance(rows, list) or not rows:
-            raise ManifestError(f"{path} must be a non-empty JSON list")
+        pointers = [entry for entry in withheld if entry.get("source") == source]
+        if path.is_file():
+            rows = _read_json(path)
+            if not isinstance(rows, list) or not rows:
+                raise ManifestError(f"{path} must be a non-empty JSON list")
+        elif pointers:
+            rows = []
+        else:
+            continue  # every record of this source is withheld, and no pointer was asked for
+        rows = rows + pointers
 
         licenses: Counter[str] = Counter()
         kind = SOURCE_METADATA[source]["identifier_kind"]
@@ -231,14 +279,14 @@ def _whoandwhen_source_set(root: Path) -> dict[str, Any]:
     return {
         **SOURCE_METADATA[WHO_AND_WHEN],
         "record_count": count,
-        "declared_license_distribution": {"UNRESOLVED": count},
+        "declared_license_distribution": {"MIT": count},
         "upstream_identifiers": [
             {
                 "upstream": corpus.repo_id,
                 "upstream_url": f"https://huggingface.co/datasets/{corpus.repo_id}",
                 "identifier": corpus.revision,
                 "identifier_kind": SOURCE_METADATA[WHO_AND_WHEN]["identifier_kind"],
-                "declared_license": "UNRESOLVED",
+                "declared_license": "MIT",
                 "record_count": count,
                 "paths": ["dataset snapshot"],
             }
@@ -316,6 +364,11 @@ def _artifact_class(relative: str) -> tuple[list[str], bool, str]:
     if relative.startswith("data/llm_judge_addendum/whoandwhen__") and relative.endswith(".json"):
         return [WHO_AND_WHEN], False, "LLM localization predictions over Who&When traces, addendum"
 
+    if relative == RELEASE_SPLIT:
+        return list(PRE_SOURCES), False, "release split: every PRE instance id, shipped or withheld"
+    if relative == WITHHELD:
+        return list(PRE_SOURCES), False, (
+            "pointers to the withheld PRE records: source location, row hash, and hashed labels")
     for source in PRE_SOURCES:
         if relative == f"data/pre/{source}.json":
             return [source], False, "normalized PRE benchmark records"
@@ -337,6 +390,8 @@ def _artifact_class(relative: str) -> tuple[list[str], bool, str]:
 
 def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     source_sets, instances = _pre_source_sets(root)
+    # Source details of every PRE record, shipped or withheld, for the two files that describe the split.
+    _, split_instances = _pre_source_sets(root, include_withheld=True)
     source_sets[WHO_AND_WHEN] = _whoandwhen_source_set(root)
 
     data_paths = sorted(
@@ -352,9 +407,24 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     for path in data_paths:
         relative = path.relative_to(root).as_posix()
         sources, prose_survives, description = _artifact_class(relative)
+        is_split_file = relative in (RELEASE_SPLIT, WITHHELD)
+        # A source whose records are all withheld has no source set; only the split files name it.
+        sources = [source for source in sources
+                   if source in (source_sets if not is_split_file else
+                                 {i["source"] for i in split_instances.values()})]
         if path.suffix == ".json":
             value = _read_json(path)
-            count = _row_count(path, value)
+            if relative == RELEASE_SPLIT:
+                records = value.get("records") if isinstance(value, dict) else None
+                if not isinstance(records, dict):
+                    raise ManifestError(f"{relative} has no records object")
+                count = len(records)
+            elif relative == WITHHELD:
+                if not isinstance(value, list):
+                    raise ManifestError(f"{relative} must be a JSON list")
+                count = len(value)
+            else:
+                count = _row_count(path, value)
         elif relative == "data/pre/LABEL_QUALITY.md":
             value = path.read_text(encoding="utf-8")
             count = sum(source_sets[source]["record_count"] for source in sources)
@@ -370,7 +440,21 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
             raise ManifestError(f"{relative} is classified as retaining output but has no raw field")
 
         artifact_ids = None
-        if relative.startswith("data/pre/llm_judge_method") or relative.startswith(
+        known_instances = instances
+        if relative == RELEASE_SPLIT:
+            artifact_ids = set(value["records"])
+            known_instances = split_instances
+        elif relative == WITHHELD:
+            if any(not isinstance(row, dict) or not isinstance(row.get("instance_id"), str)
+                   for row in value):
+                raise ManifestError(f"{relative} has invalid pointer rows")
+            artifact_ids = {row["instance_id"] for row in value}
+            if len(artifact_ids) != len(value):
+                raise ManifestError(f"{relative} contains duplicate PRE instance ids")
+            known_instances = split_instances
+            held_sources = {split_instances[i]["source"] for i in artifact_ids if i in split_instances}
+            sources = [source for source in sources if source in held_sources]
+        elif relative.startswith("data/pre/llm_judge_method") or relative.startswith(
             "data/pre/gpt_judge_votes/"
         ):
             if not isinstance(value, dict):
@@ -395,8 +479,8 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
             invalid = sorted(
                 instance_id
                 for instance_id in artifact_ids
-                if instance_id not in instances
-                or instances[instance_id]["source"] not in sources
+                if instance_id not in known_instances
+                or known_instances[instance_id]["source"] not in sources
             )
             if invalid:
                 raise ManifestError(
@@ -405,9 +489,9 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
             artifact_distribution = {}
             for source in sources:
                 licenses = Counter(
-                    instances[instance_id]["provenance"]["license"]
+                    known_instances[instance_id]["provenance"]["license"]
                     for instance_id in artifact_ids
-                    if instances[instance_id]["source"] == source
+                    if known_instances[instance_id]["source"] == source
                 )
                 artifact_distribution[source] = dict(sorted(licenses.items()))
 
@@ -419,7 +503,12 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
                 "row_count": count,
                 "declared_license_distribution": artifact_distribution,
                 "source_prose_survives": prose_survives,
-                "upstream_identifier_sets": sources,
+                # A source with no shipped record has no source set, and withheld.json holds only
+                # withheld records, none of them in a shipped source set: each of its pointers carries
+                # its own upstream identifier.
+                "upstream_identifier_sets": (
+                    [] if relative == WITHHELD
+                    else [source for source in sources if source in source_sets]),
             }
         )
 

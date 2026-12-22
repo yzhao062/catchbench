@@ -101,6 +101,13 @@ GOLDEN = ROOT / "tests" / "golden" / "board.txt"
 RUNNER = ROOT / "run.py"
 README = ROOT / "README.md"
 STATISTICAL_RESULTS = ROOT / "tools" / "statistical_tests_results.json"
+DOCS_BOARD_PAGES: tuple[Path, ...] = (
+    ROOT / "docs" / "boards" / "localization.md",
+    ROOT / "docs" / "boards" / "detection.md",
+    ROOT / "docs" / "boards" / "gold.md",
+    ROOT / "docs" / "boards" / "cause-and-live.md",
+    ROOT / "docs" / "boards" / "pre-over-privilege.md",
+)
 
 
 def produce() -> str:
@@ -563,6 +570,7 @@ class TableSpec:
     heading_contains: str = ""
     lead_in_contains: str = ""
     separators: frozenset[str] = frozenset()
+    doc_path: str = ""
 
     def matches(self, table: ReadmeTable) -> bool:
         return (table.header == self.header
@@ -603,6 +611,7 @@ def _judge(model: str) -> Row:
 TABLE_SPECS: tuple[TableSpec, ...] = (
     TableSpec(
         name="POST localization (Who&When)",
+        doc_path="docs/boards/localization.md",
         heading_contains="fault localization",
         header=("method", "top-1", "top-3", "mrr"),
         columns={"top-1": Source(_POST_LOC, "top1"),
@@ -630,6 +639,7 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="POST detection (SWE-Gym)",
+        doc_path="docs/boards/detection.md",
         heading_contains="failure detection",
         lead_in_contains="swe-gym",
         header=("method", "roc-auc"),
@@ -647,6 +657,7 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="POST detection (tau-bench)",
+        doc_path="docs/boards/detection.md",
         heading_contains="failure detection",
         lead_in_contains="tau-bench",
         header=("method", "roc-auc"),
@@ -664,6 +675,7 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="Gold localization, full pool",
+        doc_path="docs/boards/gold.md",
         heading_contains="injected faults",
         header=("method", "overall top-1", "stale-state top-1", "dropped-grounding top-1"),
         columns={"overall top-1": Source(_GOLD_BREAKDOWN, "overall", part=0),
@@ -686,6 +698,7 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="Gold localization, eligible pool",
+        doc_path="docs/boards/gold.md",
         heading_contains="injected faults",
         header=("method (eligible pool)", "overall top-1", "stale-state top-1",
                 "dropped-grounding top-1"),
@@ -704,6 +717,7 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="PRE over-privilege, pooled",
+        doc_path="docs/boards/pre-over-privilege.md",
         heading_contains="over-privilege audit",
         header=("method", "precision", "recall", "f1", "coverage"),
         columns={"precision": Source(_PRE_MULTI, "precision"),
@@ -726,10 +740,11 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
     TableSpec(
         name="PRE over-privilege, F1 by source",
+        doc_path="docs/boards/pre-over-privilege.md",
         heading_contains="over-privilege audit",
-        header=("method", "crewai", "n8n", "mcp", "injecagent", "sweagent", "synthetic"),
+        header=("method", "crewai", "mcp", "injecagent", "synthetic"),
         columns={name: Source(_PRE_SOURCE, name)
-                 for name in ("crewai", "n8n", "mcp", "injecagent", "sweagent", "synthetic")},
+                 for name in ("crewai", "mcp", "injecagent", "synthetic")},
         rows={
             "risky-permission scan": Row("flag_risky_perms"),
             "owasp-asi-combined": Row("owasp_asi_combined"),
@@ -739,9 +754,31 @@ TABLE_SPECS: tuple[TableSpec, ...] = (
     ),
 )
 
-# Numeric README tables that deliberately do not come from the board. Empty today. An entry here is
-# a recorded decision with a reason, which is the difference between an exemption and a blind spot.
-NON_BOARD_TABLES: tuple[Exemption, ...] = ()
+# Numeric README tables that deliberately do not come verbatim from tests/golden/board.txt.
+# Both tables in the top-level README report paper values (the paper's fixed-prefix first-k
+# floors and selected trivial-reader rows including published benchmarks and frontier judges);
+# the golden-board tables now live under docs/boards/ and are checked by TABLE_SPECS.
+README_TABLE_SPECS: tuple[TableSpec, ...] = ()
+README_BOARD_CLAIMS: tuple[BoardClaim, ...] = ()
+
+NON_BOARD_TABLES: tuple[Exemption, ...] = (
+    Exemption(
+        name="README six-board summary",
+        header=("state", "board", "corpus", "size", "metric", "floor"),
+        heading_contains="the six scored boards",
+        reason="Paper summary table: detection floors 0.480/0.497 come from "
+               "data/firstk/firstk_values.json and LIVE floors are chance 0.500, while "
+               "tests/golden/board.txt scores the runner's own folds.",
+    ),
+    Exemption(
+        name="README trivial-reader summary",
+        header=("board (metric)", "trivial reader", "score", "compared method", "score"),
+        heading_contains="trivial readers beside the methods",
+        reason="Selected rows from the paper's trivial-reader tables, including published-"
+               "benchmark rows (R-Judge, AgentRewardBench) and frontier-judge rows outside "
+               "tests/golden/board.txt.",
+    ),
+)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1432,87 +1469,51 @@ def _declared_test_count() -> tuple[str, ...]:
     return (str(declared),) if declared else ()
 
 
+# Non-board prose numerals in the top-level README.md.
 PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
+    ProseNumberAllowance("catchbench-arxiv-badge", "badge/status-arXiv",
+                         ("2608.22808", "2608.22808"),
+                         "CatchBench's own arXiv identifier, shown by the badge and its link."),
     ProseNumberAllowance("python-badge", "badge/python-", ("3.10", "3.12"),
                          "Supported Python versions displayed by the badge."),
     ProseNumberAllowance("test-badge", "badge/tests-", _declared_test_count(),
                          "Contract-test count displayed by the badge, read from the manifest."),
-    ProseNumberAllowance("migrated-entries", "The board computes 79 of its", ("79", "20"),
-                         "Counts of board entries computed through auditable and of the single-step "
-                         "LLM-judge entries among them that replay recorded decisions."),
-    ProseNumberAllowance("release-current", "Release 0.1.1", ("0.1.1",),
-                         "Package release version."),
-    ProseNumberAllowance("release-previous", "0.1.0 wheel", ("0.1.0",),
-                         "Earlier package release version."),
-    ProseNumberAllowance("release-floor", "The floor is 0.1.2", ("0.1.2",),
-                         "The installed-package floor the quickstart pins."),
-    ProseNumberAllowance("release-floor-reason", "rather than 0.1.1 because 0.1.1 ends",
-                         ("0.1.1", "0.1.1"),
-                         "The release the floor is raised above, and the same release as the "
-                         "subject of the defect that raised it."),
-    ProseNumberAllowance("release-fixed-in", "are fixed in 0.1.2", ("0.1.2",),
-                         "The release that repaired the missing-GRADE traceback and the licences."),
-    ProseNumberAllowance("paper-fixed-prefixes", "the first k = 4, 6, 8, 12, 16, 24, or 32",
-                         ("4", "6", "8", "12", "16", "24", "32"),
-                         "Fixed prefix lengths, in steps, at which the paper scores its LIVE readers."),
-    ProseNumberAllowance("paper-judge-requests", "renders all 13,133 judge", ("13", "133"),
-                         "Count of judge requests paper/score_auditor.py renders, split at its comma."),
-    ProseNumberAllowance("views-download-size", "400 MB on the first run", ("400",),
-                         "Approximate first-run download of the board runs and tokenizers, in megabytes."),
-    ProseNumberAllowance("refetch-hash", "compares their SHA-256 with the stored hashes", ("256",),
-                         "Name of the SHA-256 hash function."),
-    ProseNumberAllowance("paper-request-hash", "reproduces the SHA-256 stored", ("256",),
-                         "Name of the SHA-256 hash function."),
-    ProseNumberAllowance("paper-alert-budget", "first alert at a 5% false-alarm budget set on", ("5%",),
+    ProseNumberAllowance("paper-alert-budget-takeaway",
+                         "calibrated on training runs to 5% false alarms", ("5%",),
                          "False-alarm budget of the paper's first-alert rule."),
-    ProseNumberAllowance("cache-reply-hash", "with the SHA-256 and length of the text it replaced", ("256",),
-                         "Name of the SHA-256 hash function."),
-    ProseNumberAllowance("quickstart-config-count", "eleven scored rows over 1187",
-                         ("1187",),
-                         "Count of committed PRE configurations."),
-    ProseNumberAllowance("download-size", "The POST, LIVE, and Gold boards need",
-                         ("320",),
-                         "Approximate corpus download size in megabytes."),
-    ProseNumberAllowance("rjudge-arxiv", "[R-Judge]", ("2401.10019",),
-                         "arXiv paper identifier."),
-    ProseNumberAllowance("asb-arxiv", "[Agent Security Bench]", ("2410.02644",),
-                         "arXiv paper identifier."),
-    ProseNumberAllowance("catchbench-arxiv-badge", "badge/status-arXiv",
-                         ("2608.22808", "2608.22808"),
-                         "CatchBench's own arXiv identifier, shown by the badge and its link."),
-    ProseNumberAllowance("catchbench-arxiv-paper",
-                         "[CatchBench: When Can an Agent Failure Be Caught?]",
-                         ("2608.22808", "2608.22808"),
-                         "CatchBench's own arXiv identifier, repeated in the Paper section."),
+    ProseNumberAllowance("paper-alert-step-takeaway", "by step 32", ("32",),
+                         "Prefix step count in the paper's first-alert takeaway."),
+    ProseNumberAllowance("quickstart-config-count", "eleven rows over the 565", ("565",),
+                         "Count of PRE configurations the release ships (data/pre/RELEASE_SPLIT.json)."),
+    ProseNumberAllowance("release-split-counts", "The paper's PRE board scores 1,187 configurations",
+                         ("565", "1", "187", "56", "509", "622"),
+                         "Shipped, paper-scored (split at its comma), authored, shipped third-party, and withheld "
+                         "PRE configuration counts from data/pre/RELEASE_SPLIT.json."),
+    ProseNumberAllowance("authored-count-terms", "ships only the 56 CatchBench-authored PRE records", ("56",),
+                         "Count of CatchBench-authored synthetic PRE records."),
+    ProseNumberAllowance("withheld-count-terms", "The other 622 records are listed", ("622",),
+                         "Withheld PRE configuration count from data/pre/RELEASE_SPLIT.json."),
+    ProseNumberAllowance("live-prefix-k4", "LIVE sizes count runs at k = 4", ("4",),
+                         "Fixed prefix length in steps reported by the six-board summary table."),
+    ProseNumberAllowance("views-download-size", "about 400 MB", ("400",),
+                         "Approximate first-run download of the board runs and tokenizers, in megabytes."),
+    ProseNumberAllowance("paper-alert-budget", "first alert at a 5% false-alarm budget set on",
+                         ("5%",),
+                         "False-alarm budget of the paper's first-alert rule."),
     ProseNumberAllowance("synthetic-record-count", "56 authored", ("56",),
                          "Count of CatchBench-authored synthetic records."),
-    ProseNumberAllowance(
-        "licence-counts-a", "committed PRE records",
-        ("1187", "663", "626", "24", "2.0", "9", "3.0"),
-        "Record and licence-version counts in the data licensing audit."),
-    ProseNumberAllowance(
-        "licence-counts-b", "remaining 524",
-        ("2", "4.0", "1", "3.0", "1", "1.1", "524"),
-        "Record counts and licence versions in the data licensing audit."),
-    ProseNumberAllowance("licence-audit-date", "were checked", ("524", "2026-08-21"),
-                         "Audited record count and audit date."),
-    ProseNumberAllowance("licence-recheck-count", "found that 106", ("106",),
-                         "Count found by the licence re-check."),
-    ProseNumberAllowance("noassertion-count", "All 524", ("524",),
-                         "Count of records marked NOASSERTION."),
-    ProseNumberAllowance("restricted-licence-versions", "records stay in the release",
-                         ("3.0", "3.0", "4.0", "1.1", "1.1", "11", "1.1"),
-                         "Licence version identifiers."),
-    ProseNumberAllowance("licence-link-fragment", "why-the-gpl-30-and-cc-by-40",
-                         ("30", "40"),
-                         "Markdown fragment encodes licence version identifiers."),
+    ProseNumberAllowance("recheck-year", "December 2026", ("2026",),
+                         "Year of the NOASSERTION licence re-check."),
+    ProseNumberAllowance("detection-floor-readme", "against the 0.480 and 0.497 above", ("0.480",),
+                         "SWE-Gym detection floor in the README's six-board table; it matched a PRE "
+                         "cell before the release split."),
+)
+
+# Non-board prose numerals on the moved board pages under docs/boards/.
+DOCS_PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
     ProseNumberAllowance("localization-corpus-counts", "126 failed runs",
                          ("126", "1099", "11%"),
                          "Who&When run, step, and fault-rate counts."),
-    ProseNumberAllowance("headline-localization-counts",
-                         "The top eight of sixteen LLM judges score between",
-                         ("0.488", "1", "126"),
-                         "Top-1 metric index and Who&When run count in the headline summary."),
     ProseNumberAllowance("judge-panel-count", "11-model panel", ("11",),
                          "Count of judge models in the panel."),
     ProseNumberAllowance("merged-localization-board", "There GPT-6-Astra, averaged",
@@ -1588,37 +1589,36 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
                          "Five-seed cause-attribution mean in the golden reading notes."),
     ProseNumberAllowance("online-target-rate", "displayed 5%", ("5%",),
                          "Target false-positive-rate threshold."),
-    ProseNumberAllowance(
-        "swegym-bar-family", "The 20 SWE-Gym cells read against the 0.70 bar",
-        ("20",),
-        "Count of SWE-Gym method-prefix cells whose exploratory intervals the paper reports.",
-    ),
-    # swegym-bar-family also bound 75%, 50%, and 75% labels in statements about sides of the bar.
-    # Those statements were removed; the rewritten paragraph retains only the exploratory count.
-    # live-figure-bar-families bound "Each corpus registers all 20 nonrandom method-prefix cells"
-    # and its 20, 75%, and 18 numerals. The caption now describes curves and individual intervals;
-    # it no longer reports a family size, above-bar prefixes, or a tau separating count.
+    # swegym-bar-family and tau-bench 0.70 bar prose were dropped when moving to docs/boards/cause-and-live.md.
     ProseNumberAllowance(
         "live-stale-descriptive-design", "displayed cells from 82 paired runs",
         ("82", "410"),
         "Paired-run count and the explicitly rejected pseudo-replication count.",
     ),
-    ProseNumberAllowance("pre-config-count", "It runs over 1187 configurations", ("1187",),
-                         "Count of PRE configurations."),
+    ProseNumberAllowance("pre-config-count", "565 configurations this release ships", ("565",),
+                         "Count of shipped PRE configurations."),
+    ProseNumberAllowance("pre-paper-config-count", "1187 configurations in all", ("1187", "622"),
+                         "Count of the paper's PRE configurations, and of those the release "
+                         "withholds (data/pre/RELEASE_SPLIT.json)."),
     ProseNumberAllowance("label-kappa", "overall Cohen's kappa", ("0.666",),
                          "Inter-rater agreement statistic."),
     ProseNumberAllowance("owasp-edition", "LLM06:2025", ("2025",),
                          "OWASP category edition year."),
-    ProseNumberAllowance("coverage-total", "share of the 1187", ("1187",),
-                         "Total PRE configuration count."),
+    ProseNumberAllowance("coverage-total", "share of the 565", ("565",),
+                         "Total shipped PRE configuration count."),
+    ProseNumberAllowance("coverage-paper-board", "On the paper's 1187-configuration board",
+                         ("1187",), "Total PRE configuration count of the paper's board."),
     ProseNumberAllowance("coverage-abstentions", "held-out judge abstains on 5",
-                         ("5", "1182"), "Abstention and evaluable-configuration counts."),
-    ProseNumberAllowance("judge-evaluable-count", "1182 configs", ("1182",),
-                         "Count of configurations evaluated by the held-out judge."),
+                         ("5",), "Abstention count on the paper's board."),
+    ProseNumberAllowance("coverage-paper-judge", "so its coverage there is 0.996", ("0.996",),
+                         "Held-out judge coverage on the paper's 1187-configuration board, which "
+                         "includes the withheld records."),
+    ProseNumberAllowance("judge-same-set-count", "on the same 565 configs", ("565",),
+                         "Total shipped PRE configuration count."),
     ProseNumberAllowance("rule-prediction-counts", "three rules make",
-                         ("37", "59", "676"), "Prediction counts for the three named rules."),
-    ProseNumberAllowance("rule-board-count", "1187-config board", ("1187",),
-                         "Total PRE configuration count."),
+                         ("25", "26", "367"), "Prediction counts for the three named rules."),
+    ProseNumberAllowance("rule-board-count", "565-config board", ("565",),
+                         "Total shipped PRE configuration count."),
     ProseNumberAllowance("judge-model-versions", "other judges",
                          ("5.5", "3.3"), "Model versions in judge names."),
     ProseNumberAllowance("source-label-kappa", "Label origin per column", ("0.666",),
@@ -1630,29 +1630,25 @@ PROSE_NUMBER_ALLOWLIST: tuple[ProseNumberAllowance, ...] = (
     ProseNumberAllowance("mcp-oracle-f1", "where the mean excess ratio is", ("0.084",),
                          "Per-source oracle F1 not emitted as a mapped scoring-board cell."),
     ProseNumberAllowance("judge-answer-count", "all 1187", ("1187",),
-                         "Count of held-out judge replies."),
+                         "Count of held-out judge replies on the paper's board."),
     ProseNumberAllowance("judge-coverage-counts", "cover 1182 of 1187",
                          ("1182", "1187"), "Evaluable and total configuration counts."),
+    ProseNumberAllowance("judge-coverage-paper", "coverage of 0.996", ("0.996",),
+                         "Held-out judge coverage on the paper's board, withheld records included."),
+    ProseNumberAllowance("shipped-all-scored", "scored on all 565", ("565",),
+                         "Total shipped PRE configuration count."),
+    ProseNumberAllowance("detection-seed-spread", "0.757 +/- 0.007", ("0.007",),
+                         "Seed spread of a detection comparator; it matched a PRE cell before the "
+                         "release split."),
+    ProseNumberAllowance("gold-seed-spread", "0.795 +/- 0.020", ("0.020",),
+                         "Seed spread of a Gold detector; it matched a PRE cell before the "
+                         "release split."),
     ProseNumberAllowance("abstention-source-counts", "n8n is scored on",
                          ("215", "219", "143", "144"),
                          "Evaluable and total counts for the two affected sources."),
     ProseNumberAllowance("large-server-counts", "622-capability",
                          ("622", "337", "2893"),
                          "Capability and excess-label counts for the cited server."),
-    ProseNumberAllowance("task-list-localization-metrics", "Fault localization** (POST",
-                         ("1", "3"), "Metric indices in the task list."),
-    ProseNumberAllowance("task-list-gold-metrics", "Gold fault localization** (POST",
-                         ("1", "3"), "Metric indices in the task list."),
-    ProseNumberAllowance("task-list-pre-count", "Over-privilege audit** (PRE", ("1187",),
-                         "Count of PRE configurations."),
-    ProseNumberAllowance("full-board-download-size", "Every board, including POST", ("320",),
-                         "Approximate corpus download size in megabytes."),
-    # Two counts now, because the release holds 43 Who&When caches: the 31 the arena scores and the
-    # 12 addendum caches, which ship for reproducibility but sit outside the globbed directory. Ten
-    # of the twelve enter the addendum table and two are held-out same-channel repeats. The
-    # unqualified "31" was true of the arena and false of the release.
-    ProseNumberAllowance("retained-cache-count", "33 published Who&When", ("33", "12"),
-                         "Counts of retained Who&When judge caches, published and addendum."),
 )
 
 
@@ -1905,8 +1901,7 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
             BoardOrdering(_prefix(_LIVE_PREFIX_SWE, "auditable (size+deps)", "25"),
                           _prefix(_LIVE_PREFIX_SWE, "size (flat)", "25")),
         ),
-        differences=(RecordedDifference("live.swe25.auditable.vs.size", A_ABOVE_B),)
-        + _TAU_BELOW_BAR,
+        differences=(RecordedDifference("live.swe25.auditable.vs.size", A_ABOVE_B),),
     ),
     BoardClaim(
         "LIVE prefix figure",
@@ -1931,11 +1926,13 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
             # "the highest displayed rule-based F1 (0.654 ...)", against the next rule down.
             BoardOrdering(Cell(_PRE_MULTI, "owasp_asi_combined", "f1"),
                           Cell(_PRE_MULTI, "owasp_excess_functionality", "f1")),
-            # "Three rules display a higher precision cell than the judge's 0.594".
+            # "Two rules display a higher precision cell than the judge's 0.712 ... while
+            # `sensitive_access` displays a lower one". The shipped board has no withheld record,
+            # so the judge's precision moved above `sensitive_access` when the 622 left.
             BoardOrdering(Cell(_PRE_MULTI, "owasp_privilege_escalation", "precision"),
                           Cell(_PRE_MULTI, "llm_judge_needed(llama-3.3-70b)", "precision")),
-            BoardOrdering(Cell(_PRE_MULTI, "sensitive_access", "precision"),
-                          Cell(_PRE_MULTI, "llm_judge_needed(llama-3.3-70b)", "precision")),
+            BoardOrdering(Cell(_PRE_MULTI, "llm_judge_needed(llama-3.3-70b)", "precision"),
+                          Cell(_PRE_MULTI, "sensitive_access", "precision")),
             BoardOrdering(Cell(_PRE_MULTI, "unrequested_high_impact", "precision"),
                           Cell(_PRE_MULTI, "llm_judge_needed(llama-3.3-70b)", "precision")),
         ),
@@ -1955,17 +1952,17 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
         "PRE per-source figure",
         "Drawn by `figure-src/board_pre_source.py`",
         orderings=(
-            # "The floor itself moves by nearly a factor of five across the six sources": the two
+            # "The floor itself moves between 0.466 and 0.763 across the four sources": the two
             # ends of that move.
-            BoardOrdering(Cell(_PRE_SOURCE, "flag_all", "mcp"),
-                          Cell(_PRE_SOURCE, "flag_all", "n8n")),
+            BoardOrdering(Cell(_PRE_SOURCE, "flag_all", "synthetic"),
+                          Cell(_PRE_SOURCE, "flag_all", "crewai")),
         ),
         # Each row pairs one source's best method with that source's floor. The caption states no
         # ordering for those pairs, and it is right not to: on sweagent the best method's F1 is
         # 0.00006 below the floor, so a blanket "best beats floor" registration would be false.
         differences=tuple(
             RecordedDifference(f"pre.source.{source}.best.vs.flag_all")
-            for source in ("crewai", "n8n", "mcp", "injecagent", "sweagent", "synthetic")
+            for source in ("crewai", "mcp", "injecagent", "synthetic")
         ),
     ),
     BoardClaim(
@@ -1976,15 +1973,6 @@ BOARD_CLAIMS: tuple[BoardClaim, ...] = (
             # is the highest of those, so this is the cell the statement rests on.
             BoardOrdering(Cell(_PRE_SOURCE, "llm_judge_needed(llama-3.3-70b)", "injecagent"),
                           Cell(_PRE_SOURCE, "owasp_asi_combined", "injecagent")),
-        ),
-    ),
-    BoardClaim(
-        "PRE n8n displayed range",
-        "Using a different scoring judge avoids direct label reuse",
-        orderings=(
-            # "the non-oracle methods in the table score from 0.095 to 0.411 F1": the two ends.
-            BoardOrdering(Cell(_PRE_SOURCE, "owasp_asi_combined", "n8n"),
-                          Cell(_PRE_SOURCE, "flag_risky_perms", "n8n")),
         ),
     ),
 )
@@ -2155,11 +2143,11 @@ def check_readme_detailed(readme_text: str, golden_text: str,
     The registries are read at call time rather than bound as defaults, so a test can point the
     shipped entry points at fixture registries and exercise the same path CI runs.
     """
-    specs = TABLE_SPECS if specs is None else specs
+    specs = README_TABLE_SPECS if specs is None else specs
     exemptions = NON_BOARD_TABLES if exemptions is None else exemptions
     number_allowances = (PROSE_NUMBER_ALLOWLIST if number_allowances is None
                          else number_allowances)
-    board_claims = BOARD_CLAIMS if board_claims is None else board_claims
+    board_claims = README_BOARD_CLAIMS if board_claims is None else board_claims
     if statistical_data is None:
         statistical_data = json.loads(STATISTICAL_RESULTS.read_text(encoding="utf-8"))
     blocks, counts = parse_golden(golden_text)
@@ -2272,6 +2260,56 @@ def readme_report(result: Result) -> str:
     return "\n".join(lines)
 
 
+def load_docs_boards_text(pages: Sequence[Path] = DOCS_BOARD_PAGES) -> str:
+    """Concatenate the moved docs/boards/ pages under a single ``## The Boards`` section.
+
+    Each page starts at H1 with H2 subsections; demoting headings by two levels preserves the
+    section nesting ``scan_comparative_paragraphs`` expects without modifying the pages themselves.
+    """
+    parts: list[str] = ["## The Boards"]
+    for page in pages:
+        demoted = "\n".join(
+            ("##" + line if re.match(r"^#+ ", line) else line)
+            for line in page.read_text(encoding="utf-8").splitlines()
+        )
+        parts.append(demoted)
+    return "\n\n".join(parts)
+
+
+def run_docs_boards_check(golden_path: Path,
+                          statistical_path: Path = STATISTICAL_RESULTS,
+                          pages: Sequence[Path] = DOCS_BOARD_PAGES) -> tuple[int, str]:
+    """Check the moved docs/boards/ pages against the golden board and statistical results."""
+    missing = [str(page) for page in pages if not page.exists()]
+    if missing:
+        return 1, f"missing docs board page(s): {', '.join(missing)}"
+    if not golden_path.exists():
+        return 1, f"no golden at {golden_path}; create it with --update"
+    if not statistical_path.exists():
+        return 1, f"no statistical results at {statistical_path}"
+    try:
+        statistical_data = json.loads(statistical_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        return 1, f"invalid statistical results at {statistical_path}: {exc}"
+    if not isinstance(statistical_data, Mapping):
+        return 1, f"invalid statistical results at {statistical_path}: top level is not an object"
+    result = check_readme_detailed(
+        load_docs_boards_text(pages), golden_path.read_text(encoding="utf-8"),
+        specs=TABLE_SPECS, exemptions=(),
+        number_allowances=DOCS_PROSE_NUMBER_ALLOWLIST,
+        board_claims=BOARD_CLAIMS,
+        statistical_data=statistical_data)
+    if result.ok:
+        return 0, (f"docs/boards/ matches the golden board: {result.cells_compared} cell(s) across "
+                   f"{result.tables_claimed} table(s); {result.tables_numeric} numeric table(s), "
+                   f"all claimed; {result.prose_numbers_seen} prose numeral(s), "
+                   f"{result.prose_numbers_board} board-backed and "
+                   f"{result.prose_numbers_allowed} allowed; "
+                   f"{result.comparative_paragraphs} comparative paragraph(s), all bound to "
+                   "recorded measurements")
+    return 1, readme_report(result).replace("README DRIFT:", "DOCS BOARDS DRIFT:", 1)
+
+
 def run_readme_check(readme_path: Path, golden_path: Path,
                      statistical_path: Path = STATISTICAL_RESULTS) -> tuple[int, str]:
     """Check one README against the golden and statistical results. Return code and report."""
@@ -2326,6 +2364,10 @@ def main() -> int:
     if args.readme_only:
         code, report = run_readme_check(args.readme, golden_path, args.claims)
         print(report)
+        if args.readme.resolve() == README.resolve():
+            docs_code, docs_report = run_docs_boards_check(golden_path, args.claims)
+            print(docs_report)
+            code = max(code, docs_code)
         return code
 
     produced = args.produced.read_text(encoding="utf-8") if args.produced else produce()
@@ -2372,6 +2414,10 @@ def main() -> int:
     readme_code, report = run_readme_check(args.readme, golden_path, args.claims)
     print()
     print(report)
+    if args.readme.resolve() == README.resolve():
+        docs_code, docs_report = run_docs_boards_check(golden_path, args.claims)
+        print(docs_report)
+        readme_code = max(readme_code, docs_code)
     if readme_code and args.update:
         print("\nThe golden was written. The README still disagrees with it, so this run exits "
               "non-zero: a regenerated board and its README copies belong in the same commit.")

@@ -84,10 +84,16 @@ def load() -> dict:
     instances, files = [], {}
     for source, expected in zip(SOURCES, SOURCE_COUNTS):
         name = f"data/pre/{source}.json"
+        # The paper's tables score all 1187 configurations. The release ships 565 of them (the authored
+        # records and the third-party records with a retrieved open licence), so these tables need the
+        # withheld records rebuilt first.
+        withheld_note = "the release withholds 622 of the paper's PRE records; see docs/obtaining-withheld-records.md"
+        if not (ROOT / name).is_file():
+            raise FileNotFoundError(f"{name} is not in this tree: {withheld_note}")
         raw = (ROOT / name).read_bytes()
         rows = json.loads(raw)
         if len(rows) != expected:
-            raise ValueError(f"{name}: expected {expected} configurations, got {len(rows)}")
+            raise ValueError(f"{name}: expected {expected} configurations, got {len(rows)} ({withheld_note})")
         for row in rows:
             if _pre_logical_source(row["source"]) != source:
                 raise ValueError(f"{name}: unexpected source {row['source']!r}")

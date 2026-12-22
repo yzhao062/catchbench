@@ -65,6 +65,8 @@ MARKERS = {
     "needs-paper": "needs CATCHBENCH_PAPER_DIR; may skip where the paper repository is absent",
     "needs-views": "needs the views or fit extra and pinned corpora/tokenizers; may skip where absent",
     "needs-fetch": "needs the published benchmarks that paper.published.fetch places; may skip where absent",
+    "needs-withheld": "needs the PRE records the release withholds "
+                      "(docs/obtaining-withheld-records.md); skips where they are absent",
 }
 # Outcomes that are never acceptable, whatever the marker says. An xfail is here because it does
 # not assert its contract: it records that the contract is known to be broken and moves on.

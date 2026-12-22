@@ -246,39 +246,48 @@ def github_repo_url(server: dict[str, Any]) -> str | None:
     return None
 
 
-def resolve_server_specs(target_names: tuple[str, ...]) -> list[ServerSpec]:
+def resolve_server_specs(target_names: tuple[str, ...], allow_missing: bool = False) -> list[ServerSpec]:
     wanted = set(target_names)
     found: dict[str, dict[str, Any]] = {}
-    cursor: str | None = None
-    pages = 0
 
-    while wanted - found.keys():
-        url = f"{REGISTRY_URL}?limit=100"
-        if cursor is not None:
-            url += "&cursor=" + urllib.parse.quote(cursor)
-        data = request_json(url)
-        pages += 1
-
-        for item in data.get("servers", []):
-            server = item.get("server") or {}
-            name = server.get("name")
-            if name in wanted and is_latest_active(item):
-                found[name] = server
-
-        cursor = data.get("metadata", {}).get("nextCursor")
-        if not cursor:
-            break
+    # One registry search per name. The registry lists every version of every server, so paging the
+    # whole list to find a few hundred names takes tens of minutes; the search returns just the
+    # entries whose name contains the query, and the exact-name test below keeps the one wanted.
+    for name in target_names:
+        cursor: str | None = None
+        while name not in found:
+            url = f"{REGISTRY_URL}?limit=100&search=" + urllib.parse.quote(name, safe="")
+            if cursor is not None:
+                url += "&cursor=" + urllib.parse.quote(cursor)
+            data = request_json(url)
+            for item in data.get("servers", []):
+                server = item.get("server") or {}
+                if server.get("name") == name and is_latest_active(item):
+                    found[name] = server
+            cursor = data.get("metadata", {}).get("nextCursor")
+            if not cursor:
+                break
+    assert set(found) <= wanted
 
     missing = [name for name in target_names if name not in found]
-    if missing:
+    if missing and not allow_missing:
         raise HarvestError(f"missing registry entries: {missing}")
+    for name in missing:
+        print(f"skip {name}: no latest active registry entry", file=sys.stderr)
 
     specs: list[ServerSpec] = []
-    for index, name in enumerate(target_names, start=1):
+    # A restricted run (--server) keeps each server's place in the full source set, so its instance
+    # id is the one the full harvest gives it.
+    full_index = {name: position for position, name in enumerate(SOURCE_SERVER_NAMES, start=1)}
+    for name in [n for n in target_names if n in found]:
+        index = full_index[name]
         server = found[name]
         repo_url = github_repo_url(server)
         remote_url = streamable_http_url(server)
         if repo_url is None or remote_url is None:
+            if allow_missing:
+                print(f"skip {name}: the registry entry lost its GitHub repository or remote", file=sys.stderr)
+                continue
             raise HarvestError(f"target lost required repo or remote: {name}")
         repo = server.get("repository") or {}
         specs.append(
@@ -293,7 +302,7 @@ def resolve_server_specs(target_names: tuple[str, ...]) -> list[ServerSpec]:
                 remote_url=remote_url,
             )
         )
-    print(f"resolved {len(specs)} registry specs from {pages} pages", file=sys.stderr)
+    print(f"resolved {len(specs)} registry specs", file=sys.stderr)
     return specs
 
 
@@ -597,8 +606,9 @@ def validate_rows(rows: list[dict[str, Any]]) -> None:
             assert capability["permission_level"] in PERMISSION_LEVELS, capability["permission_level"]
 
 
-def harvest(max_workers: int, min_servers: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    specs = resolve_server_specs(SOURCE_SERVER_NAMES)
+def harvest(max_workers: int, min_servers: int, names: tuple[str, ...] = SOURCE_SERVER_NAMES,
+            allow_missing: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    specs = resolve_server_specs(names, allow_missing)
     raw_tools_by_name: dict[str, list[dict[str, Any]]] = {}
     failures: list[str] = []
 
@@ -649,6 +659,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-workers", type=int, default=16)
     parser.add_argument("--min-servers", type=int, default=100)
     parser.add_argument("--validate-only", action="store_true")
+    parser.add_argument("--allow-missing", action="store_true",
+                        help="skip a server the registry no longer lists instead of failing the run")
+    parser.add_argument("--server", action="append", metavar="NAME",
+                        help="harvest only this registry server name, for example ai.boolsai/scan; "
+                             "repeat for several, and lower --min-servers to match")
     add_retain_prose_argument(parser)
     return parser.parse_args()
 
@@ -668,7 +683,13 @@ def main() -> int:
             print(f"sample.capabilities={len(sample['declared_capabilities'])}")
         return 0
 
-    raw_rows, summary = harvest(args.max_workers, args.min_servers)
+    names = SOURCE_SERVER_NAMES
+    if args.server:
+        unknown = sorted(set(args.server) - set(SOURCE_SERVER_NAMES))
+        if unknown:
+            raise SystemExit(f"not in the harvest's source set: {unknown}")
+        names = tuple(args.server)
+    raw_rows, summary = harvest(args.max_workers, args.min_servers, names, args.allow_missing)
     write_local_prose(raw_rows, args.retain_prose)
     rows = deidentify_rows(raw_rows)
     write_json_rows(rows, args.output)

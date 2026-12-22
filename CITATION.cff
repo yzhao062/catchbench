@@ -3,8 +3,8 @@ message: "If you use this software, please cite the paper in preferred-citation 
 title: "CatchBench"
 abstract: "A benchmark for auditing agent failures across the full lifecycle."
 type: software
-version: "0.2.0"
-date-released: "2026-12-20"
+version: "0.2.1"
+date-released: "2026-12-21"
 authors:
   - family-names: "Zhao"
     given-names: "Yue"

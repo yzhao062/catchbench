@@ -162,8 +162,8 @@ def parse_board(path: Path | str = DEFAULT_BOARD) -> BoardFacts:
         entrant_count=len(entrants),
     )
     expected = {
-        "pre_total": 1187,
-        "pre_source_count": 6,
+        "pre_total": 565,
+        "pre_source_count": 4,
         "trace_total": 1162,
         "trace_source_count": 3,
         "gold_injections": 188,
@@ -279,8 +279,9 @@ def pre_by_source(
 ) -> tuple[list[str], dict[str, list[float]]]:
     """Per-source F1 values for every PRE entrant, keyed by board row name."""
 
-    columns, rows = floats(H_PRE_BY_SOURCE, 7, board_path)
-    expected = ["crewai", "n8n", "mcp", "injecagent", "sweagent", "synthetic", "overall"]
+    columns, rows = floats(H_PRE_BY_SOURCE, 5, board_path)
+    # The release ships the records that carry an open licence; n8n and sweagent have none.
+    expected = ["crewai", "mcp", "injecagent", "synthetic", "overall"]
     if columns != expected:
         raise BoardDataError(
             f"{Path(board_path)} section {H_PRE_BY_SOURCE!r} columns changed: {columns!r}"

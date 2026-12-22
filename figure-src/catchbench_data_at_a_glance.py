@@ -119,10 +119,13 @@ def render(facts: bd.BoardFacts, output: Path, board_path: Path) -> None:
             linespacing=0.95)
 
     source_order = sorted(facts.pre_sources, key=facts.pre_sources.get, reverse=True)
-    ax.text(lx + lw / 2, ly + 0.102, "INJECAGENT  •  CREWAI  •  N8N",
-            fontsize=7.3, fontweight="bold", color=SUBTITLE, ha="center", va="center")
-    ax.text(lx + lw / 2, ly + 0.079, "MCP  •  SWEAGENT  •  SYNTHETIC",
-            fontsize=7.3, fontweight="bold", color=SUBTITLE, ha="center", va="center")
+    # The names come from the board's own corpus line, so the label cannot list a corpus the release
+    # does not ship (n8n and sweagent are withheld) or omit one it does.
+    names = [name.upper() for name in source_order]
+    half = (len(names) + 1) // 2
+    for label_y, group in ((0.102, names[:half]), (0.079, names[half:])):
+        ax.text(lx + lw / 2, ly + label_y, "  •  ".join(group),
+                fontsize=7.3, fontweight="bold", color=SUBTITLE, ha="center", va="center")
     add_composition_bar(
         ax, lx + 0.025, ly + 0.025, lw - 0.05, 0.037,
         [facts.pre_sources[name] for name in source_order],

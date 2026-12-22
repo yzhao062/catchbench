@@ -121,15 +121,24 @@ def pre_instance_from_dict(d: dict) -> PreInstance:
 
 _DATA_DIR = str(data_dir("pre"))
 
+# The release ships the authored records and the third-party records with a retrieved open licence file.
+# These two files describe the split (which records are shipped, and pointers to the withheld ones); they
+# are not corpora.
+_SPLIT_FILES = {"RELEASE_SPLIT.json", "withheld.json"}
+
 
 def _load_data_dir() -> list[PreInstance]:
-    """Load every committed data/pre/*.json (each a list of PreInstance dicts).
+    """Load every committed data/pre/*.json corpus (each a list of PreInstance dicts).
 
     Keeps the board deterministic and zero-API on replay: harvesters write their
-    normalized instances here offline, the board only reads them.
+    normalized instances here offline, the board only reads them. A corpus whose records are all
+    withheld (n8n, sweagent) has no file and is simply absent; see
+    docs/obtaining-withheld-records.md.
     """
     out: list[PreInstance] = []
     for p in sorted(glob.glob(os.path.join(_DATA_DIR, "*.json"))):
+        if os.path.basename(p) in _SPLIT_FILES:
+            continue
         with open(p, encoding="utf-8") as f:
             rows = json.load(f)
         # Every file matched here is loaded as a corpus, so a note or a manifest dropped into this

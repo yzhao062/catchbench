@@ -29,7 +29,7 @@ import board_data as bd
 ROOT = Path(__file__).resolve().parents[1]
 HERO_SOURCE_DESCRIPTION = bd.SOURCE_DESCRIPTION + "; README.md (phrase checks only)"
 DEFAULT_BOARD = ROOT / "tests" / "golden" / "board.txt"
-DEFAULT_README = ROOT / "README.md"
+DEFAULT_README = ROOT / "docs" / "information-states.md"
 DEFAULT_OUTPUT = ROOT / "assets" / "hero-lifecycle.png"
 
 WIDTH = 1800

@@ -199,12 +199,15 @@ def _digest(text: str) -> str:
 def declared_projects(root: Path = ROOT) -> dict[str, dict[str, list[dict[str, object]]]]:
     """Group each source's upstream projects by declared licence.
 
-    Reads the same committed PRE records the asset manifest reads, so the notice set and the
-    manifest cannot disagree about which upstream projects a licence was declared for. Projects are
+    Reads the same committed PRE records the asset manifest reads, plus the pointers in
+    ``data/pre/withheld.json``, so the notice set and the manifest cannot disagree about which
+    upstream projects a licence was declared for. The pointers keep the projects of withheld records
+    in the notice check, including those whose notices could not be retrieved, since a withheld
+    record's declared licence and upstream project are still recorded there. Projects are
     keyed on URL and identifier together, because one URL can carry many identifiers: every n8n
     template shares a single gallery URL.
     """
-    source_sets, _ = _pre_source_sets(root)
+    source_sets, _ = _pre_source_sets(root, include_withheld=True)
     grouped: dict[str, dict[str, list[dict[str, object]]]] = {}
     for source, source_set in source_sets.items():
         by_license: dict[str, dict[tuple[str, str], dict[str, object]]] = {}

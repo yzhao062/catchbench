@@ -71,7 +71,8 @@ def _load_instances(shuffled_inj: Path | None) -> list:
         )
         rows = json.loads(path.read_text(encoding="utf-8"))
         if len(rows) != expected:
-            raise ValueError(f"{path}: expected {expected}, got {len(rows)}")
+            raise ValueError(f"{path}: expected {expected}, got {len(rows)} (the release withholds 622 of the "
+                             "paper's PRE records; see docs/obtaining-withheld-records.md)")
         for row in rows:
             assert _pre_logical_source(row["source"]) == source
             instances.append(pre_instance_from_dict(row))

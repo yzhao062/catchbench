@@ -1,9 +1,9 @@
-"""Regenerate the seven fixed-prefix JSON files of the paper and compare them with the golden copies.
+"""Regenerate the eight fixed-prefix JSON files of the paper and compare them with the golden copies.
 
-    python -m paper.replay --check          # exit 0 only if all seven files are identical, byte for byte
-    python -m paper.replay --write DIR      # write the seven regenerated files to DIR and stop
+    python -m paper.replay --check          # exit 0 only if all eight files are identical, byte for byte
+    python -m paper.replay --write DIR      # write the eight regenerated files to DIR and stop
 
-The seven files, and the original scripts they come from (vendored in this package):
+The eight files, and the scripts they come from (the first seven vendored in this package):
 
     r3_six_judges.json     paper/run_r3.py   (r3/run_r3.py, six judges)
     m2_six_judges.json     paper/m2.py       (r3/m2.py, six judges)
@@ -12,6 +12,8 @@ The seven files, and the original scripts they come from (vendored in this packa
     a1b_results.json       paper/a1b.py      (r3/a1b_analyses.py)
     extra_numbers_a.json   paper/extra_a.py  (item a of r3/extra_numbers.py, sliced like item d)
     f1_results.json        paper/f1.py       (f1/run_f1.py)
+    alert_reference.json   paper/alert_reference.py   (new in the release: the M2 rule on the finished trace,
+                           and with cutoffs tried only at passed runs' scores)
 
 Inputs: ``paper/data/`` (the saved answers of the six judges and the saved score tables), ``data/firstk/folds.json``
 (the run table), and nothing else. No model call, no network, no corpus download, no corpus checkout.
@@ -30,12 +32,12 @@ GOLDEN = HERE / "golden"
 # The original wrote the R3, M2, and M3 files for the judges in this order (the order of the file names it gave them).
 JUDGE_ORDER = ("gpt62sol", "claudeopus55", "gemini4neon", "gptoss120b", "mistral2506", "qwen35_27b")
 OUTPUTS = ("r3_six_judges.json", "m2_six_judges.json", "m3_readers.json", "extra_numbers_d.json",
-           "a1b_results.json", "extra_numbers_a.json", "f1_results.json")
+           "a1b_results.json", "extra_numbers_a.json", "f1_results.json", "alert_reference.json")
 
 
 def regenerate(log=print) -> dict[str, str]:
-    """Run the seven computations; return {file name: exact text}."""
-    from . import a1b, extra_a, extra_d, f1, m2, m3_readers, run_r3
+    """Run the eight computations; return {file name: exact text}."""
+    from . import a1b, alert_reference, extra_a, extra_d, f1, m2, m3_readers, run_r3
 
     t0 = time.time()
     out: dict[str, str] = {}
@@ -82,6 +84,9 @@ def regenerate(log=print) -> dict[str, str]:
     )
     out["f1_results.json"] = json.dumps(f1_res, indent=1) + "\n"
     log(f"f1_results      {time.time() - t0:6.1f}s")
+
+    out["alert_reference.json"] = json.dumps(alert_reference.build(list(JUDGE_ORDER)), indent=1) + "\n"
+    log(f"alert_reference {time.time() - t0:6.1f}s")
     return out
 
 
@@ -136,7 +141,7 @@ def check(out: dict[str, str]) -> int:
         else:
             bad += 1
             print(f"DIFFERS  {name}: {first_difference(out[name], want.decode('utf-8'))}")
-    print("all seven files identical" if not bad else f"{bad} of {len(OUTPUTS)} files differ")
+    print("all eight files identical" if not bad else f"{bad} of {len(OUTPUTS)} files differ")
     return 1 if bad else 0
 
 

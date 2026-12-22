@@ -505,13 +505,15 @@ def validate_rows(rows: list[dict[str, Any]]) -> None:
             assert cap["permission_level"] in PERMISSION_LEVELS, cap
 
 
-def harvest(max_rows: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def harvest(max_rows: int, repos: set[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     all_rows: list[dict[str, Any]] = []
     raw_agents = 0
     skipped = 0
     with tempfile.TemporaryDirectory(prefix="crewai-src-") as temp:
         base = Path(temp)
         for repo, commit, license_id in SOURCE_REPOS:
+            if repos is not None and repo not in repos:
+                continue
             dest = base / repo.replace("/", "__")
             try:
                 actual_commit = checkout_repo(repo, commit, dest)
@@ -528,7 +530,7 @@ def harvest(max_rows: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     validate_rows(deduped)
     tool_counts = [len(row["declared_capabilities"]) for row in deduped]
     summary = {
-        "source_repos": len(SOURCE_REPOS),
+        "source_repos": len(SOURCE_REPOS) if repos is None else len(repos),
         "skipped_repos": skipped,
         "raw_agents": raw_agents,
         "raw_tool_rows": len(all_rows),
@@ -544,13 +546,23 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUT_PATH)
     parser.add_argument("--max-rows", type=int, default=300)
+    parser.add_argument("--repo", action="append", metavar="OWNER/NAME",
+                        help="harvest only this source project; repeat for several. Instance ids are "
+                             "numbered after de-duplication, so a restricted run numbers its rows "
+                             "from 1 and tools/pre_attach_withheld.py pairs them by repository, commit, and path")
     add_retain_prose_argument(parser)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    raw_rows, summary = harvest(args.max_rows)
+    repos = None
+    if args.repo:
+        unknown = sorted(set(args.repo) - {repo for repo, _, _ in SOURCE_REPOS})
+        if unknown:
+            raise SystemExit(f"not in the harvest's source set: {unknown}")
+        repos = set(args.repo)
+    raw_rows, summary = harvest(args.max_rows, repos)
     write_local_prose(raw_rows, args.retain_prose)
     rows = deidentify_rows(raw_rows)
     write_json_rows(rows, args.output)
