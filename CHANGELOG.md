@@ -3,6 +3,10 @@
 Notable changes to CatchBench. Board numbers are called out explicitly whenever they move, because
 a benchmark that changes a score without saying so is not usable as a reference point.
 
+## Unreleased
+
+Added offline comparisons of attempts at the same task, alert budgets, and released PRE configurations. The [reproduction guide](docs/regenerating-paper-numbers.md) lists the commands. Board scores are unchanged.
+
 ## 0.2.1 (2026-12-21)
 
 The PRE board's offline numbers move; no other board number does.

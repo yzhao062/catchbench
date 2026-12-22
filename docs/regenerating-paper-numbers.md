@@ -5,6 +5,8 @@ arXiv:2608.22808. It carries its own work-in-progress notice: the benchmark is s
 and the numbers on [the boards](boards.md) are the ones the current preprint reports, except on the PRE
 board, which scores the 565 configurations this release ships rather than all 1187.
 
+For the additional analyses in the KDD draft, run each module from the repository root with `python -m`. The within-task table uses `paper.paired` for balanced agent directions and `paper.hashmatch` for identical requests. Run `paper.budget` for the alert budget table and `paper.pre_checks.public_pre` for the released configuration table. All four print JSON from saved data.
+
 Nearly every number the manuscript reports is regenerated from this repository, so the code is
 checkable against the write-up. The board-derived tables come from `run.py` through
 `tools/emit_boards_table.py`; the contrast table from `tools/statistical_tests.py` through

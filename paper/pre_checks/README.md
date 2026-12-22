@@ -1,5 +1,7 @@
 # paper/pre_checks: the PRE declaration-order and unparsed-reply checks
 
+Run `python -m paper.pre_checks.public_pre` to reproduce the released PRE comparison from shipped records alone. It scores the cached shuffled and original-order replies alongside the order rule. The order and unparsed checks below also cover configurations outside the release.
+
 ```bash
 python -m paper.pre_checks.shuffle     # data/injecagent_shuffled.json and its permutations (seed 20261130)
 python -m paper.pre_checks.order       # the order appendix table: original, shuffled, original-order rerun

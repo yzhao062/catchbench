@@ -14,7 +14,7 @@ A benchmark that scores auditors of AI agent runs before, during, and after a ru
 [![PyPI](https://img.shields.io/pypi/v/catchbench)](https://pypi.org/project/catchbench/)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue.svg)](pyproject.toml)
 [![Code license](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-1179-brightgreen.svg)](tests/expected_tests.txt)
+[![Tests](https://img.shields.io/badge/tests-1208-brightgreen.svg)](tests/expected_tests.txt)
 
 [Key Takeaways](#key-takeaways-in-one-minute) · [Quickstart](#quickstart) · [Boards](#the-six-scored-boards) · [Reproduce](#reproduce-the-paper) · [Score an Auditor](#score-a-new-auditor) · [Docs](#documentation) · [Cite](#citation)
 
@@ -107,6 +107,20 @@ python -m paper.replay --check     # about a minute; ends with "all eight files 
 ```
 
 The command regenerates the eight result files behind the paper's fixed-prefix judge results, request-only and end-removed controls, repository-reader and request-classifier comparisons, and first alerts with their finished-trace reference, and compares each byte for byte with `paper/golden/`. The six `controls: skipping .../C1` lines it prints are expected: the frontier judges were not run on that control view. `python -m paper.evaluate` with no file prints the frontier judges' readings behind the LIVE findings. Details are in [docs/paper-replay.md](docs/paper-replay.md).
+
+### Compare Attempts, Alert Budgets, and Released Configurations
+
+From the repository root, run these offline analyses with the saved scores and replies.
+
+```bash
+python -m pip install -e .
+python -m paper.paired > paired.json
+python -m paper.hashmatch > hashmatch.json
+python -m paper.budget > budget.json
+python -m paper.pre_checks.public_pre > public_pre.json
+```
+
+The KDD draft's within-task table uses `paired` to balance which agent failed and `hashmatch` to compare runs with identical requests. For the alert table, `budget` recalibrates five false-alarm budgets and checks the original counts. `public_pre` supplies the released PRE table. It can separate real configurations from construction checks and replay the cached order experiment.
 
 ### Other Reproduction Packages
 
